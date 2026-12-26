@@ -1,0 +1,2 @@
+# keep every file byte for byte (packs are built from these files)
+* -text
