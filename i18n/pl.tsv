@@ -1,0 +1,164 @@
+mct_auto_combat_ai_description	Oddaj SI całą armię lub jej część w bitwie, z taktykami Auto Combat AI. Na początek: wybierz w opcjach ustawienie wstępne „W pełni autonomiczne” (cała armia, w każdej bitwie) albo kliknij w bitwie przycisk SI na dolnym pasku (bez zaznaczenia przejmuje całą armię).	true
+mct_auto_combat_ai_section_configuration_source_title	Źródło konfiguracji	true
+mct_auto_combat_ai_section_init_title	Opcje na początek bitwy	true
+mct_auto_combat_ai_section_only_changed_on_load	Uwaga: zmiany opcji początku bitwy wprowadzone w trakcie bitwy zadziałają dopiero od następnej bitwy.	true
+mct_auto_combat_ai_section_main_title	Główne skróty	true
+mct_auto_combat_ai_section_ui_indicators_title	Inne wskaźniki interfejsu	true
+mct_auto_combat_ai_section_misc_title	Różne	true
+mct_auto_combat_ai_option_which_config_text	Której konfiguracji użyć?	true
+mct_auto_combat_ai_option_which_config_tooltip	Jeśli nie widzisz ustawienia wstępnego ani innych opcji, wybierz tutaj ustawienia MCT. Sekcje poniżej są używane tylko po wybraniu ustawień MCT. Plik mod_config/auto_combat_ai_config.txt jest używany tylko po wybraniu opcji Plik.	true
+mct_auto_combat_ai_MCT_value_text	Ustawienia MCT	true
+mct_auto_combat_ai_MCT_value_tooltip	Twoje wybory tutaj	true
+mct_auto_combat_ai_FILE_value_text	Plik	true
+mct_auto_combat_ai_FILE_value_tooltip	mod_config/auto_combat_ai_config.txt || Aby użyć pliku tekstowego, utwórz folder mod_config w folderze z plikiem exe gry. Plik zostanie utworzony automatycznie przy następnym uruchomieniu gry, po dojściu do menu głównego.	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_text	Ustawienia domyślne	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_tooltip	Wybierz to, aby Auto Combat AI ignorowało zarówno MCT, jak i plik tekstowy.	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_text	Krycie kart pod SI	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_tooltip	Czy karta oddziału kierowanego przez Auto Combat AI ma być przyciemniona? 0 to całkowicie, 255 bez zmian.	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_text	Krycie kart przy przejęciu dowodzenia	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_tooltip	Czy karta ma być przyciemniona, gdy skrótem wydajesz własne rozkazy? 0 to całkowicie, 255 bez zmian.	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_text	Ikona SI na kartach oddziałów	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_tooltip	Umieszcza małą ikonę na dole karty oddziału.	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_text	Ukryj powiadomienia na kartach	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_tooltip	Gdy oddział jest pod kontrolą SI, ukryć powiadomienia takie jak „Zzz” bezczynności i miganie karty, gdy oddział się chwieje?	true
+mct_auto_combat_ai_extend_control_if_all_selected_text	Rozszerz kontrolę, gdy zaznaczono wszystko	true
+mct_auto_combat_ai_extend_control_if_all_selected_tooltip	Jeśli oddasz Auto Combat AI wszystkie obecne oddziały, czy mod ma uznać, że chcesz oddać też posiłki i przyzwane oddziały?	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_text	Rozszerz kontrolę przy odwróconym zaznaczeniu (zalecane)	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_tooltip	Jeśli użyjesz skrótu oddającego Auto Combat AI wszystko poza zaznaczeniem, czy mod ma uznać, że chcesz oddać też posiłki i przyzwane oddziały?	true
+mct_auto_combat_ai_add_button_to_enable_ai_text	Dodaj przycisk włączania SI	true
+mct_auto_combat_ai_add_button_to_enable_ai_tooltip	Czy chcesz przycisk na dolnym pasku, który daje lub odbiera Auto Combat AI kontrolę nad zaznaczonymi oddziałami?	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_text	Skrót: przełącz SI dla zaznaczenia	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_tooltip	Aby dać lub odebrać kontrolę SI zaznaczonym oddziałom bez zmiany całego zaznaczenia.	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_text	Blokuj automatyczną kontrolę magów	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_tooltip	Wyklucza użytkowników Wiatrów Magii z automatycznych przejęć przez Auto Combat AI (posiłki, oddziały zbierające się itp.). Czarodziejów nadal możesz oddać ręcznie.	true
+mct_auto_combat_ai_never_control_magic_users_text	Nigdy nie kontroluj magów	true
+mct_auto_combat_ai_never_control_magic_users_tooltip	Nigdy nie kontroluj użytkowników Wiatrów Magii, nawet jeśli zaznaczysz całą armię i oddasz ją Auto Combat AI skrótem lub przyciskiem.	true
+mct_auto_combat_ai_start_with_auto_controlled_summons_text	Przyzwania pod SI od początku	false
+mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Włączone czy wyłączone na początku bitwy? (W trakcie bitwy nadal możesz użyć skrótu.)	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Zbierające się oddziały pod SI od początku	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Włączone czy wyłączone na początku bitwy? (W trakcie bitwy nadal możesz użyć skrótu.)	false
+mct_auto_combat_ai_spectator_camera_text	Kamera widza	true
+mct_auto_combat_ai_spectator_camera_tooltip	Gdy twoja armia jest pod SI, kamera sama przechodzi od walki do walki. Porusz nią, a jest twoja: następne ujęcie pojawi się, gdy nie dotkniesz jej przez 15 sekund. Skrót włącza ją lub wyłącza w trakcie bitwy.	true
+mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Skrót: zaznaczenie do SI	false
+mct_auto_combat_ai_hotkey_for_set_ai_selection_tooltip	Tym skrótem zaznaczone oddziały przechodzą pod Auto Combat AI, a pozostałe wracają pod twoje dowództwo.	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_text	Skrót: odwrócone zaznaczenie do SI	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_tooltip	Tym skrótem zaznaczone oddziały wracają pod twoje dowództwo, a pozostałe przechodzą pod Auto Combat AI.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_text	Skrót: odzywki oddziałów wł./wył.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_tooltip	Przydatne, gdy oddziały robią się zbyt gadatliwe. (Domyślnie włączone.)	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_text	Skrót: przyzwania do SI	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_tooltip	Jeśli to ustawienie jest włączone przed przyzwaniem, przyzwane oddziały przechodzą pod SI.	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_text	Skrót: zbierające się oddziały do SI	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_tooltip	Jeśli to ustawienie jest włączone, zanim oddziały się zbiorą, te oddziały przechodzą pod SI.	false
+mct_auto_combat_ai_hotkey_to_override_ai_text	Skrót: przejmij dowodzenie	true
+mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Tymczasowo odbiera zaznaczone oddziały Auto Combat AI, abyś mógł wydać im rozkazy.	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_text	Skrót: kamera widza	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Włącza lub wyłącza kamerę, która sama podąża za walkami, w każdej bitwie.	true
+mct_auto_combat_ai_seconds_for_initial_override_text	Sekundy przejęcia dowodzenia	true
+mct_auto_combat_ai_seconds_for_initial_override_tooltip	Ile Auto Combat AI czeka po skrócie, zanim sprawdzi, czy oddziały są bezczynne. To czas na wydanie rozkazu.	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_text	Sekundy bezczynności przed oddaniem dowodzenia	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_tooltip	Jak długo oddział ma być bezczynny po wykonaniu twoich rozkazów, zanim Auto Combat AI przejmie go z powrotem.	true
+mct_auto_combat_ai_start_with_units_given_to_AI_text	Oddziały dla Auto Combat AI na początku?	true
+mct_auto_combat_ai_start_with_units_given_to_AI_tooltip	Czy część twoich oddziałów ma automatycznie przechodzić pod Auto Combat AI na początku każdej bitwy?	true
+mct_auto_combat_ai_NO_UNITS_value_text	Żadne	true
+mct_auto_combat_ai_NO_UNITS_value_tooltip	Dowodzisz oddziałami, dopóki nie użyjesz przycisku, skrótów lub innych opcji.	true
+mct_auto_combat_ai_ALL_value_text	Wszystkie + posiłki	true
+mct_auto_combat_ai_ALL_value_tooltip	Na początku każdej bitwy automatycznie oddaje Auto Combat AI wszystkie oddziały, w tym posiłki i przyzwania.	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_text	Wszystkie poza lordem + posiłki	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_tooltip	Na początku każdej bitwy oddaje Auto Combat AI wszystko poza jednym lordem.	true
+mct_auto_combat_ai_REINFORCEMENTS_value_text	Posiłki	true
+mct_auto_combat_ai_REINFORCEMENTS_value_tooltip	Na początku każdej bitwy automatycznie oddaje posiłki Auto Combat AI.||(Mniej niezawodne niż pola wyboru gry dla armii wsparcia, ale pozwala zmieniać kontrolę w trakcie bitwy.)	true
+mct_auto_combat_ai_LAST_value_text	Jak w ostatniej bitwie	true
+mct_auto_combat_ai_LAST_value_tooltip	SI zaczyna z tym, co zostawiono jej w ostatniej bitwie. Zatrzymane jednostki zostają u ciebie, według typu i liczby (na przykład dwie armaty); nowe typy jednostek trafiają do SI.||W pierwszej bitwie przekaż jednostki samodzielnie.	true
+mct_auto_combat_ai_NO_HOTKEY_value_text	Nie	true
+mct_auto_combat_ai_NO_HOTKEY_value_tooltip	Być może masz już za dużo skrótów i chcesz uniknąć konfliktów.	true
+mct_auto_combat_ai_SAVE_CAMERA_X_value_tooltip	Ten wybór pozwala przypisać skrót do dowolnej kombinacji klawiszy w menu sterowania gry.	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_text	Włącz w oblężeniach z murami	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_tooltip	Gracze AI General 3 zgłaszali możliwe awarie w oblężeniach z murami; w testach Auto Combat AI nie pojawiła się żadna. Odznacz, aby zostawić takie oblężenia pod kontrolą gry. Planista SI od CA nie jest zalecany w oblężeniach; taktyki oblężnicze Auto Combat AI zostały do nich napisane i zmierzone.	true
+mct_auto_combat_ai_section_chasing_title	Opcje po zwycięstwie	false
+mct_auto_combat_ai_section_only_after_victory	Te ustawienia zmieniają zachowanie oddziałów dopiero po ogłoszeniu zwycięstwa.	false
+mct_auto_combat_ai_chasing_channel_text	Tryb pościgu	false
+mct_auto_combat_ai_chasing_channel_tooltip	Wybierz skrypt, który steruje oddziałami po zwycięstwie. Planista SI gry nie ściga uciekających wrogów; wszystkie te tryby stworzyli modderzy.	false
+mct_auto_combat_ai_BETA_value_text	beta	false
+mct_auto_combat_ai_CURRENT_value_text	bieżący	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Od 03/2025 tryb „bieżący” ściga tak samo jak „oryginalny” (który dostał drobne poprawki).	false
+mct_auto_combat_ai_ORIGINAL_value_text	oryginalny	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	Ten tryb czasem dostaje drobne poprawki, ale zachowuje podejście sprzed przejęcia AI General II przez paperpancake. Wybierając go, rezygnujesz z większości przyszłych zmian (poza drobnymi poprawkami).	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta bez strzelania	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Używa skryptu beta, ale traktuje wszystkie oddziały jak walczące wręcz i wyłącza „Strzelać bez rozkazu” (niektóre oddziały strzelające w ruchu mogą i tak strzelać).	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	bieżący bez strzelania	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_tooltip	Używa bieżącego skryptu, ale traktuje wszystkie oddziały jak walczące wręcz i wyłącza „Strzelać bez rozkazu” (niektóre oddziały strzelające w ruchu mogą i tak strzelać).	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_text	oryginalny bez strzelania	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_tooltip	Używa oryginalnego skryptu, ale traktuje wszystkie oddziały jak walczące wręcz i wyłącza „Strzelać bez rozkazu” (niektóre oddziały strzelające w ruchu mogą i tak strzelać).	false
+mct_auto_combat_ai_allies_are_expendable_text	Sojuszników można poświęcić	false
+mct_auto_combat_ai_allies_are_expendable_tooltip	Nowsze tryby pościgu unikają ognia sojuszniczego na twoje oddziały. A armie sojusznicze, którymi nie dowodzisz: czy uznać je za zbędne?	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_text	Koniec szału jak zebranie się	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_tooltip	Czy oddziały, którym kończy się szał, traktować jak oddziały, które się zbierają? Jeśli tak, SI je przejmie, ale TYLKO gdy automatyczna kontrola zbierających się oddziałów jest włączona (skrót lub opcja startowa).	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_text	Blokuj automatyczną kontrolę nad	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_tooltip	Mod czasem automatycznie przejmuje oddziały (posiłki, oddziały zbierające się...). Czy w takich przypadkach pomijać oddziały ze zdolnościami? Nadal możesz je oddać przyciskiem lub skrótem. Tutaj zaklęcia SĄ zdolnościami, a zdolności pasywne NIE.	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_tooltip	Normalna automatyczna kontrola wszystkich oddziałów (stare ustawienie „Blokuj automatyczną kontrolę magów” może nadal działać).	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_text	Pojedyncze istoty ze zdolnościami	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_tooltip	Postacie, smoki, Panowie Przemian itp.	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_text	Każdy ze zdolnościami	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_tooltip	Pojedyncze istoty i oddziały ze zdolnościami, jak Czarnoksiężnicy Ognia Zagłady, Jeźdźcy na terradonach, Żyrobombowce itp.	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_text	Tylko magowie	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_tooltip	(„Tylko magowie” powtarza stare ustawienie „Blokuj automatyczną kontrolę magów”. Wystarczy jedno z nich.)	false
+mct_auto_combat_ai_section_tactics_title	Taktyki Auto Combat AI	true
+mct_auto_combat_ai_tactics_mode_text	Taktyki	true
+mct_auto_combat_ai_tactics_mode_tooltip	Co Auto Combat AI dodaje do SI gry.||Wsparcie: gdy atakujesz, twoja armia SI dostaje rozkaz ataku (w bitwach polowych cała armia rusza na armię wroga); gdy bronisz się w polu, trzyma pozycję do nadejścia wroga. Bezczynny oddział dostaje jeden rozkaz na przydatny cel (wrogowie już walczący z twoimi oddziałami, korzystni przeciwnicy, utrzymanie zwartej armii), po czym od razu wraca do SI.||Tylko plan ataku: rozkaz ataku, bez pomocy dla bezczynnych oddziałów.||Wyłączone: zachowanie AI General 3.	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_text	Wsparcie (zalecane)	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_tooltip	Rozkaz ataku i pomoc bezczynnym oddziałom.	true
+mct_auto_combat_ai_TACTICS_PLAN_value_text	Tylko plan ataku	true
+mct_auto_combat_ai_TACTICS_PLAN_value_tooltip	Tylko rozkaz ataku.	true
+mct_auto_combat_ai_TACTICS_OFF_value_text	Wyłączone	true
+mct_auto_combat_ai_TACTICS_OFF_value_tooltip	Zachowanie AI General 3, bez taktyk Auto Combat AI.	true
+mct_auto_combat_ai_tactics_in_field_text	Pomoc w bitwach polowych	true
+mct_auto_combat_ai_tactics_in_field_tooltip	Taktyki Auto Combat AI w bitwach polowych, w których atakujesz: rozkaz ataku, pomoc bezczynnym oddziałom (z dłuższym czasem: tam bezczynny oddział może być rezerwą), szarże kawalerii, ochrona lordów. Wyłączone: żadna z nich tam nie działa, ani premie do szarży twoich lordów; zdolności armii i opcja zaklęć działają nadal. Oblężenia są wspierane zawsze.	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_text	Oblężenie: sekundy bezczynności przed pomocą	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Jak długo oddział może być bezczynny w oblężeniu, w którym atakujesz, zanim Auto Combat AI wyda mu rozkaz.	true
+mct_auto_combat_ai_tactics_field_idle_seconds_text	Pole: sekundy bezczynności przed pomocą	true
+mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Jak długo oddział może być bezczynny w bitwie polowej, w której atakujesz, zanim Auto Combat AI wyda mu rozkaz.	true
+mct_auto_combat_ai_tactics_write_log_text	Zapisuj dziennik bitwy	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Zapisuje auto_combat_ai_log.txt w folderze gry podczas twoich bitew, w ataku i w obronie (przydatne do zgłaszania błędów).	true
+mct_auto_combat_ai_army_abilities_text	Zdolności armii	true
+mct_auto_combat_ai_army_abilities_tooltip	SI gry nigdy nie używa twoich zdolności armii (mocy po prawej stronie ekranu bitwy). Auto Combat AI używa każdej gotowej, gdy tylko zacznie się walka wręcz, tam, gdzie walczy najwięcej twoich oddziałów. Używa też premii do szarży i szybkości lordów i bohaterów, którymi steruje, tuż przed zwarciem.	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Gdy cała armia jest pod SI	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_tooltip	Używa ich tylko wtedy, gdy każdy oddział twojej armii jest pod kontrolą SI (gdy grasz sam, zostają twoje).	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_text	Zawsze	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_tooltip	Używa ich, gdy choć jeden twój oddział jest pod kontrolą SI.	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_text	Nigdy	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_tooltip	Sam używasz zdolności armii.	true
+mct_auto_combat_ai_ai_spells_text	Zaklęcia rzucane przez SI	true
+mct_auto_combat_ai_ai_spells_tooltip	Jakie zaklęcia mogą rzucać twoi lordowie i bohaterowie, gdy steruje nimi SI. Przejmij maga z powrotem, aby rzucać je samodzielnie: wracają po około 2 sekundach. Zaklęcia dodane przez inne mody nie są ograniczane.	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_text	Wszystkie	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_tooltip	SI gry rzuca, co chce.	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_text	Bez zaklęć zadających obrażenia	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_tooltip	Tylko wzmocnienia, osłabienia, leczenie i przywołania: żadne zaklęcie zadające obrażenia nie trafi twoich oddziałów.	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_text	Bez Wiatrów Magii	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_tooltip	Tylko zdolności i zaklęcia, które nie kosztują Wiatrów Magii: SI zostawia je wszystkie tobie.	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_text	Żadne	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_tooltip	Twoi magowie walczą, ale nie rzucają zaklęć.	true
+mct_auto_combat_ai_tactics_in_defence_text	Pomoc w obronie	true
+mct_auto_combat_ai_tactics_in_defence_tooltip	W bitwach, w których się bronisz, polowych i o osady, oddziały trzymają pozycję, dopóki walka do nich nie dotrze; wtedy bezczynny oddział dostaje rozkaz dołączenia. W osadzie dopiero, gdy wróg jest bardzo blisko, aby nie opuszczać murów zbyt wcześnie. Wyłączone: w bitwach, w których się bronisz, nie działa żadna taktyka poza budową umocnień.	true
+mct_auto_combat_ai_tactics_build_defences_text	Buduj umocnienia	true
+mct_auto_combat_ai_tactics_build_defences_tooltip	Przy obronie osady z co najmniej trzema czwartymi armii oddanymi SI: podczas rozstawienia i bitwy zapasy kupują wieże i barykady (najpierw wieże, potem miejsca najbliżej wroga). Wyłączone: stawiasz je sam.	true
+mct_auto_combat_ai_tactics_protect_heroes_text	Chroń rannych lordów i bohaterów	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Lord lub bohater poniżej 30% zdrowia, walczący z dala od armii, wraca do niej raz (najwyżej co 30 sekund), zanim SI wyśle go ponownie.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_text	Cykliczne szarże kawalerii	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	W bitwach polowych kawaleria uwięziona 12 sekund w walce wręcz cofa się o 70 metrów, a potem SI szarżuje ponownie.	true
+mct_auto_combat_ai_tactics_withdraw_rest_text	Wycofuj ciężko rannych jeźdźców i potwory (eksperymentalne)	true
+mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Domyślnie wyłączone. Kawaleria, rydwan lub potwór poniżej 30% punktów życia w walce wręcz cofa się za armię i tam odpoczywa, nadal sterowany przez SI (nie wraca pod twoją kontrolę); wraca do walki, gdy zbliży się wróg. Może doprowadzić do przegrania wyrównanej bitwy.	true
+mct_auto_combat_ai_preset_text	Ustawienie wstępne	true
+mct_auto_combat_ai_preset_tooltip	Wybierz ustawienie wstępne, aby jednym kliknięciem ustawić główne opcje poniżej. Potem możesz zmienić każdą z nich.	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_text	Własne	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_tooltip	Twoje własne wybory (nic się nie zmienia).	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_text	W pełni autonomiczne	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_tooltip	SI toczy za ciebie całą bitwę: cała armia na początku każdej bitwy (z lordem), posiłki, przyzwane i zbierające się oddziały, zdolności armii i wszystkie taktyki Auto Combat AI (plan ataku, pomoc bezczynnym oddziałom, obrona, ochrona lordów).	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_text	Półautomatyczne	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_tooltip	SI walczy twoimi oddziałami; ty zachowujesz lorda, bohaterów i potwory ze zdolnościami (zaklęcia, wzmocnienia) oraz zdolności armii. Przyzwane i zbierające się oddziały przechodzą pod SI.	true
+mct_auto_combat_ai_PRESET_ASSIST_value_text	Tylko asystent	true
+mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Sam wybierasz, które oddziały dostaje SI (przycisk na dolnym pasku lub skróty); Auto Combat AI pomaga tym oddziałom. Zdolności armii tylko wtedy, gdy cała armia jest pod SI.	true
+auto_combat_ai_ui_army_abilities_on	Automatyczne zdolności armii: WŁĄCZONE (kliknij, aby używać ich samemu)	true
+auto_combat_ai_ui_army_abilities_off	Automatyczne zdolności armii: WYŁĄCZONE (kliknij, aby Auto Combat AI ich używało)	true
+auto_combat_ai_ui_ai_button	Auto Combat AI: oddaj zaznaczone oddziały SI albo je odbierz; bez zaznaczenia całą armię. (Gwiazdka obok przełącza tylko zdolności armii.)	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI jest wyłączony w tej bitwie: AI General 3, AI Army Control lub AI Generalissimus również jest włączony. Oba mody sterowałyby tymi samymi oddziałami. Odznacz jeden z nich w launcherze (menedżer modów).	true
+auto_combat_ai_ui_thumbs_up	Twoja ostatnia bitwa została wygrana pod dowództwem Auto Combat AI! Jeśli podoba ci się ten mod, łapka w górę na jego stronie w Warsztacie Steam pomoże innym graczom go znaleźć. Ta wiadomość pojawia się tylko raz.	true

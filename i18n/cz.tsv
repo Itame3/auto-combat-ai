@@ -1,0 +1,164 @@
+mct_auto_combat_ai_description	Svěřte v bitvě celou armádu nebo její část AI, s taktikami Auto Combat AI. Jak začít: v nastavení zvolte předvolbu „Plně autonomní“ (celá armáda, v každé bitvě), nebo v bitvě klikněte na tlačítko AI na spodní liště (bez výběru převezme celou armádu).	true
+mct_auto_combat_ai_section_configuration_source_title	Zdroj konfigurace	true
+mct_auto_combat_ai_section_init_title	Možnosti na začátku bitvy	true
+mct_auto_combat_ai_section_only_changed_on_load	Poznámka: změny možností začátku bitvy provedené během bitvy se projeví až od další bitvy.	true
+mct_auto_combat_ai_section_main_title	Hlavní klávesové zkratky	true
+mct_auto_combat_ai_section_ui_indicators_title	Další ukazatele rozhraní	true
+mct_auto_combat_ai_section_misc_title	Různé	true
+mct_auto_combat_ai_option_which_config_text	Kterou konfiguraci použít?	true
+mct_auto_combat_ai_option_which_config_tooltip	Pokud nevidíte předvolbu ani ostatní možnosti, zvolte zde nastavení MCT. Sekce níže se použijí jen při volbě nastavení MCT. Soubor mod_config/auto_combat_ai_config.txt se použije jen při volbě Soubor.	true
+mct_auto_combat_ai_MCT_value_text	Nastavení MCT	true
+mct_auto_combat_ai_MCT_value_tooltip	Vaše volby zde	true
+mct_auto_combat_ai_FILE_value_text	Soubor	true
+mct_auto_combat_ai_FILE_value_tooltip	mod_config/auto_combat_ai_config.txt || Chcete-li použít textový soubor, vytvořte složku mod_config ve složce se spustitelným souborem hry. Soubor se vytvoří automaticky při příštím spuštění hry v hlavní nabídce.	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_text	Výchozí nastavení	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_tooltip	Zvolte, aby Auto Combat AI ignorovalo MCT i textový soubor.	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_text	Neprůhlednost karet pod AI	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_tooltip	Má být karta jednotky ovládané Auto Combat AI zastřená? 0 je zcela zastřená, 255 beze změny.	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_text	Neprůhlednost karet při převzetí velení	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_tooltip	Má být karta zastřená, když zkratkou dáváte vlastní rozkazy? 0 je zcela zastřená, 255 beze změny.	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_text	Ikona AI na kartách jednotek	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_tooltip	Zobrazí malou ikonu dole na kartě jednotky.	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_text	Skrýt upozornění na kartách	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_tooltip	Když jednotku ovládá AI, skrýt upozornění jako „Zzz“ při nečinnosti a blikání karty, když jednotka zakolísá?	true
+mct_auto_combat_ai_extend_control_if_all_selected_text	Rozšířit ovládání, je-li vybráno vše	true
+mct_auto_combat_ai_extend_control_if_all_selected_tooltip	Pokud dáte Auto Combat AI všechny současné jednotky, má mod předpokládat, že chcete předat i posily a vyvolané jednotky?	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_text	Rozšířit ovládání při obráceném výběru (doporučeno)	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_tooltip	Pokud použijete zkratku, která dá Auto Combat AI vše kromě výběru, má mod předpokládat, že chcete předat i posily a vyvolané jednotky?	true
+mct_auto_combat_ai_add_button_to_enable_ai_text	Přidat tlačítko pro zapnutí AI	true
+mct_auto_combat_ai_add_button_to_enable_ai_tooltip	Chcete tlačítko na spodní liště, které dává nebo odebírá Auto Combat AI ovládání vybraných jednotek?	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_text	Zkratka: přepnout AI pro výběr	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_tooltip	K předání nebo odebrání ovládání AI vybraným jednotkám bez nového výběru.	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_text	Zabránit automatickému ovládání mágů	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_tooltip	Vyloučí uživatele Magických proudů z automatických převzetí Auto Combat AI (posily, shromažďující se jednotky atd.). Kouzelníky můžete dál předat ručně.	true
+mct_auto_combat_ai_never_control_magic_users_text	Nikdy neovládat mágy	true
+mct_auto_combat_ai_never_control_magic_users_tooltip	Nikdy neovládat uživatele Magických proudů, ani když vyberete celou armádu a předáte ji Auto Combat AI zkratkou nebo tlačítkem.	true
+mct_auto_combat_ai_start_with_auto_controlled_summons_text	Vyvolané jednotky pod AI od začátku	false
+mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Zapnuto nebo vypnuto na začátku bitvy? (Zkratku můžete během bitvy dál používat.)	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Shromážděné jednotky pod AI od začátku	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Zapnuto nebo vypnuto na začátku bitvy? (Zkratku můžete během bitvy dál používat.)	false
+mct_auto_combat_ai_spectator_camera_text	Divácká kamera	true
+mct_auto_combat_ai_spectator_camera_tooltip	Když je vaše armáda pod AI, kamera sama přechází od boje k boji. Pohněte jí a je vaše: další záběr přijde, až se jí 15 sekund nedotknete. Zkratka ji během bitvy zapne nebo vypne.	true
+mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Zkratka: výběr pro AI	false
+mct_auto_combat_ai_hotkey_for_set_ai_selection_tooltip	Touto zkratkou přejdou vybrané jednotky pod Auto Combat AI a ostatní se vrátí pod vaše velení.	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_text	Zkratka: obrácený výběr pro AI	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_tooltip	Touto zkratkou se vybrané jednotky vrátí pod vaše velení a ostatní přejdou pod Auto Combat AI.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_text	Zkratka: hlášky jednotek zap./vyp.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_tooltip	Hodí se, když jsou jednotky příliš upovídané. (Výchozí: zapnuto.)	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_text	Zkratka: vyvolané jednotky pro AI	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_tooltip	Je-li toto nastavení zapnuté před vyvoláním, vyvolané jednotky přejdou pod AI.	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_text	Zkratka: shromážděné jednotky pro AI	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_tooltip	Je-li toto nastavení zapnuté předtím, než se jednotky shromáždí, přejdou tyto jednotky pod AI.	false
+mct_auto_combat_ai_hotkey_to_override_ai_text	Zkratka: převzít velení	true
+mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Dočasně odebere vybrané jednotky Auto Combat AI, abyste jim mohli dávat rozkazy.	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_text	Zkratka: divácká kamera	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Zapne nebo vypne kameru, která sama sleduje boje, v jakékoli bitvě.	true
+mct_auto_combat_ai_seconds_for_initial_override_text	Sekundy převzetí velení	true
+mct_auto_combat_ai_seconds_for_initial_override_tooltip	Jak dlouho Auto Combat AI po zkratce čeká, než zkontroluje, zda jsou jednotky nečinné. To je čas na váš rozkaz.	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_text	Sekundy nečinnosti před vrácením velení	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_tooltip	Jak dlouho musí být jednotka po splnění vašich rozkazů nečinná, než ji Auto Combat AI znovu převezme.	true
+mct_auto_combat_ai_start_with_units_given_to_AI_text	Jednotky pro Auto Combat AI na začátku?	true
+mct_auto_combat_ai_start_with_units_given_to_AI_tooltip	Mají některé vaše jednotky na začátku každé bitvy automaticky přejít pod Auto Combat AI?	true
+mct_auto_combat_ai_NO_UNITS_value_text	Žádné	true
+mct_auto_combat_ai_NO_UNITS_value_tooltip	Ovládáte své jednotky, dokud nepoužijete tlačítko, zkratky nebo jiné možnosti.	true
+mct_auto_combat_ai_ALL_value_text	Všechny + posily	true
+mct_auto_combat_ai_ALL_value_tooltip	Na začátku každé bitvy automaticky předá Auto Combat AI všechny jednotky včetně posil a vyvolaných jednotek.	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_text	Všechny kromě šlechtice + posily	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_tooltip	Na začátku každé bitvy předá Auto Combat AI vše kromě jednoho šlechtice.	true
+mct_auto_combat_ai_REINFORCEMENTS_value_text	Posily	true
+mct_auto_combat_ai_REINFORCEMENTS_value_tooltip	Na začátku každé bitvy automaticky předá posily Auto Combat AI.||(Méně spolehlivé než zaškrtávací políčka hry pro podpůrné armády, ale umožňuje měnit ovládání během bitvy.)	true
+mct_auto_combat_ai_LAST_value_text	Jako v poslední bitvě	true
+mct_auto_combat_ai_LAST_value_tooltip	UI začíná s tím, co jste jí nechali v poslední bitvě. Jednotky, které jste si ponechali, zůstávají vám, podle typu a počtu (například dvě děla); nové typy jednotek dostane UI.||V první bitvě předejte jednotky sami.	true
+mct_auto_combat_ai_NO_HOTKEY_value_text	Ne	true
+mct_auto_combat_ai_NO_HOTKEY_value_tooltip	Možná už máte příliš mnoho zkratek a chcete se vyhnout konfliktům.	true
+mct_auto_combat_ai_SAVE_CAMERA_X_value_tooltip	Tato volba vám umožní přiřadit zkratku libovolné kombinaci kláves v nabídce ovládání hry.	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_text	Zapnout při obléhání s hradbami	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_tooltip	Hráči AI General 3 hlásili možné pády hry při obléhání s hradbami; v testech Auto Combat AI se žádný neobjevil. Zrušte zaškrtnutí, chcete-li nechat taková obléhání pod kontrolou hry. Plánovač AI od CA se pro obléhání nedoporučuje; obléhací taktiky Auto Combat AI pro ně byly napsány a změřeny.	true
+mct_auto_combat_ai_section_chasing_title	Možnosti po vítězství	false
+mct_auto_combat_ai_section_only_after_victory	Tato nastavení mění chování jednotek až po vyhlášení vítězství.	false
+mct_auto_combat_ai_chasing_channel_text	Režim pronásledování	false
+mct_auto_combat_ai_chasing_channel_tooltip	Zvolte skript, který ovládá vaše jednotky po vítězství. Plánovač AI hry ustupující nepřátele nepronásleduje; všechny tyto režimy vytvořili moddeři.	false
+mct_auto_combat_ai_BETA_value_text	beta	false
+mct_auto_combat_ai_CURRENT_value_text	aktuální	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Od 03/2025 pronásleduje režim „aktuální“ stejně jako „původní“ (který dostal drobné opravy).	false
+mct_auto_combat_ai_ORIGINAL_value_text	původní	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	Tento režim občas dostává drobné opravy, ale zachovává přístup z doby před převzetím AI General II autorem paperpancake. Jeho volbou se vzdáváte většiny budoucích změn (kromě drobných oprav).	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta bez střelby	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Použije skript beta, ale všechny jednotky bere jako jednotky pro boj zblízka a vypne „Palbu podle vlastního uvážení“ (některé jednotky střílející za pohybu mohou střílet i tak).	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	aktuální bez střelby	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_tooltip	Použije aktuální skript, ale všechny jednotky bere jako jednotky pro boj zblízka a vypne „Palbu podle vlastního uvážení“ (některé jednotky střílející za pohybu mohou střílet i tak).	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_text	původní bez střelby	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_tooltip	Použije původní skript, ale všechny jednotky bere jako jednotky pro boj zblízka a vypne „Palbu podle vlastního uvážení“ (některé jednotky střílející za pohybu mohou střílet i tak).	false
+mct_auto_combat_ai_allies_are_expendable_text	Spojenci jsou postradatelní	false
+mct_auto_combat_ai_allies_are_expendable_tooltip	Novější režimy pronásledování se vyhýbají palbě do vlastních jednotek. A spojenecké armády, které neovládáte: mají se považovat za postradatelné?	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_text	Konec řádění brát jako shromáždění	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_tooltip	Mají se jednotky, kterým končí řádění, brát jako shromažďující se jednotky? Pokud ano, AI je převezme, ale JEN když je zapnuté automatické ovládání shromážděných jednotek (zkratka nebo startovní možnost).	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_text	Zabránit automatickému ovládání	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_tooltip	Mod někdy automaticky přebírá jednotky (posily, shromažďující se jednotky...). Má v těchto případech vynechat jednotky se schopnostmi? Můžete mu je dál předat tlačítkem nebo zkratkou. Zde kouzla JSOU schopnosti, pasivní schopnosti NEJSOU.	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_tooltip	Běžné automatické ovládání všech jednotek (staré nastavení „Zabránit automatickému ovládání mágů“ může dál platit).	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_text	Jednotlivé bytosti se schopnostmi	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_tooltip	Postavy, draci, Páni proměn atd.	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_text	Cokoli se schopnostmi	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_tooltip	Jednotlivé bytosti a jednotky se schopnostmi, jako Černokněžníci ohně zkázy, jezdci na terradonech, gyrobombardéry atd.	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_text	Jen mágové	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_tooltip	(„Jen mágové“ opakuje staré nastavení „Zabránit automatickému ovládání mágů“. Stačí jedno z nich.)	false
+mct_auto_combat_ai_section_tactics_title	Taktiky Auto Combat AI	true
+mct_auto_combat_ai_tactics_mode_text	Taktiky	true
+mct_auto_combat_ai_tactics_mode_tooltip	Co Auto Combat AI přidává k AI hry.||Asistence: když útočíte, vaše armáda AI dostane rozkaz k útoku (v polních bitvách celá armáda vyrazí na nepřátelskou armádu); když se bráníte v poli, drží pozici, dokud nepřijde nepřítel. Nečinná jednotka dostane jeden rozkaz na užitečný cíl (nepřátelé, kteří už bojují s vašimi jednotkami, výhodní soupeři, udržení armády pohromadě) a hned se vrátí AI.||Jen útočný plán: rozkaz k útoku, bez pomoci nečinným jednotkám.||Vypnuto: chování AI General 3.	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_text	Asistence (doporučeno)	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_tooltip	Rozkaz k útoku a pomoc nečinným jednotkám.	true
+mct_auto_combat_ai_TACTICS_PLAN_value_text	Jen útočný plán	true
+mct_auto_combat_ai_TACTICS_PLAN_value_tooltip	Jen rozkaz k útoku.	true
+mct_auto_combat_ai_TACTICS_OFF_value_text	Vypnuto	true
+mct_auto_combat_ai_TACTICS_OFF_value_tooltip	Chování AI General 3 bez taktik Auto Combat AI.	true
+mct_auto_combat_ai_tactics_in_field_text	Pomoc v polních bitvách	true
+mct_auto_combat_ai_tactics_in_field_tooltip	Taktiky Auto Combat AI v polních bitvách, kde útočíte: rozkaz k útoku, pomoc nečinným jednotkám (s delším čekáním: nečinná jednotka tam může být záloha), útoky jízdy, ochrana šlechticů. Vypnuto: žádná z nich tam nepůsobí, ani bonusy k útoku vašich šlechticů; schopnosti armády a volba kouzel fungují dál. Při obléhání pomáhá vždy.	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_text	Obléhání: sekundy nečinnosti před pomocí	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Jak dlouho smí jednotka při obléhání, kde útočíte, nečinně stát, než jí Auto Combat AI dá rozkaz.	true
+mct_auto_combat_ai_tactics_field_idle_seconds_text	Pole: sekundy nečinnosti před pomocí	true
+mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Jak dlouho smí jednotka v polní bitvě, kde útočíte, nečinně stát, než jí Auto Combat AI dá rozkaz.	true
+mct_auto_combat_ai_tactics_write_log_text	Zapisovat záznam bitvy	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Zapisuje auto_combat_ai_log.txt do složky hry během vašich bitev, v útoku i v obraně (užitečné pro hlášení chyb).	true
+mct_auto_combat_ai_army_abilities_text	Schopnosti armády	true
+mct_auto_combat_ai_army_abilities_tooltip	AI hry nikdy nepoužívá vaše schopnosti armády (moci vpravo na obrazovce bitvy). Auto Combat AI použije každou připravenou, jakmile začne boj zblízka, tam, kde bojuje nejvíc vašich jednotek. Používá také posílení útoku a rychlosti šlechticů a hrdinů, které ovládá, těsně před střetem.	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Když je celá armáda pod AI	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_tooltip	Použije je jen tehdy, když je každá jednotka vaší armády pod ovládáním AI (když hrajete sami, zůstanou vám).	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_text	Vždy	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_tooltip	Použije je, jakmile je aspoň jedna vaše jednotka pod ovládáním AI.	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_text	Nikdy	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_tooltip	Schopnosti armády používáte sami.	true
+mct_auto_combat_ai_ai_spells_text	Kouzla sesílaná AI	true
+mct_auto_combat_ai_ai_spells_tooltip	Která kouzla smí vaši šlechtici a hrdinové sesílat, když je ovládá AI. Převezměte kouzelníka zpět, abyste je sesílali sami: vrátí se asi za 2 sekundy. Kouzla přidaná jinými mody omezena nejsou.	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_text	Všechna	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_tooltip	AI hry sesílá, co chce.	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_text	Bez útočných kouzel	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_tooltip	Jen posílení, oslabení, léčení a vyvolávání: žádné útočné kouzlo nemůže zasáhnout vaše vlastní jednotky.	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_text	Bez Magických proudů	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_tooltip	Jen schopnosti a kouzla, která nestojí žádné Magické proudy: AI je všechny nechá vám.	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_text	Žádná	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_tooltip	Vaši kouzelníci bojují, ale nesesílají kouzla.	true
+mct_auto_combat_ai_tactics_in_defence_text	Pomoc při obraně	true
+mct_auto_combat_ai_tactics_in_defence_tooltip	V bitvách, kde se bráníte, polních i o sídlo, drží jednotky pozici, dokud k nim boj nedorazí; pak nečinná jednotka dostane rozkaz se připojit. V sídle až když je nepřítel velmi blízko, aby se hradby neopustily příliš brzy. Vypnuto: v bitvách, kde se bráníte, nepůsobí žádná taktika kromě stavby obrany.	true
+mct_auto_combat_ai_tactics_build_defences_text	Stavět obranu	true
+mct_auto_combat_ai_tactics_build_defences_tooltip	Při obraně sídla s alespoň třemi čtvrtinami armády svěřenými AI: během rozmístění a bitvy zásoby koupí věže a barikády (nejdřív věže, pak místa nejblíž nepříteli). Vypnuto: postavíte je sami.	true
+mct_auto_combat_ai_tactics_protect_heroes_text	Chránit zraněné šlechtice a hrdiny	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Šlechtic nebo hrdina pod 30 % zdraví, který bojuje daleko od armády, se k ní jednou vrátí (nejvýše jednou za 30 sekund), než ho AI znovu pošle do boje.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_text	Cyklické útoky jezdectva	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	V polních bitvách jezdectvo zaklesnuté 12 sekund v boji zblízka ustoupí o 70 metrů a AI znovu zaútočí.	true
+mct_auto_combat_ai_tactics_withdraw_rest_text	Stahovat těžce zraněné jezdectvo a monstra (experimentální)	true
+mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Ve výchozím stavu vypnuto. Jezdectvo, vůz nebo monstrum pod 30 % životů v boji zblízka ustoupí za armádu a odpočívá tam, stále pod správou AI (nevrátí se pod vaši kontrolu); znovu bojuje, když se přiblíží nepřítel. Může vás stát vyrovnanou bitvu.	true
+mct_auto_combat_ai_preset_text	Předvolba	true
+mct_auto_combat_ai_preset_tooltip	Zvolte předvolbu a jedním kliknutím nastavte hlavní možnosti níže. Potom můžete kteroukoli z nich změnit.	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_text	Vlastní	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_tooltip	Vaše vlastní volby (nic se nemění).	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_text	Plně autonomní	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_tooltip	AI za vás vybojuje celou bitvu: celá armáda na začátku každé bitvy (včetně šlechtice), posily, vyvolané a shromážděné jednotky, schopnosti armády a všechny taktiky Auto Combat AI (útočný plán, pomoc nečinným jednotkám, obrana, ochrana šlechticů).	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_text	Poloautomatické	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_tooltip	AI bojuje s vašimi vojsky; vy si necháte šlechtice, hrdiny a monstra se schopnostmi (kouzla, posílení) a schopnosti armády. Vyvolané a shromážděné jednotky přejdou pod AI.	true
+mct_auto_combat_ai_PRESET_ASSIST_value_text	Jen asistent	true
+mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Sami volíte, které jednotky AI dostane (tlačítko na spodní liště nebo zkratky); Auto Combat AI těmto jednotkám pomáhá. Schopnosti armády jen tehdy, když je celá armáda pod AI.	true
+auto_combat_ai_ui_army_abilities_on	Automatické schopnosti armády: ZAPNUTO (kliknutím je budete používat sami)	true
+auto_combat_ai_ui_army_abilities_off	Automatické schopnosti armády: VYPNUTO (kliknutím je bude používat Auto Combat AI)	true
+auto_combat_ai_ui_ai_button	Auto Combat AI: předat vybrané jednotky AI, nebo je vzít zpět; bez výběru celou armádu. (Hvězda vedle jen zapíná a vypíná schopnosti armády.)	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI je v této bitvě vypnutý: zapnutý je také AI General 3, AI Army Control nebo AI Generalissimus. Oba mody by ovládaly stejné jednotky. Jeden z nich vypněte v launcheru (správce modů).	true
+auto_combat_ai_ui_thumbs_up	Tvoje poslední bitva byla vyhrána pod velením Auto Combat AI! Pokud se vám tento mod líbí, palec nahoru na jeho stránce ve Workshopu služby Steam pomůže ostatním hráčům ho najít. Tato zpráva se zobrazí jen jednou.	true

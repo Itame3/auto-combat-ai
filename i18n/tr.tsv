@@ -1,0 +1,164 @@
+mct_auto_combat_ai_description	Savaşta ordunun tamamını ya da bir kısmını Auto Combat AI taktikleriyle yapay zekâya devret. Başlamak için seçeneklerde "Tamamen otonom" ön ayarını seç (her savaşta tüm ordu) ya da savaşta alt çubuktaki yapay zekâ düğmesine tıkla (seçim yoksa tüm orduyu alır).	true
+mct_auto_combat_ai_section_configuration_source_title	Yapılandırma kaynağı	true
+mct_auto_combat_ai_section_init_title	Savaş başlangıcı seçenekleri	true
+mct_auto_combat_ai_section_only_changed_on_load	Not: Savaş başlangıcı seçeneklerini savaş sırasında değiştirirsen değişiklikler ancak bir sonraki savaşta geçerli olur.	true
+mct_auto_combat_ai_section_main_title	Ana kısayollar	true
+mct_auto_combat_ai_section_ui_indicators_title	Diğer arayüz göstergeleri	true
+mct_auto_combat_ai_section_misc_title	Çeşitli	true
+mct_auto_combat_ai_option_which_config_text	Hangi yapılandırma kullanılsın?	true
+mct_auto_combat_ai_option_which_config_tooltip	Ön ayarı ve diğer seçenekleri görmüyorsan burada MCT ayarlarını seç. Aşağıdaki bölümler yalnızca MCT ayarlarını seçersen kullanılır. mod_config/auto_combat_ai_config.txt dosyası yalnızca Dosya'yı seçersen kullanılır.	true
+mct_auto_combat_ai_MCT_value_text	MCT ayarları	true
+mct_auto_combat_ai_MCT_value_tooltip	Buradaki seçimlerin	true
+mct_auto_combat_ai_FILE_value_text	Dosya	true
+mct_auto_combat_ai_FILE_value_tooltip	mod_config/auto_combat_ai_config.txt || Metin dosyasını kullanmak için oyunun exe dosyasının bulunduğu klasörde mod_config adlı bir klasör oluştur. Dosya, oyunu bir sonraki başlatışında ana menüye gelince otomatik oluşturulur.	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_text	Varsayılan ayarlar	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_tooltip	Auto Combat AI'nin hem MCT'yi hem de metin dosyasını yok sayması için bunu seç.	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_text	Yapay zekâdaki birlik kartı opaklığı	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_tooltip	Auto Combat AI'nin kontrol ettiği birliğin kartı soluk görünsün mü? 0 tamamen soluk, 255 değişmeden.	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_text	Kontrolü geri alırken kart opaklığı	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_tooltip	Kısayolla kendi emirlerini verirken kart soluk görünsün mü? 0 tamamen soluk, 255 değişmeden.	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_text	Birlik kartında yapay zekâ simgesi	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_tooltip	Birlik kartının altına küçük bir simge koyar.	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_text	Kart bildirimlerini gizle	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_tooltip	Bir birlik yapay zekâ kontrolündeyken boşta kalma "Zzz" işareti ve birlik sarsıldığında kartın yanıp sönmesi gibi bildirimler gizlensin mi?	true
+mct_auto_combat_ai_extend_control_if_all_selected_text	Hepsi seçiliyse kontrolü genişlet	true
+mct_auto_combat_ai_extend_control_if_all_selected_tooltip	Mevcut tüm birliklerini Auto Combat AI'ye verirsen mod, takviyeleri ve çağrılan birlikleri de vermek istediğini varsaysın mı?	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_text	Ters seçimde kontrolü genişlet (önerilir)	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_tooltip	Seçili olanlar dışındaki her şeyi Auto Combat AI'ye veren kısayolu kullanırsan mod, takviyeleri ve çağrılan birlikleri de vermek istediğini varsaysın mı?	true
+mct_auto_combat_ai_add_button_to_enable_ai_text	Yapay zekâyı açma düğmesi ekle	true
+mct_auto_combat_ai_add_button_to_enable_ai_tooltip	Alt çubukta, seçili birliklerin kontrolünü Auto Combat AI'ye veren ya da ondan geri alan düğme olsun mu?	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_text	Kısayol: seçim için yapay zekâyı aç/kapa	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_tooltip	Tüm seçimi yeniden yapmadan seçili birliklere yapay zekâ kontrolü vermek ya da almak için.	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_text	Büyücülerin otomatik kontrolünü engelle	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_tooltip	Büyü Rüzgârları kullanıcılarını Auto Combat AI'nin otomatik devralmalarından (takviyeler, toparlanan birlikler vb.) hariç tutar. Büyücülerini yine elle verebilirsin.	true
+mct_auto_combat_ai_never_control_magic_users_text	Büyücüleri asla kontrol etme	true
+mct_auto_combat_ai_never_control_magic_users_tooltip	Tüm ordunu seçip kısayol ya da düğmeyle Auto Combat AI'ye versen bile Büyü Rüzgârları kullanıcılarını asla kontrol etme.	true
+mct_auto_combat_ai_start_with_auto_controlled_summons_text	Çağrılanlar baştan yapay zekâda	false
+mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Savaşın başında açık mı kapalı mı? (Savaş sırasında kısayolu yine kullanabilirsin.)	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Toparlananlar baştan yapay zekâda	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Savaşın başında açık mı kapalı mı? (Savaş sırasında kısayolu yine kullanabilirsin.)	false
+mct_auto_combat_ai_spectator_camera_text	İzleyici kamerası	true
+mct_auto_combat_ai_spectator_camera_tooltip	Ordun yapay zekâdayken kamera kendi kendine çatışmadan çatışmaya geçer. Hareket ettirirsen senindir: 15 saniye dokunmazsan sıradaki görüntü gelir. Bir kısayol onu savaş sırasında açar veya kapatır.	true
+mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Kısayol: seçimi yapay zekâya ver	false
+mct_auto_combat_ai_hotkey_for_set_ai_selection_tooltip	Bu kısayolla seçili birlikler Auto Combat AI'ye geçer, diğerleri senin kontrolüne döner.	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_text	Kısayol: ters seçimi yapay zekâya ver	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_tooltip	Bu kısayolla seçili birlikler senin kontrolüne döner, diğerleri Auto Combat AI'ye geçer.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_text	Kısayol: birlik konuşmaları açık/kapalı	false
+mct_auto_combat_ai_hotkey_for_unit_responses_tooltip	Birliklerin fazla konuşkan olduğunda işe yarar. (Varsayılan: açık.)	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_text	Kısayol: çağrılanları yapay zekâya ver	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_tooltip	Bu ayar bir çağırmadan önce açıksa çağrılan birlikler yapay zekâya geçer.	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_text	Kısayol: toparlananları yapay zekâya ver	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_tooltip	Bu ayar birlikler toparlanmadan önce açıksa bu birlikler yapay zekâya geçer.	false
+mct_auto_combat_ai_hotkey_to_override_ai_text	Kısayol: kontrolü geri al	true
+mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Seçili birlikleri geçici olarak Auto Combat AI'den alır, böylece onlara emir verebilirsin.	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_text	Kısayol: izleyici kamerası	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Çatışmaları kendi kendine izleyen kamerayı her savaşta açar veya kapatır.	true
+mct_auto_combat_ai_seconds_for_initial_override_text	Kontrolü geri alma süresi (saniye)	true
+mct_auto_combat_ai_seconds_for_initial_override_tooltip	Kısayoldan sonra Auto Combat AI'nin birliklerin boşta olup olmadığını kontrol etmeden önce ne kadar bekleyeceği. Emrini vermek için olan süren budur.	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_text	Kontrolü bırakmadan önce boşta kalma (saniye)	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_tooltip	Emirlerini tamamladıktan sonra bir birliğin, Auto Combat AI kontrolü geri almadan önce ne kadar boşta kalması gerektiği.	true
+mct_auto_combat_ai_start_with_units_given_to_AI_text	Başta birlikler Auto Combat AI'ye verilsin mi?	true
+mct_auto_combat_ai_start_with_units_given_to_AI_tooltip	Her savaşın başında birliklerinin bir kısmı otomatik olarak Auto Combat AI'ye verilsin mi?	true
+mct_auto_combat_ai_NO_UNITS_value_text	Hiçbiri	true
+mct_auto_combat_ai_NO_UNITS_value_tooltip	Düğmeyi, kısayolları ya da diğer seçenekleri kullanana kadar birliklerini sen yönetirsin.	true
+mct_auto_combat_ai_ALL_value_text	Tümü + takviyeler	true
+mct_auto_combat_ai_ALL_value_tooltip	Her savaşın başında takviyeler ve çağrılan birlikler dahil tüm birliklerini otomatik olarak Auto Combat AI'ye verir.	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_text	Lord hariç tümü + takviyeler	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_tooltip	Her savaşın başında bir lord dışında her şeyi Auto Combat AI'ye verir.	true
+mct_auto_combat_ai_REINFORCEMENTS_value_text	Takviyeler	true
+mct_auto_combat_ai_REINFORCEMENTS_value_tooltip	Her savaşın başında takviyeleri otomatik olarak Auto Combat AI'ye verir.||(Oyunun destek ordusu kutucuklarından daha az sağlam, ama savaş sırasında kontrolü değiştirmeye izin verir.)	true
+mct_auto_combat_ai_LAST_value_text	Son savaştaki gibi	true
+mct_auto_combat_ai_LAST_value_tooltip	Yapay zekâ, son savaşta ona bıraktıklarınızla başlar. Kendinize ayırdığınız birlikler türüne ve sayısına göre sizde kalır (örneğin iki top); yeni birlik türleri yapay zekâya gider.||İlk savaşta birlikleri kendiniz verin.	true
+mct_auto_combat_ai_NO_HOTKEY_value_text	Hayır	true
+mct_auto_combat_ai_NO_HOTKEY_value_tooltip	Belki zaten çok fazla kısayolun var ve çakışmalardan kaçınmak istiyorsun.	true
+mct_auto_combat_ai_SAVE_CAMERA_X_value_tooltip	Bu seçim, kısayolu oyunun kontroller menüsünde istediğin tuş birleşimine atamana izin verir.	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_text	Surlu kuşatmalarda etkinleştir	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_tooltip	AI General 3 oyuncuları surlu kuşatmalarda olası çökmeler bildirdi; Auto Combat AI testlerinde hiç görülmedi. Bu kuşatmaları oyunun kontrolüne bırakmak için işareti kaldır. CA'nın yapay zekâ planlayıcısı kuşatmalar için önerilmez; Auto Combat AI'nin kuşatma taktikleri bunlar için yazıldı ve ölçüldü.	true
+mct_auto_combat_ai_section_chasing_title	Zafer sonrası seçenekler	false
+mct_auto_combat_ai_section_only_after_victory	Bu ayarlar birliklerin davranışını yalnızca zafer ilan edildikten sonra değiştirir.	false
+mct_auto_combat_ai_chasing_channel_text	Takip modu	false
+mct_auto_combat_ai_chasing_channel_tooltip	Zaferden sonra birliklerini yönetecek betiği seç. Oyunun yapay zekâ planlayıcısı kaçan düşmanları takip etmez; bu modların hepsi modcular tarafından yapıldı.	false
+mct_auto_combat_ai_BETA_value_text	beta	false
+mct_auto_combat_ai_CURRENT_value_text	güncel	false
+mct_auto_combat_ai_CURRENT_value_tooltip	03/2025'ten beri "güncel" mod, "orijinal" ile aynı şekilde takip eder (küçük düzeltmeler aldı).	false
+mct_auto_combat_ai_ORIGINAL_value_text	orijinal	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	Bu mod bazen küçük düzeltmeler alır ama paperpancake AI General II'yi devralmadan önceki yaklaşımı korur. Seçersen gelecekteki değişikliklerin çoğundan (küçük düzeltmeler hariç) vazgeçmiş olursun.	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta, ateşsiz	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Beta betiğini kullanır ama tüm birlikleri yakın dövüşçü sayar ve "Serbest Atış"ı kapatır (hareket hâlinde ateş eden bazı birlikler yine de ateş edebilir).	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	güncel, ateşsiz	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_tooltip	Güncel betiği kullanır ama tüm birlikleri yakın dövüşçü sayar ve "Serbest Atış"ı kapatır (hareket hâlinde ateş eden bazı birlikler yine de ateş edebilir).	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_text	orijinal, ateşsiz	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_tooltip	Orijinal betiği kullanır ama tüm birlikleri yakın dövüşçü sayar ve "Serbest Atış"ı kapatır (hareket hâlinde ateş eden bazı birlikler yine de ateş edebilir).	false
+mct_auto_combat_ai_allies_are_expendable_text	Müttefikler gözden çıkarılabilir	false
+mct_auto_combat_ai_allies_are_expendable_tooltip	Yeni takip modları senin birliklerine dost ateşinden kaçınır. Peki kontrol etmediğin müttefik ordular: gözden çıkarılabilir mi sayılsın?	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_text	Çılgınca hücumun bitişini toparlanma gibi say	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_tooltip	Çılgınca hücumu biten birlikler toparlanan birlikler gibi sayılsın mı? Evet ise yapay zekâ onları devralır, ama YALNIZCA toparlanan birliklerin otomatik kontrolü açıksa (kısayol ya da başlangıç seçeneği).	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_text	Şunların otomatik kontrolünü engelle	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_tooltip	Mod bazen birlikleri otomatik olarak devralır (takviyeler, toparlanan birlikler...). Bu durumlarda yetenekli birlikler dışarıda bırakılsın mı? Onları düğme ya da kısayolla yine verebilirsin. Burada büyüler yetenek SAYILIR, pasif yetenekler SAYILMAZ.	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_tooltip	Tüm birlikler için normal otomatik kontrol (eski "Büyücülerin otomatik kontrolünü engelle" ayarı hâlâ geçerli olabilir).	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_text	Yetenekli tekil varlıklar	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_tooltip	Karakterler, ejderhalar, Değişim Lordları vb.	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_text	Yetenekli her şey	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_tooltip	Tekil varlıklar ve Kıyametateşi Varlokları, Terradon Binicileri, Jirobomberler gibi yetenekli birlikler vb.	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_text	Yalnızca büyücüler	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_tooltip	("Yalnızca büyücüler", eski "Büyücülerin otomatik kontrolünü engelle" ayarıyla aynıdır. Biri yeterli.)	false
+mct_auto_combat_ai_section_tactics_title	Auto Combat AI taktikleri	true
+mct_auto_combat_ai_tactics_mode_text	Taktikler	true
+mct_auto_combat_ai_tactics_mode_tooltip	Auto Combat AI'nin oyunun yapay zekâsına ekledikleri.||Destek: saldırdığında yapay zekâ ordun saldırı emri alır (meydan savaşlarında tüm ordu düşman ordusunun üzerine yürür); meydan savaşında savunmadayken düşman gelene kadar mevzisini korur. Boşta kalan birlik faydalı bir hedefe (birliklerinle zaten savaşan düşmanlar, iyi eşleşmeler, toplu ordu) tek bir emir alır, sonra hemen yapay zekâya döner.||Yalnızca saldırı planı: saldırı emri, boştaki birliklere yardım yok.||Kapalı: AI General 3 davranışı.	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_text	Destek (önerilir)	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_tooltip	Saldırı emri ve boştaki birliklere yardım.	true
+mct_auto_combat_ai_TACTICS_PLAN_value_text	Yalnızca saldırı planı	true
+mct_auto_combat_ai_TACTICS_PLAN_value_tooltip	Yalnızca saldırı emri.	true
+mct_auto_combat_ai_TACTICS_OFF_value_text	Kapalı	true
+mct_auto_combat_ai_TACTICS_OFF_value_tooltip	Auto Combat AI taktikleri olmadan AI General 3 davranışı.	true
+mct_auto_combat_ai_tactics_in_field_text	Meydan savaşlarında yardım	true
+mct_auto_combat_ai_tactics_in_field_tooltip	Saldırdığın meydan savaşlarında Auto Combat AI taktikleri: saldırı emri, boştaki birliklere yardım (daha uzun bekleme ile: orada boştaki birlik bir yedek olabilir), süvari hücumları, lordların korunması. Kapalı: orada hiçbiri çalışmaz, lordlarının hücum güçlendirmeleri de; ordu yetenekleri ve büyü seçeneği çalışmaya devam eder. Kuşatmalarda her zaman yardım edilir.	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_text	Kuşatma: yardımdan önce boşta kalma (saniye)	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Saldırdığın bir kuşatmada bir birliğin, Auto Combat AI ona emir vermeden önce ne kadar boşta kalabileceği.	true
+mct_auto_combat_ai_tactics_field_idle_seconds_text	Meydan: yardımdan önce boşta kalma (saniye)	true
+mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Saldırdığın bir meydan savaşında bir birliğin, Auto Combat AI ona emir vermeden önce ne kadar boşta kalabileceği.	true
+mct_auto_combat_ai_tactics_write_log_text	Savaş günlüğü yaz	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Savaşların sırasında, saldırıda ve savunmada, oyun klasörüne auto_combat_ai_log.txt yazar (hata bildirmek için faydalı).	true
+mct_auto_combat_ai_army_abilities_text	Ordu yetenekleri	true
+mct_auto_combat_ai_army_abilities_tooltip	Oyunun yapay zekâsı ordu yeteneklerini (savaş ekranının sağındaki güçler) asla kullanmaz. Auto Combat AI, yakın dövüş başlar başlamaz hazır olan her yeteneği birliklerinin en çok savaştığı yerde kullanır. Ayrıca kontrol ettiği lordların ve kahramanların hücum ve hız güçlendirmelerini temastan hemen önce kullanır.	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Tüm ordu yapay zekâdayken	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_tooltip	Yalnızca ordundaki her birlik yapay zekâ kontrolündeyken kullanır (kendin oynarken sende kalır).	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_text	Her zaman	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_tooltip	Birliklerinden en az biri yapay zekâ kontrolündeyken kullanır.	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_text	Asla	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_tooltip	Ordu yeteneklerini kendin kullanırsın.	true
+mct_auto_combat_ai_ai_spells_text	Yapay zekânın yaptığı büyüler	true
+mct_auto_combat_ai_ai_spells_tooltip	Yapay zekâ kontrol ederken lordlarının ve kahramanlarının hangi büyüleri yapabileceği. Büyüleri kendin yapmak için büyücüyü geri al: yaklaşık 2 saniyede geri gelirler. Diğer modların eklediği büyüler sınırlanmaz.	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_text	Hepsi	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_tooltip	Oyunun yapay zekâsı istediği büyüyü yapar.	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_text	Hasar büyüsü yok	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_tooltip	Yalnızca güçlendirme, zayıflatma, iyileştirme ve çağırma: hiçbir hasar büyüsü kendi birliklerini vuramaz.	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_text	Büyü Rüzgârları harcanmaz	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_tooltip	Yalnızca Büyü Rüzgârları harcamayan yetenekler ve büyüler: yapay zekâ hepsini sana bırakır.	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_text	Hiçbiri	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_tooltip	Büyücülerin savaşır ama büyü yapmaz.	true
+mct_auto_combat_ai_tactics_in_defence_text	Savunmada yardım	true
+mct_auto_combat_ai_tactics_in_defence_tooltip	Savunmada olduğun savaşlarda, meydan ya da yerleşim, birlikler çarpışma onlara ulaşana kadar mevzilerini korur; sonra boştaki birlik savaşa katılma emri alır. Yerleşimde ancak düşman çok yaklaştığında, surlar erken bırakılmasın diye. Kapalı: savunmada olduğun savaşlarda savunma inşası dışında hiçbir taktik çalışmaz.	true
+mct_auto_combat_ai_tactics_build_defences_text	Savunma kur	true
+mct_auto_combat_ai_tactics_build_defences_tooltip	Ordunun en az dörtte üçü yapay zekâdayken bir yerleşimi savunurken: konuşlanmada ve savaş sırasında erzakın kuleler ve barikatlar alır (önce kuleler, sonra düşmana en yakın noktalar). Kapalı: onları kendin yerleştirirsin.	true
+mct_auto_combat_ai_tactics_protect_heroes_text	Yaralı lordları ve kahramanları koru	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Canı %30'un altında olup ordudan uzakta savaşan bir lord ya da kahraman, yapay zekâ onu yeniden göndermeden önce orduya bir kez döner (en fazla 30 saniyede bir).	true
+mct_auto_combat_ai_tactics_cavalry_cycle_text	Süvarilerin döngüsel hücumları	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	Meydan savaşlarında yakın dövüşte 12 saniye takılı kalan süvari 70 metre geri çekilir, ardından yapay zekâ yeniden hücum eder.	true
+mct_auto_combat_ai_tactics_withdraw_rest_text	Ağır yaralı süvari ve canavarları geri çek (deneysel)	true
+mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Varsayılan olarak kapalı. Yakın dövüşte can puanı %30'un altına düşen süvari, savaş arabası veya canavar ordunun arkasına çekilir ve orada dinlenir, yine yapay zekâ tarafından yönetilir (sana geri verilmez); bir düşman yaklaşınca yeniden savaşır. Çekişmeli bir savaşa mal olabilir.	true
+mct_auto_combat_ai_preset_text	Ön ayar	true
+mct_auto_combat_ai_preset_tooltip	Aşağıdaki ana seçenekleri tek tıkla ayarlamak için bir ön ayar seç. Sonra istediğin seçeneği değiştirebilirsin.	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_text	Özel	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_tooltip	Kendi seçimlerin (hiçbir şey değişmez).	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_text	Tamamen otonom	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_tooltip	Yapay zekâ tüm savaşı senin yerine yürütür: her savaşın başında tüm ordun (lord dahil), takviyeler, çağrılan ve toparlanan birlikler, ordu yetenekleri ve tüm Auto Combat AI taktikleri (saldırı planı, boştaki birliklere yardım, savunma, lord koruması).	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_text	Yarı otomatik	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_tooltip	Yapay zekâ birliklerinle savaşır; lordunu, yetenekli kahraman ve canavarlarını (büyüler, güçlendirmeler) ve ordu yeteneklerini sen tutarsın. Çağrılan ve toparlanan birlikler yapay zekâya geçer.	true
+mct_auto_combat_ai_PRESET_ASSIST_value_text	Yalnızca asistan	true
+mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Yapay zekânın hangi birlikleri alacağını sen seçersin (alt çubuk düğmesi ya da kısayollar); Auto Combat AI bu birliklere yardım eder. Ordu yetenekleri yalnızca tüm ordun yapay zekâdayken.	true
+auto_combat_ai_ui_army_abilities_on	Otomatik ordu yetenekleri: AÇIK (kendin kullanmak için tıkla)	true
+auto_combat_ai_ui_army_abilities_off	Otomatik ordu yetenekleri: KAPALI (Auto Combat AI kullansın diye tıkla)	true
+auto_combat_ai_ui_ai_button	Auto Combat AI: seçili birlikleri yapay zekâya ver ya da geri al; seçim yoksa tüm orduyu. (Yanındaki yıldız yalnızca ordu yeteneklerini açıp kapatır.)	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI bu savaşta kapalı: AI General 3, AI Army Control ya da AI Generalissimus de etkin. İki mod aynı birlikleri kontrol ederdi. Başlatıcıda (mod yöneticisi) birinin işaretini kaldır.	true
+auto_combat_ai_ui_thumbs_up	Son savaşın Auto Combat AI komutasında kazanıldı! Bu modu beğendiysen, Steam Atölyesi sayfasında bir beğeni diğer oyuncuların onu bulmasına yardım eder. Bu mesaj yalnızca bir kez görünür.	true

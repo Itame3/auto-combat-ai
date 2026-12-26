@@ -1,0 +1,185 @@
+mct_auto_combat_ai_title	Auto Combat AI	true
+mct_auto_combat_ai_description	Confiez tout ou partie de votre armée à l'IA en bataille, avec les tactiques d'Auto Combat AI. Pour commencer, au choix : le préréglage « Totalement autonome » dans les options (toute l'armée, à chaque bataille), ou un clic sur le bouton IA de la barre du bas en bataille (sans sélection, il prend toute l'armée).	true
+mct_auto_combat_ai_section_configuration_source_title	Source de la configuration	true
+mct_auto_combat_ai_section_init_title	Options de début de bataille	true
+mct_auto_combat_ai_section_only_changed_on_load	Remarque : si vous changez les options de début de bataille pendant une bataille, elles ne s'appliqueront qu'à partir de la bataille suivante.	true
+mct_auto_combat_ai_section_main_title	Raccourcis principaux	true
+mct_auto_combat_ai_section_ui_indicators_title	Autres indicateurs d'interface	true
+mct_auto_combat_ai_section_misc_title	Divers	true
+mct_auto_combat_ai_option_which_config_text	Quelle configuration utiliser ?	true
+mct_auto_combat_ai_option_which_config_tooltip	Si vous ne voyez pas le préréglage ni les autres options, choisissez ici les réglages MCT. Les sections ci-dessous ne sont utilisées que si vous choisissez les réglages MCT. Le fichier mod_config/auto_combat_ai_config.txt n'est utilisé que si vous choisissez Fichier.	true
+mct_auto_combat_ai_MCT_value_text	Réglages MCT	true
+mct_auto_combat_ai_MCT_value_tooltip	Vos choix ici	true
+mct_auto_combat_ai_FILE_value_text	Fichier	true
+mct_auto_combat_ai_FILE_value_tooltip	mod_config/auto_combat_ai_config.txt || Pour utiliser le fichier texte, créez un dossier nommé mod_config dans le dossier qui contient l'exécutable du jeu. Le fichier sera créé automatiquement au prochain lancement du jeu, en arrivant au menu principal.	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_text	Réglages par défaut	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_tooltip	Choisissez ceci pour qu'Auto Combat AI ignore à la fois MCT et le fichier texte.	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_text	Opacité des cartes d'unité sous l'IA	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_tooltip	La carte d'une unité contrôlée par Auto Combat AI doit-elle apparaître voilée ? 0 : complètement voilée. 255 : inchangée.	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_text	Opacité des cartes en reprise de contrôle	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_tooltip	La carte d'une unité doit-elle apparaître voilée quand vous utilisez le raccourci pour lui donner vos propres ordres ? 0 : complètement voilée. 255 : inchangée.	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_text	Icône IA sur les cartes d'unité	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_tooltip	Affiche une petite icône en bas de la carte d'unité.	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_text	Masquer les notifications des cartes	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_tooltip	Quand une unité est contrôlée par l'IA, masquer les notifications comme le « Zzz » d'inactivité et le clignotement de la carte quand l'unité vacille ?	true
+mct_auto_combat_ai_extend_control_if_all_selected_text	Étendre le contrôle si tout est sélectionné	true
+mct_auto_combat_ai_extend_control_if_all_selected_tooltip	Si vous donnez toutes vos unités actuelles à Auto Combat AI, le mod doit-il considérer que vous voulez aussi lui donner vos renforts et vos unités invoquées ?	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_text	Étendre le contrôle en sélection inversée (conseillé)	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_tooltip	Si vous utilisez le raccourci qui donne à Auto Combat AI tout sauf les unités sélectionnées, le mod doit-il considérer que vous voulez aussi lui donner vos renforts et vos unités invoquées ?	true
+mct_auto_combat_ai_add_button_to_enable_ai_text	Ajouter un bouton pour activer l'IA	true
+mct_auto_combat_ai_add_button_to_enable_ai_tooltip	Voulez-vous le bouton de la barre du bas qui donne ou retire à Auto Combat AI le contrôle des unités sélectionnées ?	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_text	Raccourci pour basculer l'IA sur la sélection	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_tooltip	Pour donner ou retirer le contrôle de l'IA aux unités sélectionnées sans refaire toute la sélection.	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_text	Empêcher le contrôle automatique des magiciens	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_tooltip	Exclut les utilisateurs des Vents de magie des prises de contrôle automatiques d'Auto Combat AI (renforts, unités ralliées, etc.). Vous pourrez toujours lui confier vos lanceurs de sorts à la main.	true
+mct_auto_combat_ai_never_control_magic_users_text	Ne jamais contrôler les magiciens	true
+mct_auto_combat_ai_never_control_magic_users_tooltip	Ne jamais contrôler les utilisateurs des Vents de magie, même si vous sélectionnez toute votre armée et utilisez le raccourci ou le bouton pour la confier à Auto Combat AI.	true
+mct_auto_combat_ai_start_with_auto_controlled_summons_text	Invocations confiées à l'IA dès le début	false
+mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Activé ou désactivé au début de la bataille ? (Le raccourci permet toujours de l'activer ou de le désactiver pendant la bataille.)	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Unités ralliées confiées à l'IA dès le début	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Activé ou désactivé au début de la bataille ? (Le raccourci permet toujours de l'activer ou de le désactiver pendant la bataille.)	false
+mct_auto_combat_ai_spectator_camera_text	Caméra de spectateur	true
+mct_auto_combat_ai_spectator_camera_tooltip	Quand votre armée est confiée à l'IA, la caméra va d'elle-même d'un combat à l'autre. Bougez-la et elle est à vous : la vue suivante vient quand vous ne l'avez plus touchée depuis 15 secondes. Un raccourci l'active ou la coupe pendant la bataille.	true
+mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Raccourci « sélection à l'IA »	false
+mct_auto_combat_ai_hotkey_for_set_ai_selection_tooltip	Avec ce raccourci, les unités sélectionnées sont confiées à Auto Combat AI et les autres vous sont rendues.	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_text	Raccourci « sélection inversée à l'IA »	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_tooltip	Avec ce raccourci, les unités sélectionnées vous sont rendues et les autres sont confiées à Auto Combat AI.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_text	Raccourci pour les réponses vocales des unités	false
+mct_auto_combat_ai_hotkey_for_unit_responses_tooltip	Utile quand vos unités deviennent trop bavardes. (Activé par défaut.)	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_text	Raccourci pour confier les invocations à l'IA	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_tooltip	Si ce réglage est activé avant une invocation, les unités invoquées sont confiées à l'IA.	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_text	Raccourci pour confier les unités ralliées à l'IA	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_tooltip	Si ce réglage est activé avant que des unités se rallient, ces unités sont confiées à l'IA.	false
+mct_auto_combat_ai_hotkey_to_override_ai_text	Raccourci pour reprendre la main	true
+mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Retire temporairement les unités sélectionnées à Auto Combat AI pour que vous puissiez leur donner des ordres.	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_text	Raccourci : caméra de spectateur	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Active ou coupe la caméra qui suit les combats d'elle-même, dans n'importe quelle bataille.	true
+mct_auto_combat_ai_seconds_for_initial_override_text	Durée de la reprise de main (secondes)	true
+mct_auto_combat_ai_seconds_for_initial_override_tooltip	Combien de temps Auto Combat AI attend, après le raccourci de reprise, avant de vérifier si les unités sont inactives. C'est le temps dont vous disposez pour donner un ordre.	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_text	Inactivité avant la fin de la reprise (secondes)	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_tooltip	Une fois vos ordres exécutés, combien de temps une unité doit rester inactive avant qu'Auto Combat AI en reprenne le contrôle.	true
+mct_auto_combat_ai_start_with_units_given_to_AI_text	Unités confiées à Auto Combat AI au début ?	true
+mct_auto_combat_ai_start_with_units_given_to_AI_tooltip	Certaines de vos unités doivent-elles être confiées automatiquement à Auto Combat AI au début de chaque bataille ?	true
+mct_auto_combat_ai_NO_UNITS_value_text	Aucune	true
+mct_auto_combat_ai_NO_UNITS_value_tooltip	Vous contrôlez vos unités jusqu'à ce que vous utilisiez le bouton, les raccourcis ou d'autres options.	true
+mct_auto_combat_ai_ALL_value_text	Toutes + renforts	true
+mct_auto_combat_ai_ALL_value_tooltip	Confie automatiquement toutes vos unités, renforts et unités invoquées compris, à Auto Combat AI au début de chaque bataille.	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_text	Toutes sauf le seigneur + renforts	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_tooltip	Confie tout sauf un seigneur à Auto Combat AI au début de chaque bataille.	true
+mct_auto_combat_ai_REINFORCEMENTS_value_text	Renforts	true
+mct_auto_combat_ai_REINFORCEMENTS_value_tooltip	Confie automatiquement les renforts à Auto Combat AI au début de chaque bataille.||(Moins robuste que les cases du jeu pour confier les armées de soutien à l'IA, mais permet de changer le contrôle des unités pendant la bataille.)	true
+mct_auto_combat_ai_LAST_value_text	Comme à la dernière bataille	true
+mct_auto_combat_ai_LAST_value_tooltip	L'IA commence avec ce que vous lui aviez laissé à la dernière bataille. Les unités que vous aviez gardées restent à vous, par type et par nombre (par exemple deux canons) ; les nouveaux types d'unités vont à l'IA.||À la première bataille, confiez les unités vous-même.	true
+mct_auto_combat_ai_NO_HOTKEY_value_text	Non	true
+mct_auto_combat_ai_NO_HOTKEY_value_tooltip	Utile si vous avez déjà trop de raccourcis et voulez éviter les conflits.	true
+mct_auto_combat_ai_SAVE_CAMERA_X_value_tooltip	Ce choix vous permet d'associer le raccourci à n'importe quelle combinaison de touches dans le menu des commandes du jeu.	true
+mct_auto_combat_ai_script_F2_value_text	F2	true
+mct_auto_combat_ai_script_F2_value_tooltip		true
+mct_auto_combat_ai_script_shift_F2_value_text	Maj + F2	true
+mct_auto_combat_ai_script_shift_F2_value_tooltip		true
+mct_auto_combat_ai_script_ctrl_F2_value_text	Ctrl + F2	true
+mct_auto_combat_ai_script_ctrl_F2_value_tooltip		true
+mct_auto_combat_ai_script_F3_value_text	F3	true
+mct_auto_combat_ai_script_F3_value_tooltip		true
+mct_auto_combat_ai_script_shift_F3_value_text	Maj + F3	true
+mct_auto_combat_ai_script_shift_F3_value_tooltip		true
+mct_auto_combat_ai_script_ctrl_F3_value_text	Ctrl + F3	true
+mct_auto_combat_ai_script_ctrl_F3_value_tooltip		true
+mct_auto_combat_ai_script_F4_value_text	F4	true
+mct_auto_combat_ai_script_F4_value_tooltip		true
+mct_auto_combat_ai_script_shift_F4_value_text	Maj + F4	true
+mct_auto_combat_ai_script_shift_F4_value_tooltip		true
+mct_auto_combat_ai_script_ctrl_F4_value_text	Ctrl + F4	true
+mct_auto_combat_ai_script_ctrl_F4_value_tooltip		true
+mct_auto_combat_ai_enable_during_walled_siege_battles_text	Activer dans les sièges avec murailles	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_tooltip	Des joueurs d'AI General 3 ont signalé de possibles plantages pendant les sièges avec murailles ; aucun n'a été vu pendant les tests d'Auto Combat AI. Décochez pour laisser les sièges avec murailles au contrôle du jeu. Le planificateur d'IA de CA est déconseillé en siège ; les tactiques de siège d'Auto Combat AI ont été écrites et mesurées pour ce cas.	true
+mct_auto_combat_ai_section_chasing_title	Options après la victoire	false
+mct_auto_combat_ai_section_only_after_victory	Ces réglages ne changent le comportement des unités qu'une fois la victoire déclarée.	false
+mct_auto_combat_ai_chasing_channel_text	Mode de poursuite	false
+mct_auto_combat_ai_chasing_channel_tooltip	Choisissez le script qui contrôle vos unités après la victoire. Le planificateur d'IA du jeu ne poursuit pas les ennemis en déroute après la victoire : tous ces modes ont été écrits par des moddeurs.	false
+mct_auto_combat_ai_BETA_value_text	bêta	false
+mct_auto_combat_ai_BETA_value_tooltip		false
+mct_auto_combat_ai_CURRENT_value_text	actuel	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Depuis 03/2025, le mode « actuel » poursuit de la même façon que le mode « original » (qui a reçu de petites corrections).	false
+mct_auto_combat_ai_ORIGINAL_value_text	original	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	Ce mode reçoit parfois de petites corrections, mais garde la même approche qu'avant la reprise d'AI General II par paperpancake. En le choisissant, vous renoncez à la plupart des changements futurs (hors petites corrections).	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	bêta sans tir	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Utilise le script bêta, mais traite toutes les unités comme des unités de mêlée et désactive « tir à volonté » (certaines unités qui tirent en mouvement peuvent tirer quand même).	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	actuel sans tir	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_tooltip	Utilise le script actuel, mais traite toutes les unités comme des unités de mêlée et désactive « tir à volonté » (certaines unités qui tirent en mouvement peuvent tirer quand même).	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_text	original sans tir	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_tooltip	Utilise le script original, mais traite toutes les unités comme des unités de mêlée et désactive « tir à volonté » (certaines unités qui tirent en mouvement peuvent tirer quand même).	false
+mct_auto_combat_ai_allies_are_expendable_text	Les alliés sont sacrifiables	false
+mct_auto_combat_ai_allies_are_expendable_tooltip	Les modes de poursuite récents évitent le tir ami sur vos unités. Et les armées alliées que vous ne contrôlez pas : faut-il les considérer comme sacrifiables ?	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_text	Traiter la fin d'un déchaînement comme un ralliement	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_tooltip	Les unités qui cessent d'être déchaînées doivent-elles être traitées comme des unités qui se rallient ? Si oui, l'IA en reprend le contrôle, mais SEULEMENT si le contrôle automatique des unités ralliées est activé (raccourci ou option de début de bataille).	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_text	Empêcher le contrôle automatique de	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_tooltip	Le mod prend parfois le contrôle d'unités automatiquement (renforts, unités ralliées...). Dans ces cas, faut-il l'empêcher de prendre automatiquement les unités à capacités ? Vous pourrez toujours les lui confier avec le bouton ou les raccourcis. Ici, les sorts SONT des capacités, les capacités passives n'en sont PAS.	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_text	--	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_tooltip	Contrôle automatique normal pour toutes les unités (l'ancien réglage « Empêcher le contrôle automatique des magiciens » peut toujours s'appliquer).	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_text	Entités uniques à capacités	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_tooltip	Personnages, dragons, Ducs du Changement, etc.	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_text	Toute unité à capacités	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_tooltip	Les entités uniques et les unités à capacités comme les Mages du Feu Maudit, les Monteurs de Téradon, les Gyrobombardiers, etc.	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_text	Magiciens seulement	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_tooltip	(« Magiciens seulement » fait doublon avec l'ancien réglage « Empêcher le contrôle automatique des magiciens ». L'un ou l'autre suffit.)	false
+mct_auto_combat_ai_section_tactics_title	Tactiques d'Auto Combat AI	true
+mct_auto_combat_ai_tactics_mode_text	Tactiques	true
+mct_auto_combat_ai_tactics_mode_tooltip	Ce qu'Auto Combat AI ajoute à l'IA du jeu.||Assistance : quand vous attaquez, votre armée IA reçoit l'ordre d'attaquer (en bataille de terrain, toute l'armée marche sur l'armée ennemie) ; quand vous défendez en bataille de terrain, elle tient sa position jusqu'à l'arrivée de l'ennemi. Une unité inactive reçoit un ordre vers une cible utile (ennemis déjà au contact de vos unités, bons adversaires, armée groupée), puis revient aussitôt à l'IA.||Plan d'attaque seul : l'ordre d'attaque, sans aide pour les unités inactives.||Désactivé : le comportement d'AI General 3.	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_text	Assistance (conseillé)	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_tooltip	Ordre d'attaque et aide pour les unités inactives.	true
+mct_auto_combat_ai_TACTICS_PLAN_value_text	Plan d'attaque seul	true
+mct_auto_combat_ai_TACTICS_PLAN_value_tooltip	Seulement l'ordre d'attaque.	true
+mct_auto_combat_ai_TACTICS_OFF_value_text	Désactivé	true
+mct_auto_combat_ai_TACTICS_OFF_value_tooltip	Le comportement d'AI General 3, sans les tactiques d'Auto Combat AI.	true
+mct_auto_combat_ai_tactics_in_field_text	Aide en bataille de terrain	true
+mct_auto_combat_ai_tactics_in_field_tooltip	Les tactiques d'Auto Combat AI dans les batailles de terrain où vous attaquez : ordre d'attaque, aide aux unités inactives (avec un délai plus long : une unité inactive y est peut-être une réserve), charges de cavalerie, protection des seigneurs. Désactivé : aucune n'y agit, ni les bonus de charge de vos seigneurs ; les capacités d'armée et l'option des sorts restent actives. Les sièges sont toujours aidés.	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_text	Siège : secondes d'inactivité avant l'aide	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Combien de temps une unité peut rester inactive pendant un siège où vous attaquez avant qu'Auto Combat AI lui donne un ordre.	true
+mct_auto_combat_ai_tactics_field_idle_seconds_text	Terrain : secondes d'inactivité avant l'aide	true
+mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Combien de temps une unité peut rester inactive pendant une bataille de terrain où vous attaquez avant qu'Auto Combat AI lui donne un ordre.	true
+mct_auto_combat_ai_tactics_write_log_text	Écrire un journal de bataille	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Écrit auto_combat_ai_log.txt dans le dossier du jeu pendant vos batailles, en attaque comme en défense (utile pour signaler un problème).	true
+mct_auto_combat_ai_army_abilities_text	Capacités d'armée	true
+mct_auto_combat_ai_army_abilities_tooltip	L'IA du jeu ne lance jamais vos capacités d'armée (les pouvoirs à droite de l'écran de bataille). Auto Combat AI lance chaque capacité prête une fois la mêlée engagée, là où le plus de vos unités se battent. Il utilise aussi les bonus de charge et de vitesse des seigneurs et héros qu'il contrôle, juste avant le contact.	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Quand toute l'armée est à l'IA	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_tooltip	Les lance seulement quand toutes les unités de votre armée sont contrôlées par l'IA (vous les gardez quand vous jouez vous-même).	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_text	Toujours	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_tooltip	Les lance dès qu'au moins une de vos unités est contrôlée par l'IA.	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_text	Jamais	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_tooltip	Vous lancez vous-même vos capacités d'armée.	true
+mct_auto_combat_ai_ai_spells_text	Sorts lancés par l'IA	true
+mct_auto_combat_ai_ai_spells_tooltip	Les sorts que vos seigneurs et héros peuvent lancer pendant que l'IA les contrôle. Reprenez un lanceur de sorts pour les lancer vous-même : ils reviennent en 2 secondes environ. Les sorts ajoutés par d'autres mods ne sont pas limités.	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_text	Tous	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_tooltip	L'IA du jeu lance ce qu'elle veut.	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_text	Sans sorts de dégâts	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_tooltip	Seulement les améliorations, affaiblissements, soins et invocations : aucun sort de dégâts ne peut toucher vos propres unités.	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_text	Sans Vents de magie	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_tooltip	Seulement les capacités et les sorts qui ne coûtent pas de Vents de magie : l'IA vous les laisse tous.	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_text	Aucun	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_tooltip	Vos lanceurs de sorts se battent, mais ne lancent aucun sort.	true
+mct_auto_combat_ai_tactics_in_defence_text	Aide en défense	true
+mct_auto_combat_ai_tactics_in_defence_tooltip	Dans les batailles où vous défendez, de terrain ou de colonie, les unités gardent leur position jusqu'à ce que le combat les atteigne ; ensuite, une unité inactive reçoit l'ordre de rejoindre le combat. Dans une colonie, seulement quand l'ennemi est tout proche, pour ne pas quitter les murailles trop tôt. Désactivé : aucune tactique n'agit dans les batailles où vous défendez, sauf la construction des défenses.	true
+mct_auto_combat_ai_tactics_build_defences_text	Construire les défenses	true
+mct_auto_combat_ai_tactics_build_defences_tooltip	En défense de colonie, avec au moins les trois quarts de votre armée confiés à l'IA : pendant le déploiement et la bataille, votre ravitaillement achète des tours et des barricades (les tours d'abord, puis les emplacements les plus proches de l'ennemi). Désactivé : vous les placez vous-même.	true
+mct_auto_combat_ai_tactics_protect_heroes_text	Protéger les seigneurs et héros blessés	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Un seigneur ou un héros sous 30 % de sa santé, qui se bat loin de votre armée, la rejoint une fois (au plus toutes les 30 secondes) avant que l'IA le renvoie au combat.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_text	Charges en cycle de la cavalerie	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	En bataille de terrain, une unité de cavalerie bloquée 12 secondes au corps à corps recule de 70 mètres, puis l'IA charge à nouveau.	true
+mct_auto_combat_ai_tactics_withdraw_rest_text	Faire reculer la cavalerie et les monstres très blessés (expérimental)	true
+mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Désactivé par défaut. Une unité de cavalerie, un char ou un monstre sous 30 % de ses points de vie au corps à corps recule derrière l'armée et s'y repose, toujours géré par l'IA (il ne vous est pas rendu) ; il reprend le combat quand un ennemi approche. Peut faire perdre une bataille serrée.	true
+mct_auto_combat_ai_preset_text	Préréglage	true
+mct_auto_combat_ai_preset_tooltip	Choisissez un préréglage pour régler les options principales ci-dessous en un clic. Vous pouvez ensuite changer n'importe quelle option.	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_text	Personnalisé	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_tooltip	Vos propres réglages (rien n'est changé).	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_text	Totalement autonome	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_tooltip	L'IA mène toute la bataille pour vous : toute votre armée au début de chaque bataille (seigneur compris), renforts, unités invoquées et ralliées, capacités d'armée, et toutes les tactiques d'Auto Combat AI (plan d'attaque, aide aux unités inactives, défense, protection des seigneurs).	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_text	Semi-automatique	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_tooltip	L'IA se bat avec vos troupes ; vous gardez votre seigneur, vos héros et monstres à capacités (sorts, améliorations) et les capacités d'armée. Les unités invoquées et ralliées vont à l'IA.	true
+mct_auto_combat_ai_PRESET_ASSIST_value_text	Assistant seul	true
+mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Vous choisissez les unités confiées à l'IA (bouton de la barre du bas ou raccourcis) ; Auto Combat AI aide ces unités. Capacités d'armée seulement quand toute votre armée est à l'IA.	true
+auto_combat_ai_ui_army_abilities_on	Capacités d'armée automatiques : ACTIVÉES (cliquez pour les lancer vous-même)	true
+auto_combat_ai_ui_army_abilities_off	Capacités d'armée automatiques : DÉSACTIVÉES (cliquez pour qu'Auto Combat AI les lance)	true
+auto_combat_ai_ui_ai_button	Auto Combat AI : donner les unités sélectionnées à l'IA, ou les reprendre ; sans sélection, toute l'armée. (L'étoile à côté active ou désactive seulement les capacités d'armée.)	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI est désactivé dans cette bataille : AI General 3, AI Army Control ou AI Generalissimus est aussi activé. Les deux mods contrôleraient les mêmes unités. Décochez l'un des deux dans le lanceur (gestionnaire de mods).	true
+auto_combat_ai_ui_thumbs_up	Votre dernière bataille a été gagnée avec Auto Combat AI aux commandes ! Si ce mod vous plaît, un pouce levé sur sa page du Workshop Steam aide d'autres joueurs à le trouver. Ce message n'apparaît qu'une seule fois.	true

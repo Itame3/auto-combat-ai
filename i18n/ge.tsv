@@ -1,0 +1,170 @@
+mct_auto_combat_ai_description	Übergebt Eure Armee ganz oder teilweise in der Schlacht an die KI, mit den Taktiken von Auto Combat AI. Wählt zum Start in den Optionen die Voreinstellung „Vollständig autonom“ (ganze Armee, in jeder Schlacht) oder klickt in der Schlacht auf die KI-Schaltfläche in der unteren Leiste (ohne Auswahl übernimmt sie die ganze Armee).	true
+mct_auto_combat_ai_section_configuration_source_title	Konfigurationsquelle	true
+mct_auto_combat_ai_section_init_title	Optionen zu Schlachtbeginn	true
+mct_auto_combat_ai_section_only_changed_on_load	Hinweis: Änderungen an den Optionen zu Schlachtbeginn während einer Schlacht gelten erst ab der nächsten Schlacht.	true
+mct_auto_combat_ai_section_main_title	Wichtigste Tastenkürzel	true
+mct_auto_combat_ai_section_ui_indicators_title	Weitere Oberflächenanzeigen	true
+mct_auto_combat_ai_section_misc_title	Verschiedenes	true
+mct_auto_combat_ai_option_which_config_text	Welche Konfiguration soll verwendet werden?	true
+mct_auto_combat_ai_option_which_config_tooltip	Wenn Ihr die Voreinstellung und die anderen Optionen nicht seht, wählt hier die MCT-Einstellungen. Die Abschnitte unten werden nur verwendet, wenn Ihr die MCT-Einstellungen wählt. Die Datei mod_config/auto_combat_ai_config.txt wird nur verwendet, wenn Ihr „Datei“ wählt.	true
+mct_auto_combat_ai_MCT_value_text	MCT-Einstellungen	true
+mct_auto_combat_ai_MCT_value_tooltip	Eure Auswahl hier	true
+mct_auto_combat_ai_FILE_value_text	Datei	true
+mct_auto_combat_ai_FILE_value_tooltip	mod_config/auto_combat_ai_config.txt || Um die Textdatei zu verwenden, legt einen Ordner namens mod_config im Ordner mit der Spiel-EXE an. Die Datei wird beim nächsten Spielstart im Hauptmenü automatisch erstellt.	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_text	Standardeinstellungen	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_tooltip	Wählt dies, damit Auto Combat AI sowohl MCT als auch die Textdatei ignoriert.	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_text	Einheitenkarten-Deckkraft unter KI	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_tooltip	Soll die Einheitenkarte verschleiert erscheinen, wenn Auto Combat AI die Einheit steuert? 0 ist ganz verschleiert, 255 unverändert.	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_text	Einheitenkarten-Deckkraft bei Übernahme	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_tooltip	Soll die Einheitenkarte verschleiert erscheinen, wenn Ihr mit dem Tastenkürzel eigene Befehle gebt? 0 ist ganz verschleiert, 255 unverändert.	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_text	KI-Symbol auf Einheitenkarten	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_tooltip	Zeigt ein kleines Symbol unten auf der Einheitenkarte.	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_text	Kartenhinweise ausblenden	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_tooltip	Hinweise wie das „Zzz“ bei Untätigkeit und das Blinken der Karte bei wankenden Einheiten ausblenden, solange die KI die Einheit steuert?	true
+mct_auto_combat_ai_extend_control_if_all_selected_text	Kontrolle erweitern, wenn alles ausgewählt ist	true
+mct_auto_combat_ai_extend_control_if_all_selected_tooltip	Wenn Ihr alle aktuellen Einheiten an Auto Combat AI gebt, soll die Mod annehmen, dass auch Verstärkungen und beschworene Einheiten an sie gehen sollen?	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_text	Kontrolle bei umgekehrter Auswahl erweitern (empfohlen)	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_tooltip	Wenn Ihr das Tastenkürzel nutzt, das alles außer der Auswahl an Auto Combat AI gibt, soll die Mod annehmen, dass auch Verstärkungen und beschworene Einheiten an sie gehen sollen?	true
+mct_auto_combat_ai_add_button_to_enable_ai_text	Schaltfläche zum Aktivieren der KI	true
+mct_auto_combat_ai_add_button_to_enable_ai_tooltip	Möchtet Ihr die Schaltfläche in der unteren Leiste, die Auto Combat AI die Kontrolle über die ausgewählten Einheiten gibt oder entzieht?	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_text	Tastenkürzel: KI für Auswahl umschalten	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_tooltip	Um ausgewählten Einheiten die KI-Kontrolle zu geben oder zu entziehen, ohne die ganze Auswahl neu zu setzen.	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_text	Keine automatische Kontrolle über Magier	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_tooltip	Schließt Nutzer der Winde der Magie von den automatischen Übernahmen durch Auto Combat AI aus (Verstärkungen, sammelnde Einheiten usw.). Zauberer könnt Ihr weiterhin von Hand übergeben.	true
+mct_auto_combat_ai_never_control_magic_users_text	Magier nie kontrollieren	true
+mct_auto_combat_ai_never_control_magic_users_tooltip	Nutzer der Winde der Magie nie kontrollieren, selbst wenn Ihr die ganze Armee auswählt und sie per Tastenkürzel oder Schaltfläche an Auto Combat AI gebt.	true
+mct_auto_combat_ai_start_with_auto_controlled_summons_text	Beschwörungen von Beginn an unter KI	false
+mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Zu Schlachtbeginn an oder aus? (Mit dem Tastenkürzel könnt Ihr es während der Schlacht weiter umschalten.)	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Sammelnde Einheiten von Beginn an unter KI	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Zu Schlachtbeginn an oder aus? (Mit dem Tastenkürzel könnt Ihr es während der Schlacht weiter umschalten.)	false
+mct_auto_combat_ai_spectator_camera_text	Zuschauerkamera	true
+mct_auto_combat_ai_spectator_camera_tooltip	Ist Eure Armee bei der KI, wandert die Kamera von selbst von Kampf zu Kampf. Bewegt sie, und sie gehört Euch: Die nächste Ansicht kommt, wenn Ihr sie 15 Sekunden lang nicht berührt habt. Ein Tastenkürzel schaltet sie während der Schlacht an oder aus.	true
+mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Tastenkürzel: Auswahl an die KI	false
+mct_auto_combat_ai_hotkey_for_set_ai_selection_tooltip	Mit diesem Tastenkürzel gehen die ausgewählten Einheiten an Auto Combat AI, die übrigen kehren unter Eure Kontrolle zurück.	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_text	Tastenkürzel: umgekehrte Auswahl an die KI	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_tooltip	Mit diesem Tastenkürzel kehren die ausgewählten Einheiten unter Eure Kontrolle zurück, die übrigen gehen an Auto Combat AI.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_text	Tastenkürzel: Einheitenrufe an/aus	false
+mct_auto_combat_ai_hotkey_for_unit_responses_tooltip	Nützlich, wenn Eure Einheiten zu gesprächig werden. (Standard: an.)	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_text	Tastenkürzel: Beschwörungen an die KI	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_tooltip	Ist diese Einstellung vor einer Beschwörung aktiv, gehen die beschworenen Einheiten an die KI.	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_text	Tastenkürzel: sammelnde Einheiten an die KI	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_tooltip	Ist diese Einstellung aktiv, bevor sich Einheiten sammeln, gehen diese Einheiten an die KI.	false
+mct_auto_combat_ai_hotkey_to_override_ai_text	Tastenkürzel: KI übersteuern	true
+mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Nimmt die ausgewählten Einheiten vorübergehend Auto Combat AI weg, damit Ihr ihnen Befehle geben könnt.	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_text	Tastenkürzel: Zuschauerkamera	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Schaltet die Kamera, die den Kämpfen von selbst folgt, in jeder Schlacht an oder aus.	true
+mct_auto_combat_ai_seconds_for_initial_override_text	Sekunden für die Übernahme	true
+mct_auto_combat_ai_seconds_for_initial_override_tooltip	Wie lange Auto Combat AI nach dem Übernahme-Tastenkürzel wartet, bevor geprüft wird, ob die Einheiten untätig sind. In dieser Zeit gebt Ihr der Einheit Euren Befehl.	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_text	Untätige Sekunden bis zum Ende der Übernahme	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_tooltip	Wie lange eine Einheit nach Ausführung Eurer Befehle untätig sein muss, bevor Auto Combat AI wieder übernimmt.	true
+mct_auto_combat_ai_start_with_units_given_to_AI_text	Einheiten zu Beginn an Auto Combat AI?	true
+mct_auto_combat_ai_start_with_units_given_to_AI_tooltip	Sollen einige Eurer Einheiten zu Beginn jeder Schlacht automatisch an Auto Combat AI gehen?	true
+mct_auto_combat_ai_NO_UNITS_value_text	Keine	true
+mct_auto_combat_ai_NO_UNITS_value_tooltip	Ihr steuert Eure Einheiten, bis Ihr Schaltfläche, Tastenkürzel oder andere Optionen nutzt.	true
+mct_auto_combat_ai_ALL_value_text	Alle + Verstärkungen	true
+mct_auto_combat_ai_ALL_value_tooltip	Gibt zu Beginn jeder Schlacht alle Eure Einheiten, auch Verstärkungen und beschworene Einheiten, an Auto Combat AI.	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_text	Alle außer dem Kommandanten + Verstärkungen	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_tooltip	Gibt zu Beginn jeder Schlacht alles außer einem Kommandanten an Auto Combat AI.	true
+mct_auto_combat_ai_REINFORCEMENTS_value_text	Verstärkungen	true
+mct_auto_combat_ai_REINFORCEMENTS_value_tooltip	Gibt zu Beginn jeder Schlacht die Verstärkungen an Auto Combat AI.||(Weniger robust als die Kästchen des Spiels für unterstützende Armeen, erlaubt aber, die Kontrolle während der Schlacht zu ändern.)	true
+mct_auto_combat_ai_LAST_value_text	Wie in der letzten Schlacht	true
+mct_auto_combat_ai_LAST_value_tooltip	Die KI beginnt mit dem, was Sie ihr in der letzten Schlacht überlassen haben. Behaltene Einheiten bleiben bei Ihnen, nach Typ und Anzahl (zum Beispiel zwei Kanonen); neue Einheitentypen gehen an die KI.||In der ersten Schlacht übergeben Sie die Einheiten selbst.	true
+mct_auto_combat_ai_NO_HOTKEY_value_text	Nein	true
+mct_auto_combat_ai_NO_HOTKEY_value_tooltip	Vielleicht habt Ihr schon zu viele Tastenkürzel und wollt Konflikte vermeiden.	true
+mct_auto_combat_ai_SAVE_CAMERA_X_value_tooltip	Damit könnt Ihr das Kürzel im Steuerungsmenü des Spiels auf eine beliebige Tastenkombination legen.	true
+mct_auto_combat_ai_script_shift_F2_value_text	Umschalt + F2	true
+mct_auto_combat_ai_script_ctrl_F2_value_text	Strg + F2	true
+mct_auto_combat_ai_script_shift_F3_value_text	Umschalt + F3	true
+mct_auto_combat_ai_script_ctrl_F3_value_text	Strg + F3	true
+mct_auto_combat_ai_script_shift_F4_value_text	Umschalt + F4	true
+mct_auto_combat_ai_script_ctrl_F4_value_text	Strg + F4	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_text	In Belagerungen mit Mauern aktivieren	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_tooltip	Spieler von AI General 3 meldeten mögliche Abstürze in Belagerungen mit Mauern; in den Tests von Auto Combat AI trat keiner auf. Deaktiviert dies, um Belagerungen mit Mauern der Steuerung des Spiels zu überlassen. Der KI-Planer von CA wird für Belagerungen nicht empfohlen; die Belagerungstaktiken von Auto Combat AI wurden dafür geschrieben und gemessen.	true
+mct_auto_combat_ai_section_chasing_title	Optionen nach dem Sieg	false
+mct_auto_combat_ai_section_only_after_victory	Diese Einstellungen ändern das Verhalten der Einheiten erst, wenn der Sieg erklärt ist.	false
+mct_auto_combat_ai_chasing_channel_text	Verfolgungsmodus	false
+mct_auto_combat_ai_chasing_channel_tooltip	Wählt das Skript, das Eure Einheiten nach dem Sieg steuert. Der KI-Planer des Spiels verfolgt fliehende Feinde nach dem Sieg nicht; alle diese Modi stammen von Moddern.	false
+mct_auto_combat_ai_BETA_value_text	Beta	false
+mct_auto_combat_ai_CURRENT_value_text	aktuell	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Seit 03/2025 verfolgt der Modus „aktuell“ genauso wie „original“ (mit kleinen Korrekturen).	false
+mct_auto_combat_ai_ORIGINAL_value_text	original	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	Dieser Modus erhält manchmal kleine Korrekturen, behält aber den Ansatz von vor der Übernahme von AI General II durch paperpancake. Damit verzichtet Ihr auf die meisten künftigen Änderungen (außer kleinen Korrekturen).	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	Beta ohne Feuer	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Nutzt das Beta-Skript, behandelt aber alle Einheiten als Nahkämpfer und schaltet „Feuer frei“ aus (manche Einheiten, die in Bewegung schießen, feuern trotzdem).	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	aktuell ohne Feuer	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_tooltip	Nutzt das aktuelle Skript, behandelt aber alle Einheiten als Nahkämpfer und schaltet „Feuer frei“ aus (manche Einheiten, die in Bewegung schießen, feuern trotzdem).	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_text	original ohne Feuer	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_tooltip	Nutzt das ursprüngliche Skript, behandelt aber alle Einheiten als Nahkämpfer und schaltet „Feuer frei“ aus (manche Einheiten, die in Bewegung schießen, feuern trotzdem).	false
+mct_auto_combat_ai_allies_are_expendable_text	Verbündete sind entbehrlich	false
+mct_auto_combat_ai_allies_are_expendable_tooltip	Neuere Verfolgungsmodi vermeiden Eigenbeschuss auf Eure Einheiten. Und verbündete Armeen, die Ihr nicht steuert: Sollen sie als entbehrlich gelten?	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_text	Ende der Randale wie Sammeln behandeln	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_tooltip	Sollen Einheiten, deren Randale endet, wie sammelnde Einheiten behandelt werden? Dann übernimmt die KI sie, aber NUR wenn die automatische Kontrolle sammelnder Einheiten aktiv ist (Tastenkürzel oder Startoption).	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_text	Keine automatische Kontrolle über	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_tooltip	Die Mod übernimmt manchmal automatisch Einheiten (Verstärkungen, sammelnde Einheiten ...). Soll sie dabei keine Einheiten mit Fähigkeiten übernehmen? Per Schaltfläche oder Tastenkürzel könnt Ihr sie weiterhin übergeben. Hier SIND Zauber Fähigkeiten, passive Fähigkeiten NICHT.	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_tooltip	Normale automatische Kontrolle für alle Einheiten (die alte Einstellung „Keine automatische Kontrolle über Magier“ kann weiterhin gelten).	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_text	Einzelwesen mit Fähigkeiten	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_tooltip	Charaktere, Drachen, Herrscher des Wandels usw.	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_text	Alle mit Fähigkeiten	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_tooltip	Einzelwesen und Einheiten mit Fähigkeiten wie Höllenfeuer-Runenleser, Teradon-Reiter, Gyrobomber usw.	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_text	Nur Magier	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_tooltip	(„Nur Magier“ entspricht der alten Einstellung „Keine automatische Kontrolle über Magier“. Eine von beiden genügt.)	false
+mct_auto_combat_ai_section_tactics_title	Taktiken von Auto Combat AI	true
+mct_auto_combat_ai_tactics_mode_text	Taktiken	true
+mct_auto_combat_ai_tactics_mode_tooltip	Was Auto Combat AI der KI des Spiels hinzufügt.||Unterstützung: Greift Ihr an, erhält Eure KI-Armee den Angriffsbefehl (in Feldschlachten marschiert die ganze Armee auf die feindliche Armee); verteidigt Ihr im Feld, hält sie ihre Stellung, bis der Feind kommt. Eine untätige Einheit erhält einen Befehl auf ein sinnvolles Ziel (Feinde, die schon Eure Einheiten bekämpfen, günstige Gegner, Armee zusammenhalten) und geht danach sofort an die KI zurück.||Nur Angriffsplan: der Angriffsbefehl, keine Hilfe für untätige Einheiten.||Aus: das Verhalten von AI General 3.	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_text	Unterstützung (empfohlen)	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_tooltip	Angriffsbefehl und Hilfe für untätige Einheiten.	true
+mct_auto_combat_ai_TACTICS_PLAN_value_text	Nur Angriffsplan	true
+mct_auto_combat_ai_TACTICS_PLAN_value_tooltip	Nur der Angriffsbefehl.	true
+mct_auto_combat_ai_TACTICS_OFF_value_text	Aus	true
+mct_auto_combat_ai_TACTICS_OFF_value_tooltip	Das Verhalten von AI General 3, ohne die Taktiken von Auto Combat AI.	true
+mct_auto_combat_ai_tactics_in_field_text	Hilfe in Feldschlachten	true
+mct_auto_combat_ai_tactics_in_field_tooltip	Die Taktiken von Auto Combat AI in Feldschlachten, in denen Ihr angreift: Angriffsbefehl, Hilfe für untätige Einheiten (mit längerer Wartezeit, denn eine untätige Einheit kann dort eine Reserve sein), Kavallerieangriffe, Schutz der Kommandanten. Aus: Dort wirkt keine davon, auch nicht die Angriffsboni Eurer Kommandanten; Armeefähigkeiten und die Zauberoption bleiben aktiv. Belagerungen werden immer unterstützt.	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_text	Belagerung: Sekunden Untätigkeit bis zur Hilfe	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Wie lange eine Einheit in einer Belagerung, in der Ihr angreift, untätig sein darf, bevor Auto Combat AI ihr einen Befehl gibt.	true
+mct_auto_combat_ai_tactics_field_idle_seconds_text	Feldschlacht: Sekunden Untätigkeit bis zur Hilfe	true
+mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Wie lange eine Einheit in einer Feldschlacht, in der Ihr angreift, untätig sein darf, bevor Auto Combat AI ihr einen Befehl gibt.	true
+mct_auto_combat_ai_tactics_write_log_text	Schlachtprotokoll schreiben	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Schreibt auto_combat_ai_log.txt in den Spielordner, während Eurer Schlachten, im Angriff wie in der Verteidigung (nützlich für Fehlerberichte).	true
+mct_auto_combat_ai_army_abilities_text	Armeefähigkeiten	true
+mct_auto_combat_ai_army_abilities_tooltip	Die KI des Spiels setzt Eure Armeefähigkeiten (die Kräfte rechts im Schlachtbildschirm) nie ein. Auto Combat AI setzt jede bereite Fähigkeit ein, sobald der Nahkampf begonnen hat, dort, wo die meisten Eurer Einheiten kämpfen. Es nutzt auch die Angriffs- und Tempoboni der von ihm gesteuerten Kommandanten und Helden, kurz vor dem Kontakt.	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Wenn die ganze Armee bei der KI ist	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_tooltip	Nur einsetzen, solange jede Einheit Eurer Armee von der KI gesteuert wird (spielt Ihr selbst, behaltet Ihr sie).	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_text	Immer	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_tooltip	Einsetzen, sobald mindestens eine Eurer Einheiten von der KI gesteuert wird.	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_text	Nie	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_tooltip	Ihr setzt Eure Armeefähigkeiten selbst ein.	true
+mct_auto_combat_ai_ai_spells_text	Zauber der KI	true
+mct_auto_combat_ai_ai_spells_tooltip	Welche Zauber Eure Kommandanten und Helden wirken dürfen, während die KI sie steuert. Übernehmt einen Zauberer wieder, um sie selbst zu wirken: Sie sind nach etwa 2 Sekunden zurück. Zauber aus anderen Mods werden nicht eingeschränkt.	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_text	Alle	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_tooltip	Die KI des Spiels wirkt, was sie will.	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_text	Keine Schadenszauber	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_tooltip	Nur Stärkungen, Schwächungen, Heilung und Beschwörungen: Kein Schadenszauber kann Eure eigenen Einheiten treffen.	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_text	Keine Winde der Magie	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_tooltip	Nur Fähigkeiten und Zauber, die keine Winde der Magie kosten: Die KI überlässt sie alle Euch.	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_text	Keine	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_tooltip	Eure Zauberer kämpfen, wirken aber keine Zauber.	true
+mct_auto_combat_ai_tactics_in_defence_text	Hilfe bei der Verteidigung	true
+mct_auto_combat_ai_tactics_in_defence_tooltip	In Schlachten, in denen Ihr verteidigt, im Feld oder um eine Siedlung, halten die Einheiten ihre Stellung, bis der Kampf sie erreicht; dann erhält eine untätige Einheit den Befehl, sich anzuschließen. In einer Siedlung erst, wenn der Feind ganz nah ist, damit die Mauern nicht zu früh verlassen werden. Aus: In Schlachten, in denen Ihr verteidigt, wirkt keine Taktik außer dem Bau der Verteidigung.	true
+mct_auto_combat_ai_tactics_build_defences_text	Verteidigung bauen	true
+mct_auto_combat_ai_tactics_build_defences_tooltip	Bei der Verteidigung einer Siedlung, wenn mindestens drei Viertel Eurer Armee der KI übergeben sind: Während der Aufstellung und der Schlacht kaufen Eure Vorräte Türme und Barrikaden (zuerst Türme, dann die Plätze nahe dem Feind). Aus: Ihr stellt sie selbst auf.	true
+mct_auto_combat_ai_tactics_protect_heroes_text	Verwundete Kommandanten und Helden schützen	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Ein Kommandant oder Held unter 30 % Gesundheit, der fern Eurer Armee kämpft, kehrt einmal zu ihr zurück (höchstens alle 30 Sekunden), bevor die KI ihn erneut schickt.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_text	Zyklische Kavallerieangriffe	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	In Feldschlachten zieht sich Kavallerie, die 12 Sekunden im Nahkampf feststeckt, 70 Meter zurück, dann greift die KI erneut an.	true
+mct_auto_combat_ai_tactics_withdraw_rest_text	Schwer verwundete Kavallerie und Monster zurückziehen (experimentell)	true
+mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Standardmäßig aus. Kavallerie, ein Streitwagen oder ein Monster unter 30 % seiner Trefferpunkte im Nahkampf zieht sich hinter die Armee zurück und ruht dort, weiter von der KI gesteuert (nicht an Euch zurückgegeben); es kämpft wieder, wenn ein Feind näher kommt. Kann eine knappe Schlacht kosten.	true
+mct_auto_combat_ai_preset_text	Voreinstellung	true
+mct_auto_combat_ai_preset_tooltip	Wählt eine Voreinstellung, um die wichtigsten Optionen unten mit einem Klick zu setzen. Danach könnt Ihr jede Option weiter ändern.	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_text	Benutzerdefiniert	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_tooltip	Eure eigene Auswahl (nichts wird geändert).	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_text	Vollständig autonom	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_tooltip	Die KI schlägt die ganze Schlacht für Euch: Eure ganze Armee zu Beginn jeder Schlacht (Kommandant inklusive), Verstärkungen, beschworene und sammelnde Einheiten, Armeefähigkeiten und alle Taktiken von Auto Combat AI (Angriffsplan, Hilfe für untätige Einheiten, Verteidigung, Schutz der Kommandanten).	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_text	Halbautomatisch	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_tooltip	Die KI kämpft mit Euren Truppen; Ihr behaltet Euren Kommandanten, Eure Helden und Monster mit Fähigkeiten (Zauber, Stärkungen) und die Armeefähigkeiten. Beschworene und sammelnde Einheiten gehen an die KI.	true
+mct_auto_combat_ai_PRESET_ASSIST_value_text	Nur Assistent	true
+mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Ihr wählt, welche Einheiten die KI erhält (Schaltfläche in der unteren Leiste oder Tastenkürzel); Auto Combat AI hilft diesen Einheiten. Armeefähigkeiten nur, wenn Eure ganze Armee bei der KI ist.	true
+auto_combat_ai_ui_army_abilities_on	Automatische Armeefähigkeiten: AN (klicken, um sie selbst einzusetzen)	true
+auto_combat_ai_ui_army_abilities_off	Automatische Armeefähigkeiten: AUS (klicken, damit Auto Combat AI sie einsetzt)	true
+auto_combat_ai_ui_ai_button	Auto Combat AI: die gewählten Einheiten der KI geben oder zurücknehmen; ohne Auswahl die ganze Armee. (Der Stern daneben schaltet nur die Armeefähigkeiten ein und aus.)	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI ist in dieser Schlacht aus: AI General 3, AI Army Control oder AI Generalissimus ist ebenfalls aktiviert. Beide Mods würden dieselben Einheiten steuern. Deaktiviert einen der beiden im Launcher (Mod-Manager).	true
+auto_combat_ai_ui_thumbs_up	Eure letzte Schlacht wurde mit Auto Combat AI am Kommando gewonnen! Wenn Euch dieser Mod gefällt, hilft ein Daumen hoch auf seiner Steam-Workshop-Seite anderen Spielern, ihn zu finden. Diese Nachricht erscheint nur einmal.	true

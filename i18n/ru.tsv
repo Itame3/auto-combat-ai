@@ -1,0 +1,164 @@
+mct_auto_combat_ai_description	Передайте ИИ всю армию или её часть в битве, с тактикой Auto Combat AI. Для начала выберите в настройках предустановку «Полностью автономно» (вся армия, в каждой битве) или нажмите в битве кнопку ИИ на нижней панели (если ничего не выбрано, ИИ получит всю армию).	true
+mct_auto_combat_ai_section_configuration_source_title	Источник настроек	true
+mct_auto_combat_ai_section_init_title	Параметры начала битвы	true
+mct_auto_combat_ai_section_only_changed_on_load	Примечание: если изменить параметры начала битвы во время битвы, они вступят в силу только со следующей битвы.	true
+mct_auto_combat_ai_section_main_title	Основные горячие клавиши	true
+mct_auto_combat_ai_section_ui_indicators_title	Другие индикаторы интерфейса	true
+mct_auto_combat_ai_section_misc_title	Разное	true
+mct_auto_combat_ai_option_which_config_text	Какие настройки использовать?	true
+mct_auto_combat_ai_option_which_config_tooltip	Если вы не видите предустановку и другие настройки, выберите здесь настройки MCT. Разделы ниже используются только при выборе настроек MCT. Файл mod_config/auto_combat_ai_config.txt используется только при выборе «Файл».	true
+mct_auto_combat_ai_MCT_value_text	Настройки MCT	true
+mct_auto_combat_ai_MCT_value_tooltip	Ваш выбор здесь	true
+mct_auto_combat_ai_FILE_value_text	Файл	true
+mct_auto_combat_ai_FILE_value_tooltip	mod_config/auto_combat_ai_config.txt || Чтобы использовать текстовый файл, создайте папку mod_config в папке с исполняемым файлом игры. Файл создастся автоматически при следующем запуске игры, в главном меню.	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_text	Настройки по умолчанию	true
+mct_auto_combat_ai_DEFAULT_SETTINGS_value_tooltip	Выберите, чтобы Auto Combat AI игнорировал и MCT, и текстовый файл.	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_text	Непрозрачность карточек под ИИ	true
+mct_auto_combat_ai_unit_card_opacity_for_ai_tooltip	Должна ли карточка отряда под управлением Auto Combat AI быть затемнена? 0: полностью, 255: без изменений.	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_text	Непрозрачность карточек при перехвате управления	true
+mct_auto_combat_ai_unit_card_opacity_for_overrides_tooltip	Должна ли карточка быть затемнена, когда вы отдаёте свои приказы горячей клавишей? 0: полностью, 255: без изменений.	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_text	Значок ИИ на карточках отрядов	true
+mct_auto_combat_ai_show_ai_icon_on_unit_card_tooltip	Показывает небольшой значок внизу карточки отряда.	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_text	Скрыть уведомления карточек	true
+mct_auto_combat_ai_hide_unit_card_notifications_if_ai_controlled_tooltip	Когда отрядом управляет ИИ, скрывать уведомления вроде «Zzz» бездействия и мигание карточки, когда отряд дрогнул?	true
+mct_auto_combat_ai_extend_control_if_all_selected_text	Расширять управление, если выбрано всё	true
+mct_auto_combat_ai_extend_control_if_all_selected_tooltip	Если вы передадите Auto Combat AI все текущие отряды, должен ли мод считать, что вы хотите передать и подкрепления, и призванные отряды?	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_text	Расширять управление при обратном выборе (рекомендуется)	true
+mct_auto_combat_ai_extend_control_if_reverse_selected_tooltip	Если вы используете клавишу, передающую Auto Combat AI всё, кроме выбранного, должен ли мод считать, что вы хотите передать и подкрепления, и призванные отряды?	true
+mct_auto_combat_ai_add_button_to_enable_ai_text	Добавить кнопку включения ИИ	true
+mct_auto_combat_ai_add_button_to_enable_ai_tooltip	Нужна ли кнопка на нижней панели, которая передаёт Auto Combat AI управление выбранными отрядами или забирает его?	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_text	Клавиша: переключить ИИ для выбранных	true
+mct_auto_combat_ai_hotkey_to_toggle_ai_for_selection_tooltip	Чтобы передать выбранные отряды ИИ или забрать их, не меняя весь выбор.	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_text	Не передавать магов автоматически	true
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_magic_users_tooltip	Исключает пользователей Ветров магии из автоматических передач Auto Combat AI (подкрепления, собирающиеся отряды и т. д.). Чародеев по-прежнему можно передать вручную.	true
+mct_auto_combat_ai_never_control_magic_users_text	Никогда не управлять магами	true
+mct_auto_combat_ai_never_control_magic_users_tooltip	Никогда не управлять пользователями Ветров магии, даже если вы выберете всю армию и передадите её Auto Combat AI клавишей или кнопкой.	true
+mct_auto_combat_ai_start_with_auto_controlled_summons_text	Призванные отряды под ИИ с начала	false
+mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Включено или выключено в начале битвы? (Клавишей можно переключать и во время битвы.)	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Собравшиеся отряды под ИИ с начала	false
+mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Включено или выключено в начале битвы? (Клавишей можно переключать и во время битвы.)	false
+mct_auto_combat_ai_spectator_camera_text	Камера зрителя	true
+mct_auto_combat_ai_spectator_camera_tooltip	Когда ваша армия под управлением ИИ, камера сама переходит от схватки к схватке. Подвиньте её, и она ваша: следующий вид появится, когда вы не трогали её 15 секунд. Клавиша включает и выключает её во время битвы.	true
+mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Клавиша: выбранные к ИИ	false
+mct_auto_combat_ai_hotkey_for_set_ai_selection_tooltip	Этой клавишей выбранные отряды переходят к Auto Combat AI, а остальные возвращаются под ваше управление.	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_text	Клавиша: обратный выбор к ИИ	false
+mct_auto_combat_ai_hotkey_for_set_reverse_selection_tooltip	Этой клавишей выбранные отряды возвращаются под ваше управление, а остальные переходят к Auto Combat AI.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_text	Клавиша: реплики отрядов вкл./выкл.	false
+mct_auto_combat_ai_hotkey_for_unit_responses_tooltip	Полезно, когда отряды становятся слишком болтливыми. (По умолчанию включено.)	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_text	Клавиша: призванные отряды к ИИ	false
+mct_auto_combat_ai_hotkey_for_controlled_summons_tooltip	Если эта настройка включена до призыва, призванные отряды переходят к ИИ.	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_text	Клавиша: собравшиеся отряды к ИИ	false
+mct_auto_combat_ai_hotkey_for_controlled_rallying_tooltip	Если эта настройка включена до того, как отряды соберутся, эти отряды переходят к ИИ.	false
+mct_auto_combat_ai_hotkey_to_override_ai_text	Клавиша: перехватить управление	true
+mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Временно забирает выбранные отряды у Auto Combat AI, чтобы вы могли отдать им приказы.	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_text	Клавиша: камера зрителя	true
+mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Включает и выключает камеру, которая сама следит за схватками, в любой битве.	true
+mct_auto_combat_ai_seconds_for_initial_override_text	Секунды перехвата управления	true
+mct_auto_combat_ai_seconds_for_initial_override_tooltip	Сколько Auto Combat AI ждёт после клавиши перехвата, прежде чем проверить, бездействуют ли отряды. Это время на ваш приказ.	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_text	Секунды бездействия до возврата управления	true
+mct_auto_combat_ai_seconds_idle_before_override_ends_tooltip	Сколько отряд должен бездействовать после выполнения ваших приказов, прежде чем Auto Combat AI снова возьмёт управление.	true
+mct_auto_combat_ai_start_with_units_given_to_AI_text	Отряды для Auto Combat AI в начале?	true
+mct_auto_combat_ai_start_with_units_given_to_AI_tooltip	Передавать ли часть ваших отрядов Auto Combat AI автоматически в начале каждой битвы?	true
+mct_auto_combat_ai_NO_UNITS_value_text	Никаких	true
+mct_auto_combat_ai_NO_UNITS_value_tooltip	Вы управляете отрядами, пока не воспользуетесь кнопкой, клавишами или другими настройками.	true
+mct_auto_combat_ai_ALL_value_text	Все + подкрепления	true
+mct_auto_combat_ai_ALL_value_tooltip	В начале каждой битвы автоматически передаёт Auto Combat AI все ваши отряды, включая подкрепления и призванные отряды.	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_text	Все, кроме лорда, + подкрепления	true
+mct_auto_combat_ai_ALL_BUT_LORD_value_tooltip	В начале каждой битвы передаёт Auto Combat AI всё, кроме одного лорда.	true
+mct_auto_combat_ai_REINFORCEMENTS_value_text	Подкрепления	true
+mct_auto_combat_ai_REINFORCEMENTS_value_tooltip	В начале каждой битвы автоматически передаёт подкрепления Auto Combat AI.||(Менее надёжно, чем флажки игры для армий поддержки, но позволяет менять управление во время битвы.)	true
+mct_auto_combat_ai_LAST_value_text	Как в прошлой битве	true
+mct_auto_combat_ai_LAST_value_tooltip	ИИ начинает с тем, что вы оставили ему в прошлой битве. Отряды, которые вы оставили себе, остаются у вас, по типу и числу (например, две пушки); новые типы отрядов получает ИИ.||В первой битве передайте отряды сами.	true
+mct_auto_combat_ai_NO_HOTKEY_value_text	Нет	true
+mct_auto_combat_ai_NO_HOTKEY_value_tooltip	Возможно, у вас уже слишком много горячих клавиш и вы хотите избежать конфликтов.	true
+mct_auto_combat_ai_SAVE_CAMERA_X_value_tooltip	Этот вариант позволяет назначить клавишу на любое сочетание в меню управления игры.	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_text	Включать в осадах со стенами	true
+mct_auto_combat_ai_enable_during_walled_siege_battles_tooltip	Игроки AI General 3 сообщали о возможных вылетах в осадах со стенами; в тестах Auto Combat AI их не было. Снимите флажок, чтобы оставить такие осады под управлением игры. Планировщик ИИ от CA не рекомендуется для осад; осадная тактика Auto Combat AI написана и измерена именно для них.	true
+mct_auto_combat_ai_section_chasing_title	Параметры после победы	false
+mct_auto_combat_ai_section_only_after_victory	Эти настройки меняют поведение отрядов только после объявления победы.	false
+mct_auto_combat_ai_chasing_channel_text	Режим преследования	false
+mct_auto_combat_ai_chasing_channel_tooltip	Выберите скрипт, который управляет отрядами после победы. Планировщик ИИ игры не преследует бегущих врагов; все эти режимы созданы моддерами.	false
+mct_auto_combat_ai_BETA_value_text	бета	false
+mct_auto_combat_ai_CURRENT_value_text	текущий	false
+mct_auto_combat_ai_CURRENT_value_tooltip	С 03/2025 режим «текущий» преследует так же, как «оригинальный» (получивший небольшие исправления).	false
+mct_auto_combat_ai_ORIGINAL_value_text	оригинальный	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	Этот режим иногда получает небольшие исправления, но сохраняет подход времён до того, как paperpancake взялся за AI General II. Выбрав его, вы отказываетесь от большинства будущих изменений (кроме мелких исправлений).	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	бета без стрельбы	false
+mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Использует бета-скрипт, но считает все отряды бойцами ближнего боя и отключает «Стрельбу без приказа» (некоторые отряды, стреляющие на ходу, всё равно могут стрелять).	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	текущий без стрельбы	false
+mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_tooltip	Использует текущий скрипт, но считает все отряды бойцами ближнего боя и отключает «Стрельбу без приказа» (некоторые отряды, стреляющие на ходу, всё равно могут стрелять).	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_text	оригинальный без стрельбы	false
+mct_auto_combat_ai_ORIGINAL_WITHOUT_FIRING_value_tooltip	Использует оригинальный скрипт, но считает все отряды бойцами ближнего боя и отключает «Стрельбу без приказа» (некоторые отряды, стреляющие на ходу, всё равно могут стрелять).	false
+mct_auto_combat_ai_allies_are_expendable_text	Союзниками можно пожертвовать	false
+mct_auto_combat_ai_allies_are_expendable_tooltip	Новые режимы преследования избегают огня по своим отрядам. А союзные армии, которыми вы не управляете: считать ли, что ими можно пожертвовать?	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_text	Конец буйства как сбор	false
+mct_auto_combat_ai_treat_end_rampage_like_rally_tooltip	Считать ли отряды, у которых закончилось буйство, собирающимися? Если да, ИИ возьмёт их под управление, но ТОЛЬКО если включено автоуправление собравшимися отрядами (клавиша или настройка начала битвы).	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_text	Не передавать автоматически	false
+mct_auto_combat_ai_prevent_AUTOMATIC_control_of_tooltip	Мод иногда сам берёт отряды под управление (подкрепления, собравшиеся отряды...). Пропускать ли в таких случаях отряды со способностями? Их по-прежнему можно передать кнопкой или клавишей. Здесь заклинания СЧИТАЮТСЯ способностями, а пассивные способности НЕ СЧИТАЮТСЯ.	false
+mct_auto_combat_ai_PREVENT_AUTOMATIC_CONTROL_DASH_DASH_value_tooltip	Обычное автоуправление для всех отрядов (старая настройка «Не передавать магов автоматически» может по-прежнему действовать).	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_text	Одиночные существа со способностями	false
+mct_auto_combat_ai_SINGLE_ENTITIES_WITH_ABILITIES_value_tooltip	Персонажи, драконы, Властители Перемен и т. д.	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_text	Любые со способностями	false
+mct_auto_combat_ai_ANY_WITH_ABILITIES_value_tooltip	Одиночные существа и отряды со способностями, например колдуны Рокового огня, всадники на террадонах, бомбовозы и т. д.	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_text	Только маги	false
+mct_auto_combat_ai_MAGIC_USERS_ONLY_value_tooltip	(«Только маги» повторяет старую настройку «Не передавать магов автоматически». Достаточно одной из них.)	false
+mct_auto_combat_ai_section_tactics_title	Тактика Auto Combat AI	true
+mct_auto_combat_ai_tactics_mode_text	Тактика	true
+mct_auto_combat_ai_tactics_mode_tooltip	Что Auto Combat AI добавляет к ИИ игры.||Помощь: когда вы атакуете, ваша армия под ИИ получает приказ атаковать (в полевых битвах вся армия идёт на вражескую армию); когда вы обороняетесь в поле, она держит позицию до подхода врага. Бездействующий отряд получает один приказ на полезную цель (враги, уже сражающиеся с вашими отрядами, выгодные противники, армия держится вместе) и сразу возвращается к ИИ.||Только план атаки: приказ атаковать без помощи бездействующим отрядам.||Выкл.: поведение AI General 3.	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_text	Помощь (рекомендуется)	true
+mct_auto_combat_ai_TACTICS_ASSIST_value_tooltip	Приказ атаковать и помощь бездействующим отрядам.	true
+mct_auto_combat_ai_TACTICS_PLAN_value_text	Только план атаки	true
+mct_auto_combat_ai_TACTICS_PLAN_value_tooltip	Только приказ атаковать.	true
+mct_auto_combat_ai_TACTICS_OFF_value_text	Выкл.	true
+mct_auto_combat_ai_TACTICS_OFF_value_tooltip	Поведение AI General 3 без тактики Auto Combat AI.	true
+mct_auto_combat_ai_tactics_in_field_text	Помощь в полевых битвах	true
+mct_auto_combat_ai_tactics_in_field_tooltip	Тактика Auto Combat AI в полевых битвах, где вы атакуете: приказ атаковать, помощь бездействующим отрядам (с большей задержкой: там бездействующий отряд может быть резервом), атаки кавалерии, защита лордов. Выключено: там не действует ничего из этого, включая усиления натиска ваших лордов; способности армии и настройка заклинаний продолжают работать. В осадах помощь есть всегда.	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_text	Осада: секунды бездействия до помощи	true
+mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Сколько отряд может бездействовать в осаде, где вы атакуете, прежде чем Auto Combat AI отдаст ему приказ.	true
+mct_auto_combat_ai_tactics_field_idle_seconds_text	Поле: секунды бездействия до помощи	true
+mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Сколько отряд может бездействовать в полевой битве, где вы атакуете, прежде чем Auto Combat AI отдаст ему приказ.	true
+mct_auto_combat_ai_tactics_write_log_text	Вести журнал битвы	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Пишет auto_combat_ai_log.txt в папку игры во время ваших битв, в атаке и в обороне (полезно для сообщений об ошибках).	true
+mct_auto_combat_ai_army_abilities_text	Способности армии	true
+mct_auto_combat_ai_army_abilities_tooltip	ИИ игры никогда не использует способности вашей армии (силы справа на экране битвы). Auto Combat AI применяет каждую готовую способность, как только начинается ближний бой, там, где сражается больше всего ваших отрядов. Он также применяет усиления натиска и скорости у лордов и героев под его управлением, прямо перед столкновением.	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Когда вся армия у ИИ	true
+mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_tooltip	Применять только пока каждый отряд вашей армии под управлением ИИ (если играете сами, они остаются вам).	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_text	Всегда	true
+mct_auto_combat_ai_ARMY_ABILITIES_ALWAYS_value_tooltip	Применять, как только хотя бы один ваш отряд под управлением ИИ.	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_text	Никогда	true
+mct_auto_combat_ai_ARMY_ABILITIES_OFF_value_tooltip	Вы сами применяете способности армии.	true
+mct_auto_combat_ai_ai_spells_text	Заклинания, применяемые ИИ	true
+mct_auto_combat_ai_ai_spells_tooltip	Какие заклинания могут применять ваши лорды и герои, пока ими управляет ИИ. Верните заклинателя под своё управление, чтобы применять их самому: они вернутся примерно через 2 секунды. Заклинания из других модов не ограничиваются.	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_text	Все	true
+mct_auto_combat_ai_AI_SPELLS_ALL_value_tooltip	ИИ игры применяет что хочет.	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_text	Без заклинаний урона	true
+mct_auto_combat_ai_AI_SPELLS_NO_DAMAGE_value_tooltip	Только усиления, ослабления, лечение и призыв: ни одно заклинание урона не заденет ваши отряды.	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_text	Без Ветров магии	true
+mct_auto_combat_ai_AI_SPELLS_NO_WINDS_value_tooltip	Только способности и заклинания, не требующие Ветров магии: ИИ оставляет их все вам.	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_text	Никакие	true
+mct_auto_combat_ai_AI_SPELLS_NONE_value_tooltip	Ваши заклинатели сражаются, но не применяют заклинаний.	true
+mct_auto_combat_ai_tactics_in_defence_text	Помощь при обороне	true
+mct_auto_combat_ai_tactics_in_defence_tooltip	В битвах, где вы обороняетесь, полевых и за поселения, отряды держат позицию, пока бой до них не дойдёт; затем бездействующий отряд получает приказ присоединиться. В поселении только когда враг совсем близко, чтобы не покидать стены слишком рано. Выключено: в битвах, где вы обороняетесь, не действует никакая тактика, кроме постройки укреплений.	true
+mct_auto_combat_ai_tactics_build_defences_text	Строить укрепления	true
+mct_auto_combat_ai_tactics_build_defences_tooltip	При обороне поселения, если не менее трёх четвертей армии передано ИИ: во время расстановки и битвы припасы покупают башни и баррикады (сначала башни, затем места ближе к врагу). Выключено: ставите их сами.	true
+mct_auto_combat_ai_tactics_protect_heroes_text	Защищать раненых лордов и героев	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Лорд или герой с запасом здоровья ниже 30%, сражающийся вдали от армии, один раз отходит к ней (не чаще раза в 30 секунд), прежде чем ИИ снова отправит его в бой.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_text	Циклические атаки кавалерии	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	В полевых битвах кавалерия, увязшая в ближнем бою на 12 секунд, отходит на 70 метров, затем ИИ снова атакует.	true
+mct_auto_combat_ai_tactics_withdraw_rest_text	Отводить тяжело раненных всадников и монстров (экспериментально)	true
+mct_auto_combat_ai_tactics_withdraw_rest_tooltip	По умолчанию выключено. Кавалерия, колесница или монстр с менее чем 30% здоровья в ближнем бою отходит за армию и отдыхает там, оставаясь под управлением ИИ (не передаётся вам); снова вступает в бой, когда приближается враг. Может привести к поражению в равной битве.	true
+mct_auto_combat_ai_preset_text	Предустановка	true
+mct_auto_combat_ai_preset_tooltip	Выберите предустановку, чтобы одним щелчком задать основные настройки ниже. Потом любую можно изменить.	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_text	Своя	true
+mct_auto_combat_ai_PRESET_CUSTOM_value_tooltip	Ваш собственный выбор (ничего не меняется).	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_text	Полностью автономно	true
+mct_auto_combat_ai_PRESET_FULL_AUTO_value_tooltip	ИИ ведёт за вас всю битву: вся армия в начале каждой битвы (вместе с лордом), подкрепления, призванные и собравшиеся отряды, способности армии и вся тактика Auto Combat AI (план атаки, помощь бездействующим отрядам, оборона, защита лордов).	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_text	Полуавтоматически	true
+mct_auto_combat_ai_PRESET_SEMI_AUTO_value_tooltip	ИИ сражается вашими войсками; вы оставляете себе лорда, героев и чудовищ со способностями (заклинания, усиления) и способности армии. Призванные и собравшиеся отряды переходят к ИИ.	true
+mct_auto_combat_ai_PRESET_ASSIST_value_text	Только помощник	true
+mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Вы сами выбираете, какие отряды получает ИИ (кнопка на нижней панели или клавиши); Auto Combat AI помогает этим отрядам. Способности армии только когда вся армия у ИИ.	true
+auto_combat_ai_ui_army_abilities_on	Автоматические способности армии: ВКЛ. (щёлкните, чтобы применять их самим)	true
+auto_combat_ai_ui_army_abilities_off	Автоматические способности армии: ВЫКЛ. (щёлкните, чтобы их применял Auto Combat AI)	true
+auto_combat_ai_ui_ai_button	Auto Combat AI: передать выбранные отряды ИИ или забрать их; если ничего не выбрано, всю армию. (Звезда рядом только включает и выключает способности армии.)	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI отключён в этой битве: также включён AI General 3, AI Army Control или AI Generalissimus. Оба мода управляли бы одними и теми же отрядами. Отключите один из них в лаунчере (менеджере модов).	true
+auto_combat_ai_ui_thumbs_up	Ваша последняя битва выиграна под командованием Auto Combat AI! Если мод вам нравится, оценка «палец вверх» на его странице в Мастерской Steam поможет другим игрокам его найти. Это сообщение появляется только один раз.	true

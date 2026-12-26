@@ -1,0 +1,16 @@
+# Game language detection: common.get_localised_string("random_localisation_strings_string_victory")
+# returns one of these texts (read from data/local_<lang>.pack with tools/game_loc_probe.py, 30/11/2026).
+# The 13 text languages of the game: one distinct text each (fr ends with a no-break space).
+br	Vitória
+cn	胜利
+cz	Vítězství
+en	Victory
+fr	Victoire
+ge	Sieg
+it	Vittoria
+kr	승리
+pl	Zwycięstwo
+ru	Победа
+sp	Victoria
+tr	Zafer
+zh	勝利
