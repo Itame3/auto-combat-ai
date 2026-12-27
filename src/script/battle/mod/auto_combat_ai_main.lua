@@ -847,6 +847,8 @@ end;
 ---@param su_to_cache script_unit
 function auto_combat_ai:cache_behaviors(su_to_cache)
     local unit = su_to_cache.unit;
+    -- given again while with the AI: what is cached is the player's own setting, not the AI's
+    if su_to_cache.aca_ai_controlled and su_to_cache.aca_cached_fire_at_will ~= nil then return; end;
 
     if unit:can_use_behaviour("fire_at_will") then
         su_to_cache.aca_cached_fire_at_will = unit:is_behaviour_active("fire_at_will");

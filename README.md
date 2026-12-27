@@ -2,7 +2,7 @@
 
 **Install it from the Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
 
-**Version:** 1.9.1
+**Version:** 1.9.2
 
 **Hand your whole army, or just a few units, to the AI and watch it win, walled sieges included.**
 
@@ -82,9 +82,9 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Latest changes
 
-**1.9.1** (2026-12-26): army abilities: strikes spare your own troops; those for one of your units (heals, wards...) now work.
+**1.9.2** (2026-12-27): the AI's army abilities no longer cancel each other.
 
-**1.9.0** (2026-12-25): spectator camera; spells: "No Winds of Magic"; fixes.
+**1.9.1** (2026-12-26): army abilities: strikes spare your own troops; those for one of your units (heals, wards...) now work.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

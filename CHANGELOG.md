@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.2 (2026-12-27)
+**Fixed**
+
+- The game prepares one army ability at a time: a second one, cast during the preparation of the first, cancelled it, and two of them could go on cancelling each other until the end of the battle. The AI now waits its turn, for the abilities you cast yourself too.
+- Army abilities: one refused by one of your units is now tried on another; strikes no longer aim at flying units; Ships of the Line and War Supplies go to the unit with the fewest shots left, Inevitable Fate to a lord or hero in the fight; Blood God's Shackles is now left to you.
+- A unit you give to the AI again while it already has it keeps your own fire at will and skirmish settings for when you take it back.
+
+**Tested**
+
+- Twelve field battles against cavalry with extra army abilities (Tzeentch's and a Doomrocket, then Khorne's), same starts as 1.9.1: 12 victories out of 12 for both versions, 145 of 192 units kept (146 before), 368 seconds on average (374 before).
+- Without them, a field battle and a walled siege go as in 1.9.1, to the second. 220 automated tests pass in the game.
+- Checked by our tests only, not yet in a battle: flying units, Ships of the Line, War Supplies and Inevitable Fate.
+
 ## 1.9.1 (2026-12-26)
 **Fixed: army abilities**
 

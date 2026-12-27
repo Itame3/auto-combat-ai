@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - army abilities                                              version 1.9.1
+    Auto Combat AI - army abilities                                              version 1.9.2
 
     Our own module (not part of AI General 3). Army abilities are the faction/army powers on the
     right of the battle HUD (hud_battle > army_ability_container > army_ability_parent, one
@@ -221,7 +221,11 @@ end;
 -- more than half as many as the best one, the nearest to us: those enemies are the ones we fight next.
 -- `friends`: every unit of our side, allies included.
 function A.clear_target(friends, enemies, radius, travel)
-    local places, most = {}, 0;
+    local places, most, ground = {}, 0, {};
+    for i = 1, #enemies do   -- it falls under those in the air
+        if not try(function() return enemies[i]:is_currently_flying(); end, false) then table.insert(ground, enemies[i]); end;
+    end;
+    enemies = ground;
     local visible_to = try(function() return bm:get_player_alliance(); end, nil);
     for i = 1, #enemies do
         local enemy = enemies[i];
@@ -247,16 +251,22 @@ function A.clear_target(friends, enemies, radius, travel)
     return best.enemy, best.count, best.from;
 end;
 
--- Our unit a "heal" or "caster" ability goes on (T262): the most wounded one in the fight, or one that casts spells.
+-- Our unit an ability goes on (T262). "heal": the most wounded one in the fight; "lord": a lord or hero in the fight;
+-- "caster": one that casts spells; "ammo": the one with the fewest shots left, once half of them are gone.
 function A.friend_for(rule, friends)
-    local best, best_hp = nil, S.unit_heal_hp;
+    local best, least = nil, rule == "ammo" and 0.5 or S.unit_heal_hp;
     for i = 1, #friends do
         local unit = friends[i];
         if rule == "caster" then
             if try(function() return unit:can_use_magic(); end, false) then return unit; end;
-        elseif try(function() return unit:is_in_melee(); end, false) then
-            local hp = try(function() return unit:unary_hitpoints(); end, 1);
-            if hp < best_hp then best, best_hp = unit, hp; end;
+        elseif rule == "ammo" or try(function() return unit:is_in_melee(); end, false) then
+            if rule == "lord" and T.is_character(unit) then return unit; end;
+            local left = rule == "lord" and 1 or try(function()
+                if rule ~= "ammo" then return unit:unary_hitpoints(); end;
+                local full = unit:starting_ammo();   -- (0/0 is below any number in the game's Lua)
+                return full > 0 and unit:ammo_left() / full or 1;
+            end, 1);
+            if left < least then best, least = unit, left; end;
         end;
     end;
     return best;
@@ -455,6 +465,7 @@ function A.cast_on_card(ability, unit, label)
         try(function()
             if A.is_choosing(ability.button:CurrentState()) then
                 ability.button:SimulateLClick();
+                A.state.refused[ability.key .. id] = now_ms();
                 T.log("CAST " .. ability.key .. " called off");
             end;
         end);
@@ -813,10 +824,10 @@ function A.tick()
     if A.overrides_line and T.active then T.log(A.overrides_line); A.overrides_line = nil; end;
     A.limit_spells();
     -- a Single Combat! duel stops both armies, army abilities included (T160)
-    if T.duel_on and T.settings and T.settings.duel_pause and T.duel_on() then return; end;
+    if T.duel_on and T.settings and T.settings.duel_pause and T.duel_on() then state.cast_seen, state.cast_charges = {}, {}; return; end;
 
     local all, delegated = our_units();
-    if not A.allowed(all, delegated) then return; end;
+    if not A.allowed(all, delegated) then state.cast_seen, state.cast_charges = {}, {}; return; end;
     if A.unit_abilities(now) then return; end;   -- lords' and heroes' own abilities (T189); one cast per tick
 
     local abilities = A.read_abilities();
@@ -828,7 +839,21 @@ function A.tick()
     end;
     if #abilities == 0 then return; end;
     local choosing = false;   -- the player clicked an ability and looks for its target: no click of ours then
-    for i = 1, #abilities do choosing = choosing or A.is_choosing(abilities[i].state); end;
+    -- The game prepares one ability at a time: a cast during another one's wind-up cancels that one, the player's own too
+    -- (T264, measured 26/12: two of them then cancelled each other to the end of the battle).
+    local preparing = false;
+    for i = 1, #abilities do
+        local key = abilities[i].key;
+        choosing = choosing or A.is_choosing(abilities[i].state);
+        if abilities[i].state == "selected_inactive" then   -- cast: it prepares, then acts
+            state.cast_seen[key] = state.cast_seen[key] or now;
+            state.cast_charges = {};   -- the earlier casts were taken, or cancelled by this one: none was ignored
+            preparing = preparing or now - state.cast_seen[key] < (aca_army_windup[key] or 10) * 1000;
+        else
+            state.cast_seen[key] = nil;
+        end;
+    end;
+    if preparing then return; end;
 
     local enemies = A.enemies();
     if #enemies == 0 then return; end;
@@ -866,18 +891,25 @@ function A.tick()
             state.ignored = state.ignored + 1;
             T.log("CAST_IGNORED " .. key .. " (still ready " .. string.format("%.0f", (now - last) / 1000) .. " s after the cast)");
         end;
+        if rule == false and A.is_ready(ability) and not state.waits[key] then
+            state.waits[key] = true;
+            T.log("ARMY_ABILITY left to the player " .. key);
+        end;
         if rule ~= false and not (choosing and aca_army_on_unit[key]) and A.is_ready(ability) and (not last or now - last >= S.same_key_ms) then
             local cast_target, cast_label, from = target, label, nil;
+            local takers = {};   -- a unit whose card refused this ability is not clicked again for a minute
+            for j = 1, #delegated do
+                if now - (state.refused[key .. T.unit_id(delegated[j])] or -60000) >= 60000 then table.insert(takers, delegated[j]); end;
+            end;
             if type(rule) == "number" then
                 side = side or A.our_side(all, delegated);
                 local hits;
                 cast_target, hits, from = A.clear_target(side, enemies, rule, aca_army_travel[key]);
                 cast_label = "clear_strike_" .. hits;
-            elseif rule == "heal" or rule == "caster" then
-                cast_target, cast_label = A.friend_for(rule, delegated), rule .. "_" .. label;
+            elseif rule and rule ~= "friend" then
+                cast_target, cast_label = A.friend_for(rule, takers), rule .. "_" .. label;
             elseif rule == "friend" or state.retried[key] then
-                local friend = A.nearest_friend(delegated, target);
-                if friend then cast_target, cast_label = friend, "friend_" .. label; end;
+                cast_target, cast_label = A.nearest_friend(takers, target), "friend_" .. label;
             end;
             if cast_target then
                 state.last_cast[key] = now;
@@ -960,7 +992,7 @@ function A.start()
     -- runs even with the option "off": the player can switch it on with the button
     A.active = true;
     A.tick_errors = 0;   -- the 20 logged errors are counted per battle
-    A.state = { last_cast = {}, casts = 0, retried = {}, waits = {}, ignored = 0, cast_charges = {},
+    A.state = { last_cast = {}, casts = 0, retried = {}, waits = {}, refused = {}, cast_seen = {}, ignored = 0, cast_charges = {},
                 unit_owned = {}, unit_last = {}, unit_casts = {}, unit_cast_count = 0,
                 unit_busy = {}, unit_why = {}, spells_off = {} };
     A.setup_button();
