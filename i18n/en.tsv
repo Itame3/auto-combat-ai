@@ -163,13 +163,13 @@ mct_auto_combat_ai_tactics_in_defence_tooltip	In battles you defend, field or se
 mct_auto_combat_ai_tactics_build_defences_text	Build defences	true
 mct_auto_combat_ai_tactics_build_defences_tooltip	Defending a settlement with at least three quarters of your army given to the AI: during the deployment and the battle, your supplies buy towers and barricades (towers first, then the spots nearest the enemy). Off: you place them yourself.	true
 mct_auto_combat_ai_tactics_protect_heroes_text	Protect wounded lords and heroes	true
-mct_auto_combat_ai_tactics_protect_heroes_tooltip	A lord or hero below 30% of its health, fighting away from your army, walks back to it once (at most every 30 seconds) before the AI sends it again.	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	A lord or hero below 30% of its health, fighting away from your army, is ordered back to it (at most every 30 seconds), then the AI takes it again. In the middle of a melee it often does not get away.	true
 mct_auto_combat_ai_tactics_cavalry_cycle_text	Cavalry cycle charges	true
-mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	In field battles, cavalry stuck in melee for 12 seconds pulls back 70 metres, then the AI charges again.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	In field battles, cavalry stuck in melee for 12 seconds is ordered to pull back, then the AI takes it again (at most every 30 seconds). In a tight melee it often moves only a few metres.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Pull badly hurt cavalry and monsters back (experimental)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Off by default. A cavalry unit, chariot or monster under 30% of its hit points in melee falls back behind the army and rests there, still with the AI (not handed to you); it fights again when an enemy comes close. Can cost a close battle.	true
 mct_auto_combat_ai_tactics_spare_own_men_text	Fewer losses to friendly fire	true
-mct_auto_combat_ai_tactics_spare_own_men_tooltip	In field battles, artillery and shooters aimed at an enemy your units are fighting take another target. Without one, artillery holds its fire, other shooters only if they kill as many of yours as of theirs. In tests, about half as many men were killed by their own side, with as many victories, but fewer units were kept against cavalry armies. Off by default.	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	In field battles, artillery and shooters aimed at an enemy your units are fighting take another target. Without one, artillery holds its fire, other shooters only if they kill as many of yours as of theirs. In tests, about half as many men were killed by their own side, but 3 more battles out of 12 were lost against armies of monsters, and fewer units were kept against cavalry armies. Off by default.	true
 mct_auto_combat_ai_preset_text	Preset	true
 mct_auto_combat_ai_preset_tooltip	Choose a preset to set the main options below in one click. You can still change any option afterwards.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Custom	true

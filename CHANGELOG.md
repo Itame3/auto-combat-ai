@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.1 (2026-12-28)
+**Fixed**
+
+- The volume of the unit voices comes back after a battle in which you muted them with the hotkey.
+- The texts of two options, "cavalry cycle charge" and "protect lords and heroes", say what really happens: the unit is ordered back, but it often does not get away from a melee.
+
+**Option "Fewer losses to friendly fire": more tests.** Against armies made mostly of monsters it won 8 battles out of 12, instead of 11 without it. It stays off by default, and its text now says so.
+
+**No AI button?** Shift+F10 with nothing selected gives your whole army to the AI. With units selected, they are yours and the AI gets all the others. (Default keys of the game, shared with the camera bookmarks.)
+
 ## 1.10.0 (2026-12-28)
 **New option: "Fewer losses to friendly fire"** (Mod Configuration Tool, tactics section, off by default)
 

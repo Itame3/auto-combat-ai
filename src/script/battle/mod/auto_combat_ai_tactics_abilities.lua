@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - army abilities                                              version 1.10.0
+    Auto Combat AI - army abilities                                              version 1.10.1
 
     Our own module (not part of AI General 3). Army abilities are the faction/army powers on the
     right of the battle HUD (hud_battle > army_ability_container > army_ability_parent, one

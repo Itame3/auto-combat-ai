@@ -2,7 +2,7 @@
 
 **Install it from the Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
 
-**Version:** 1.10.0
+**Version:** 1.10.1
 
 **Hand your whole army, or just a few units, to the AI and watch it win, walled sieges included.**
 
@@ -22,7 +22,6 @@ Based on AI General 3, with new battle tactics, automatic army abilities and one
 - **Attack plan**: when you attack, your AI army marches on the enemy army as one, and is ordered again when the lines meet.
 - **Walled sieges** (1.8.0): your infantry leads; shooters, cavalry and monsters follow once it is at the walls; units with no way in break the nearest gate; a unit that stops short is sent in until it fights.
 - **Army abilities**: the game's AI never casts them; Auto Combat AI casts nearly all of them: strikes where they spare your troops, buffs and heals on your units. On/off button next to the AI button.
-- **Cavalry cycle charges** (field battles): cavalry stuck in melee pulls back, then charges again.
 - **Settlement defence**: your supplies buy towers and barricades during the deployment and the battle, and your units hold their positions until the enemy reaches them. Needs three quarters of your army with the AI.
 - **Lords and heroes**: a badly wounded lord or hero fighting away from the army is called back to it; one left out of a nearby melee joins it. Their charge and speed boosts are used about 60 m before contact. Spells, heals and fight boosts are left to the game's AI; an option limits its spells (1.7.0).
 - **After victory**: chasing of routing enemies (from AI General 3).
@@ -44,7 +43,7 @@ Results vary from one run to the next: each change is compared over several runs
 
 ## Options (Mod Configuration Tool, optional)
 
-**Presets**: Fully autonomous, Semi-automatic (you keep your lord, heroes with abilities and army abilities), Assistant only (you choose the units), Custom. Then: tactics mode, help in field battles and in defence, idle delays, army abilities, lord protection, battle log, and all of AI General 3's options.
+**Presets**: Fully autonomous, Semi-automatic (you keep your lord, heroes with abilities and army abilities), Assistant only (you choose the units), Custom. Then: spectator camera (goes from fight to fight), fewer losses to friendly fire, spells, tactics mode, battle log, and all of AI General 3's options.
 
 ## Where it acts
 - Campaign land battles: field battles and sieges, attack and defence. Tested with 6 factions' armies.
@@ -59,13 +58,14 @@ Results vary from one run to the next: each change is compared over several runs
 - **Also tested with** AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul (6 wins out of 6).
 
 ## Known issues
+- Two enemy armies stronger than yours in the same field battle: 0 victories out of 8 in our tests.
 - Armies made mostly of monsters are the hardest enemy: 7 victories out of 8 in our tests (1.5.2).
 - Sieges: some units still take detours (the game's own pathing at the walls).
 - Translations other than English and French are not reviewed by native speakers yet.
 
 ## FAQ
 
-**Can I take a unit back during the battle?** Yes: select it and click the AI button, or use the override hotkey.
+**Can I take a unit back during the battle?** Yes: select it and click the AI button, or press Shift+F10: it is yours, the AI gets all the others. No AI button? Shift+F10 with nothing selected gives the AI the whole army.
 
 **Does the AI use my lord's spells?** Yes, the game's AI casts them. To forbid all of them, or only the damage spells: option "Spells cast by the AI" in MCT (bound spells too since 1.8.0).
 
@@ -82,9 +82,7 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Latest changes
 
-**1.10.0** (2026-12-28): option "Fewer losses to friendly fire", off by default; sieges: nobody waits for infantry you took back.
-
-**1.9.2** (2026-12-27): the AI's army abilities no longer cancel each other.
+**1.10.1** (2026-12-28): unit voices come back after a battle with them muted; option texts corrected.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

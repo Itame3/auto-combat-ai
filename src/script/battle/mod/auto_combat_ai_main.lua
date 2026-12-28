@@ -2327,6 +2327,10 @@ function auto_combat_ai:phase_complete()
 
     self.current_phase = aca_util.COMPLETE;
     if bm.aca_clear_listeners_for_selections then bm:aca_clear_listeners_for_selections(); end;   --only with the AI button
+    if self.unit_responses_turned_off_by_mod then   --the player's own voice volume, not left at 0 after the battle
+        self.unit_responses_turned_off_by_mod = false;
+        if bm:get_volume(VOLUME_TYPE_VO) < 1 then bm:set_volume(VOLUME_TYPE_VO, self.original_volume); end;
+    end;
 
 end;
 

@@ -142,13 +142,13 @@ mct_auto_combat_ai_tactics_in_defence_tooltip	Nas batalhas em que você defende,
 mct_auto_combat_ai_tactics_build_defences_text	Construir defesas	true
 mct_auto_combat_ai_tactics_build_defences_tooltip	Defendendo um povoado com pelo menos três quartos do exército entregues à IA: durante o posicionamento e a batalha, seus suprimentos compram torres e barricadas (torres primeiro, depois os pontos mais próximos do inimigo). Desligado: você as posiciona.	true
 mct_auto_combat_ai_tactics_protect_heroes_text	Proteger Senhores e heróis feridos	true
-mct_auto_combat_ai_tactics_protect_heroes_tooltip	Um Senhor ou herói abaixo de 30% de vida, lutando longe do seu exército, volta para ele uma vez (no máximo a cada 30 segundos) antes que a IA o mande de novo.	true
+mct_auto_combat_ai_tactics_protect_heroes_tooltip	Um Senhor ou herói abaixo de 30% de vida, lutando longe do seu exército, recebe a ordem de voltar a ele (no máximo a cada 30 segundos); depois a IA o retoma. No meio do corpo a corpo, muitas vezes não consegue escapar.	true
 mct_auto_combat_ai_tactics_cavalry_cycle_text	Investidas em ciclo da cavalaria	true
-mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	Em batalhas de campo, a cavalaria presa 12 segundos no corpo a corpo recua 70 metros e a IA investe de novo.	true
+mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	Em batalhas campais, a cavalaria presa 12 segundos no corpo a corpo recebe a ordem de recuar; depois a IA a retoma (no máximo a cada 30 segundos). Num corpo a corpo cerrado, muitas vezes só se move alguns metros.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Recuar cavalaria e monstros muito feridos (experimental)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Desligado por padrão. Uma unidade de cavalaria, carruagem ou monstro abaixo de 30% dos pontos de vida no corpo a corpo recua para trás do exército e descansa lá, ainda controlado pela IA (não volta ao seu controle); volta a lutar quando um inimigo se aproxima. Pode custar uma batalha equilibrada.	true
 mct_auto_combat_ai_tactics_spare_own_men_text	Menos perdas por fogo amigo	true
-mct_auto_combat_ai_tactics_spare_own_men_tooltip	Em batalhas de campo, a artilharia e os atiradores que miram um inimigo contra o qual suas unidades lutam trocam de alvo. Sem outro alvo, a artilharia cessa fogo; os outros atiradores, só se matarem tantos dos seus quanto inimigos. Nos testes, as mortes pelos próprios tiros caíram para cerca da metade, com o mesmo número de vitórias, mas contra exércitos de cavalaria perderam-se algumas unidades a mais. Desligado por padrão.	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	Em batalhas de campo, a artilharia e os atiradores que miram um inimigo contra o qual suas unidades lutam trocam de alvo. Sem outro alvo, a artilharia cessa fogo; os outros atiradores, só se matarem tantos dos seus quanto inimigos. Nos testes, as mortes pelos próprios tiros caíram para cerca da metade, mas contra exércitos de monstros perderam-se 3 batalhas a mais em 12, e contra exércitos de cavalaria restaram menos unidades. Desligado por padrão.	true
 mct_auto_combat_ai_preset_text	Predefinição	true
 mct_auto_combat_ai_preset_tooltip	Escolha uma predefinição para ajustar as opções principais abaixo com um clique. Depois você pode mudar qualquer opção.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Personalizado	true
