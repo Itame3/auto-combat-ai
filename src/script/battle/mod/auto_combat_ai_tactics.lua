@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.9.2
+    Auto Combat AI - tactics module                                              version 1.10.0
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.9.2",
+    version = "1.10.0",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,
@@ -72,7 +72,7 @@ aca_tactics = {
         siege_withdraw = true,        -- with withdraw_hurt on: the same in sieges (3 sieges: 11.0/16 kept on average against 7.7
                                       -- without it, 622 s against 664 s; the morghasts saved each time)
         withdraw_distance = 150,      -- metres behind the army centre, away from the enemy army
-        withdraw_rejoin_range = 60,   -- a resting unit goes back to the AI when an enemy comes this close (or hits it)...
+        withdraw_rejoin_range = 60,   -- a resting unit goes back to the AI when an enemy comes this close (or in melee)...
         withdraw_rest_min_ms = 12000, -- ...but not before this long (it is still in the melee it leaves; code review)
         -- T118 (reported on AI General 3 and AI Army Control): a unit chasing a routing enemy while
         -- others of ours still fight is sent back to an enemy still standing. Off until measured.
@@ -145,6 +145,12 @@ aca_tactics = {
                                       -- assault: seeds 1 and 2, 570 s 11/16 and 588 s 10/16 without it,
                                       -- against 735 s 9/16 and 749 s 6/16 with it
         ranged_melee_penalty = 60,    -- metres added to an enemy in melee, for shooters
+        clear_shot = false,           -- T265, field, player's option (off: as many victories, fewer units kept against cavalry, D044): shots at an enemy our units fight kill our own men: the shooter
+                                      -- is sent at a free enemy; without one artillery holds its fire, the others
+                                      -- only if they kill as many of ours as of theirs...
+        clear_window_ms = 30000,      -- ...in this time
+        clear_radius_art = 30,        -- a target is clear with none of our units this close (metres): explosions...
+        clear_radius = 12,            -- ...and bullets
         firing_detection = true,      -- a unit whose ammunition goes down is firing (not stuck)
         firing_window_ms = 20000,     -- ammunition went down this recently: the unit is firing
         avoid_unreachable = true,     -- field battles: try another target after a failed order
@@ -307,7 +313,7 @@ local memo = nil;
 local NONE = {};   -- a cached nil
 local function new_memo()
     return { pos = {}, xz = {}, melee = {}, shoot = {}, class = {}, id = {}, large = {}, monster = {},
-             visible = {}, flying = {}, attack_flags = {} };
+             visible = {}, flying = {}, attack_flags = {}, clear = {} };
 end;
 -- the cache table for `kind`, or nil (no tick running, or no unit)
 local function memo_of(kind, unit)
@@ -1088,11 +1094,136 @@ function T.back_to_planner(su, now)
     return ok;
 end;
 
+-- T265: how far the nearest unit of our side is from this enemy (0: it is in melee).
+local function room_around(enemy)
+    local cache = memo_of("clear", enemy);
+    local nearest = cache and cache[enemy];
+    if not nearest then
+        nearest = in_melee(enemy) and 0 or 99999;
+        for i = 1, nearest > 0 and #T.state.our_side or 0 do
+            nearest = math.min(nearest, distance(enemy, T.state.our_side[i]));
+        end;
+        if cache then cache[enemy] = nearest; end;
+    end;
+    return nearest;
+end;
+
+-- T265: one of ours stands between the shooter and the enemy, this close to the line of fire (metres).
+local function someone_between(unit, enemy, radius)
+    local ax, az = xz_of(unit);
+    local bx, bz = xz_of(enemy);
+    if not ax or not bx then return false; end;
+    local dx, dz = bx - ax, bz - az;
+    local len2 = dx * dx + dz * dz;
+    local id, spots, radius2 = unit_id(unit), T.state.our_xz, radius * radius;
+    for i = 1, len2 > 0 and #spots or 0 do   -- shooters x enemies x our side: no function call in here
+        local spot = spots[i];
+        local x, z = spot[1] - ax, spot[2] - az;
+        local k = (x * dx + z * dz) / len2;
+        if k > 1 then k = 1; end;
+        x, z = k * dx - x, k * dz - z;
+        if k > 0 and x * x + z * z <= radius2 and spot[3] ~= id then return true; end;   -- k <= 0: behind the shooter
+    end;
+    return false;
+end;
+
+-- T265: this shooter has just killed at least three of ours, and as many as of theirs.
+local function kills_friends(unit, id, now)
+    local friends = tonumber(try(function()
+        return common.get_context_value("CcoBattleUnit", id, "BattleResultUnitContext.NumKillsFriendlies");
+    end, 0)) or 0;
+    local enemies = try(function() return unit:number_of_enemies_killed(); end, 0);
+    local from = T.state.kills[id];
+    if from and now - from.t > S.clear_window_ms + 5000 then from = nil; end;   -- not asked for a while: too old to judge
+    if from and friends - from.friends >= 3 and friends - from.friends >= enemies - from.enemies then
+        T.state.kills[id] = nil;
+        return true;
+    end;
+    if not from or now - from.t >= S.clear_window_ms then T.state.kills[id] = { t = now, friends = friends, enemies = enemies }; end;
+    return false;
+end;
+
+-- T265: a shooter of ours fires at an enemy our units fight: it is sent at a clear one in range (or it
+-- stops shooting), out of the AI planner until that is over. The game's AI chooses such targets by itself.
+-- Lords, heroes and chariots that shoot are left to the AI: they fight and cast too.
+function T.clear_shot(su, centre, player_alliance, targeted_by, now)
+    local unit = su.unit;
+    local id, class = unit_id(unit), class_of(unit);
+    local art = string.sub(class, 1, 3) == "art";
+    if not art and class ~= "inf_mis" and class ~= "cav_mis" or not can_shoot(unit)
+        or S.skip_wavering and try(function() return unit:is_wavering(); end, false) then return false; end;
+    local radius = art and S.clear_radius_art or S.clear_radius;
+    local range = try(function() return unit:missile_range(); end, 0);
+    local aim = try(function() return unit:current_target(); end, nil);
+    -- an enemy about to charge the shooter: the AI answers it
+    local function charged()
+        local x, z = xz_of(unit);
+        local spots, reach = T.state.enemy_xz, art and 60 or radius;
+        for i = 1, x and #spots or 0 do   -- shooters x enemies: no function call before the distance test
+            local dx, dz = spots[i][1] - x, spots[i][2] - z;
+            local d2 = dx * dx + dz * dz;
+            if d2 <= reach * reach and (d2 <= S.clear_radius * S.clear_radius or not in_melee(spots[i][3])) then return "close"; end;
+        end;
+    end;
+    if not aim or not standing(aim) or distance(unit, aim) > range or room_around(aim) > radius or charged() then
+        return false;
+    end;
+    local function clear_targets(t)   -- the lists of the current tick: an order lasts longer than one
+        local list, avoid, enemies = {}, T.state.avoid[id] or {}, T.state.enemies;
+        for i = 1, #enemies do
+            local e = enemies[i];
+            local d = distance(unit, e);
+            if d <= range * 0.95 and (not art or d >= 60) and room_around(e) > radius
+                and t - (avoid[unit_id(e)] or -S.avoid_ms) >= S.avoid_ms and (art or not someone_between(unit, e, radius))
+                and try(function() return e:is_visible_to_alliance(player_alliance); end, false) then
+                table.insert(list, e);
+            end;
+        end;
+        return list;
+    end;
+    local none, target = T.state.no_clear[id], nil;
+    if not none or now - none >= 6000 then   -- the search is long in a big battle: not at every tick
+        target = T.pick_target(unit, clear_targets(now), centre, player_alliance, targeted_by);
+        T.state.no_clear[id] = not target and now or nil;
+    end;
+    local ok;
+    if target then
+        ok = T.keep(su, now, { label = "CLEAR", target = target, melee = true, max = S.push_max_ms,
+            done = function(t, hold)
+                if not can_shoot(unit) then return "ammo"; end;
+                if charged() then return "close"; end;
+                if room_around(target) <= radius then return "unclear"; end;
+                if distance(unit, target) > range then return "range"; end;
+                return t - math.max(hold.t, T.state.last_shot[id] or 0) >= 30000 and "silent";
+            end,
+            after = function(why)
+                if why == "silent" then
+                    T.state.avoid[id] = T.state.avoid[id] or {};
+                    T.state.avoid[id][unit_id(target)] = now_ms();
+                end;
+            end,
+        }, function(uc) uc:melee(false); uc:attack_unit(target, true, true); end);
+    elseif art or kills_friends(unit, id, now) then
+        ok = T.keep(su, now, { label = "HOLD_FIRE", melee = true, max = 30000,
+            done = function(t)
+                if charged() then return "close"; end;
+                return #clear_targets(t) > 0 and "clear";
+            end,
+            after = function() try(function() su.uc:change_behaviour_active("fire_at_will", true); end); end,
+        }, function(uc) uc:change_behaviour_active("fire_at_will", false); uc:halt(); end);
+    else
+        return false;
+    end;
+    T.log((target and "CLEAR " or "HOLD_FIRE ") .. id .. " from=" .. unit_id(aim)
+        .. (target and " to=" .. unit_id(target) or "") .. " ok=" .. tostring(ok));
+    return ok;
+end;
+
 -- Taken back from the AI (main file): given again, even before the next tick, it gets orders like the others.
 function T.forget(unit)
     if not T.state then return; end;
     local id = unit_id(unit);
-    T.state.resting[id], T.state.held[id] = nil, nil;
+    T.state.resting[id], T.state.held[id], T.state.kills[id] = nil, nil, nil;
 end;
 
 -- T165: sieges we attack, the melee infantry leads. Decided once, on the first tick with units; a
@@ -1161,7 +1292,7 @@ function T.siege_wave(sus, enemies, now, player_alliance, targeted_by)
     local up, near = {}, 0;
     for i = 1, #wave.line do
         local unit = wave.line[i].su.unit;
-        if standing(unit) then
+        if standing(unit) and T.is_delegated(wave.line[i].su) then   -- taken back by the player: nobody waits for it
             table.insert(up, unit);
             for j = 1, #enemies do
                 if distance(unit, enemies[j]) <= S.wave_near then near = near + 1; break; end;
@@ -1205,8 +1336,8 @@ function T.siege_wave(sus, enemies, now, player_alliance, targeted_by)
     end;
 end;
 
--- A withdrawn unit rests behind the army until an enemy comes within withdraw_rejoin_range (or hits
--- it); then it goes back to the AI planner, once (it is never withdrawn twice). True while resting
+-- A withdrawn unit rests behind the army until an enemy comes within withdraw_rejoin_range (or fights
+-- it in melee); then it goes back to the AI planner, once (it is never withdrawn twice). True while resting
 -- (no other order for it this tick).
 function T.rest(su, enemies)
     local state = T.state;
@@ -1481,6 +1612,7 @@ function T.duel_hold(now)
         T.log("DUEL Single Combat! duel: our orders paused");
     elseif not on and state.duel_since then
         T.log(string.format("DUEL over after %.0fs: our orders again", (now - state.duel_since) / 1000));
+        if state.wave then state.wave.t = state.wave.t + now - state.duel_since; end;
         state.duel_since = nil;
         state.idle_since, state.player_since, state.anchor, state.melee_since = {}, {}, {}, {};
         state.progress = {};
@@ -1798,6 +1930,19 @@ function T.tick_body()
             T.log("ENEMY " .. eid .. " " .. unit_type(enemies[i]) .. " class=" .. class_of(enemies[i]));
         end;
     end;
+    if S.clear_shot and T.mode == "assist" and not siege then   -- all our side: units the player keeps, allies, those that run
+        state.enemies, state.our_side = enemies, aca_abilities and aca_abilities.our_side({}, friends) or friends;
+        state.our_xz = {};
+        for i = 1, #state.our_side do
+            local x, z = xz_of(state.our_side[i]);
+            if x then table.insert(state.our_xz, { x, z, unit_id(state.our_side[i]) }); end;
+        end;
+        state.enemy_xz = {};
+        for i = 1, #enemies do
+            local x, z = xz_of(enemies[i]);
+            if x then table.insert(state.enemy_xz, { x, z, enemies[i] }); end;
+        end;
+    end;
     local centre = (T.mode == "assist") and T.centre(friends) or nil;
     T.centre_weight_now = siege and S.siege_centre_weight or S.centre_weight;
     local acting = T.mode == "assist" or T.mode == "plan";
@@ -1860,6 +2005,12 @@ function T.tick_body()
         local detect_firing = (siege and S.siege_firing_detection) or (not siege and S.firing_detection);
         local firing = detect_firing and state.last_shot[id] ~= nil
             and now - state.last_shot[id] <= S.firing_window_ms;
+
+        if S.clear_shot and T.mode == "assist" and not siege and not resting and not in_melee(unit)
+            and (not state.last_nudge[id] or now - state.last_nudge[id] >= S.cooldown_ms)
+            and T.clear_shot(su, centre, player_alliance, targeted_by, now) then
+            resting = true;   -- no other order this tick
+        end;
 
         if T.mode == "assist" and S.protect_heroes and T.is_character(unit) then
             local last = state.last_protect[id];
@@ -2051,6 +2202,7 @@ local function apply_player_options(e2e_mode)
     if cfg.tactics_in_field ~= nil then S.assist_field = cfg.tactics_in_field and true or false; end;
     if cfg.tactics_in_defence ~= nil then S.assist_defence = cfg.tactics_in_defence and true or false; end;
     if cfg.tactics_build_defences ~= nil then S.build_defences = cfg.tactics_build_defences and true or false; end;
+    if cfg.tactics_spare_own_men ~= nil then S.clear_shot = cfg.tactics_spare_own_men and true or false; end;
     if cfg.tactics_cavalry_cycle ~= nil then S.cycle_charge = cfg.tactics_cavalry_cycle and true or false; end;
     if cfg.tactics_withdraw_rest ~= nil then S.withdraw_hurt = cfg.tactics_withdraw_rest and true or false; end;
     if cfg.tactics_protect_heroes ~= nil then S.protect_heroes = cfg.tactics_protect_heroes and true or false; end;
@@ -2099,7 +2251,7 @@ function T.start(reason)
     T.active = true;
     T.tick_errors, T.build_tick_errors = 0, 0;   -- the 20 logged errors are counted per battle
     T.state = { ticks = 0, idle_since = {}, last_nudge = {}, anchor = {}, nudges = 0, reattached = 0,
-                ammo = {}, last_shot = {}, last_order = {}, avoid = {}, last_protect = {}, protects = 0,
+                ammo = {}, last_shot = {}, kills = {}, no_clear = {}, last_order = {}, avoid = {}, last_protect = {}, protects = 0,
                 melee_since = {}, last_cycle = {}, cycles = 0,
                 player_since = {}, last_guard = {}, guards = 0,
                 enemy_seen = {}, withdrawn = {}, withdraws = 0, withdrawn_units = {}, resting = {}, rejoins = 0, chase_since = {}, join_since = {},

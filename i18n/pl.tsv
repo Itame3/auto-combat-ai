@@ -147,6 +147,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Cykliczne szarże kawalerii	true
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	W bitwach polowych kawaleria uwięziona 12 sekund w walce wręcz cofa się o 70 metrów, a potem SI szarżuje ponownie.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Wycofuj ciężko rannych jeźdźców i potwory (eksperymentalne)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Domyślnie wyłączone. Kawaleria, rydwan lub potwór poniżej 30% punktów życia w walce wręcz cofa się za armię i tam odpoczywa, nadal sterowany przez SI (nie wraca pod twoją kontrolę); wraca do walki, gdy zbliży się wróg. Może doprowadzić do przegrania wyrównanej bitwy.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Mniej strat od własnego ostrzału	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	W bitwach polowych artyleria i strzelcy celujący we wroga, z którym walczą twoje oddziały, wybierają inny cel. Gdy innego nie ma, artyleria wstrzymuje ogień, a pozostali strzelcy tylko wtedy, gdy zabijają tylu twoich co wrogów. W testach od własnych strzałów ginęło około połowy mniej ludzi, przy tylu samo zwycięstwach, ale przeciw armiom kawalerii tracono nieco więcej oddziałów. Domyślnie wyłączone.	true
 mct_auto_combat_ai_preset_text	Ustawienie wstępne	true
 mct_auto_combat_ai_preset_tooltip	Wybierz ustawienie wstępne, aby jednym kliknięciem ustawić główne opcje poniżej. Potem możesz zmienić każdą z nich.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Własne	true
@@ -160,5 +162,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Sam wybierasz, które oddziały d
 auto_combat_ai_ui_army_abilities_on	Automatyczne zdolności armii: WŁĄCZONE (kliknij, aby używać ich samemu)	true
 auto_combat_ai_ui_army_abilities_off	Automatyczne zdolności armii: WYŁĄCZONE (kliknij, aby Auto Combat AI ich używało)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: oddaj zaznaczone oddziały SI albo je odbierz; bez zaznaczenia całą armię. (Gwiazdka obok przełącza tylko zdolności armii.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI jest wyłączony w tej bitwie: AI General 3, AI Army Control lub AI Generalissimus również jest włączony. Oba mody sterowałyby tymi samymi oddziałami. Odznacz jeden z nich w launcherze (menedżer modów).	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI jest wyłączony w tej bitwie: AI General 3, AI Army Control, Ars Tactica 2 lub AI Generalissimus również jest włączony. Oba mody sterowałyby tymi samymi oddziałami. Odznacz jeden z nich w launcherze (menedżer modów).	true
 auto_combat_ai_ui_thumbs_up	Twoja ostatnia bitwa została wygrana pod dowództwem Auto Combat AI! Jeśli podoba ci się ten mod, łapka w górę na jego stronie w Warsztacie Steam pomoże innym graczom go znaleźć. Ta wiadomość pojawia się tylko raz.	true

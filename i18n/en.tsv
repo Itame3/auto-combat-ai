@@ -168,6 +168,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Cavalry cycle charges	true
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	In field battles, cavalry stuck in melee for 12 seconds pulls back 70 metres, then the AI charges again.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Pull badly hurt cavalry and monsters back (experimental)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Off by default. A cavalry unit, chariot or monster under 30% of its hit points in melee falls back behind the army and rests there, still with the AI (not handed to you); it fights again when an enemy comes close. Can cost a close battle.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Fewer losses to friendly fire	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	In field battles, artillery and shooters aimed at an enemy your units are fighting take another target. Without one, artillery holds its fire, other shooters only if they kill as many of yours as of theirs. In tests, about half as many men were killed by their own side, with as many victories, but fewer units were kept against cavalry armies. Off by default.	true
 mct_auto_combat_ai_preset_text	Preset	true
 mct_auto_combat_ai_preset_tooltip	Choose a preset to set the main options below in one click. You can still change any option afterwards.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Custom	true
@@ -181,5 +183,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	You choose which units the AI get
 auto_combat_ai_ui_army_abilities_on	Automatic army abilities: ON (click to cast them yourself)	true
 auto_combat_ai_ui_army_abilities_off	Automatic army abilities: OFF (click to let Auto Combat AI cast them)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: give the selected units to the AI, or take them back; with nothing selected, the whole army. (The star next to it only switches the army abilities.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI is off in this battle: AI General 3, AI Army Control or AI Generalissimus is enabled too. Both mods would control the same units. Untick one of them in the launcher (mod manager).	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI is off in this battle: AI General 3, AI Army Control, Ars Tactica 2 or AI Generalissimus is enabled too. Both mods would control the same units. Untick one of them in the launcher (mod manager).	true
 auto_combat_ai_ui_thumbs_up	Your last battle was won with Auto Combat AI in command! If you like this mod, a thumbs-up on its Steam Workshop page helps other players find it. This message appears only once.	true

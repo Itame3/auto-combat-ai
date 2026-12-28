@@ -147,6 +147,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Süvarilerin döngüsel hücumlar�
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	Meydan savaşlarında yakın dövüşte 12 saniye takılı kalan süvari 70 metre geri çekilir, ardından yapay zekâ yeniden hücum eder.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Ağır yaralı süvari ve canavarları geri çek (deneysel)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Varsayılan olarak kapalı. Yakın dövüşte can puanı %30'un altına düşen süvari, savaş arabası veya canavar ordunun arkasına çekilir ve orada dinlenir, yine yapay zekâ tarafından yönetilir (sana geri verilmez); bir düşman yaklaşınca yeniden savaşır. Çekişmeli bir savaşa mal olabilir.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Dost ateşinden daha az kayıp	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	Meydan savaşlarında, birliklerinizin dövüştüğü bir düşmana nişan alan topçular ve nişancılar başka bir hedef seçer. Başka hedef yoksa topçu ateşi keser; diğer nişancılar yalnızca düşman kadar sizden de asker öldürüyorsa keser. Testlerde kendi atışlarıyla ölen asker sayısı yaklaşık yarıya indi, zafer sayısı aynı kaldı, ancak süvari ordularına karşı biraz daha fazla birlik kaybedildi. Varsayılan olarak kapalı.	true
 mct_auto_combat_ai_preset_text	Ön ayar	true
 mct_auto_combat_ai_preset_tooltip	Aşağıdaki ana seçenekleri tek tıkla ayarlamak için bir ön ayar seç. Sonra istediğin seçeneği değiştirebilirsin.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Özel	true
@@ -160,5 +162,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Yapay zekânın hangi birlikleri 
 auto_combat_ai_ui_army_abilities_on	Otomatik ordu yetenekleri: AÇIK (kendin kullanmak için tıkla)	true
 auto_combat_ai_ui_army_abilities_off	Otomatik ordu yetenekleri: KAPALI (Auto Combat AI kullansın diye tıkla)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: seçili birlikleri yapay zekâya ver ya da geri al; seçim yoksa tüm orduyu. (Yanındaki yıldız yalnızca ordu yeteneklerini açıp kapatır.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI bu savaşta kapalı: AI General 3, AI Army Control ya da AI Generalissimus de etkin. İki mod aynı birlikleri kontrol ederdi. Başlatıcıda (mod yöneticisi) birinin işaretini kaldır.	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI bu savaşta kapalı: AI General 3, AI Army Control, Ars Tactica 2 ya da AI Generalissimus de etkin. İki mod aynı birlikleri kontrol ederdi. Başlatıcıda (mod yöneticisi) birinin işaretini kaldır.	true
 auto_combat_ai_ui_thumbs_up	Son savaşın Auto Combat AI komutasında kazanıldı! Bu modu beğendiysen, Steam Atölyesi sayfasında bir beğeni diğer oyuncuların onu bulmasına yardım eder. Bu mesaj yalnızca bir kez görünür.	true

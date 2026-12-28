@@ -147,6 +147,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Cargas en ciclo de la caballería	
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	En batallas de campo, la caballería atascada 12 segundos en cuerpo a cuerpo retrocede 70 metros y la IA la lanza de nuevo a la carga.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Retirar caballería y monstruos muy heridos (experimental)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Desactivado por defecto. Una unidad de caballería, un carro o un monstruo por debajo del 30 % de sus puntos de vida en cuerpo a cuerpo retrocede detrás del ejército y descansa allí, aún controlado por la IA (no vuelve a tu control); vuelve a luchar cuando un enemigo se acerca. Puede costar una batalla reñida.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Menos bajas por fuego amigo	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	En batallas de campo, la artillería y los tiradores que apuntan a un enemigo con el que luchan tus unidades cambian de objetivo. Si no hay otro, la artillería deja de disparar; los demás tiradores, solo si matan a tantos de los tuyos como enemigos. En las pruebas, las muertes por disparos propios se redujeron a cerca de la mitad, con las mismas victorias, pero contra ejércitos de caballería se perdieron algunas unidades más. Desactivado por defecto.	true
 mct_auto_combat_ai_preset_text	Preajuste	true
 mct_auto_combat_ai_preset_tooltip	Elige un preajuste para fijar las opciones principales de abajo con un clic. Después puedes cambiar cualquier opción.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Personalizado	true
@@ -160,5 +162,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Eliges qué unidades recibe la IA
 auto_combat_ai_ui_army_abilities_on	Habilidades de ejército automáticas: ACTIVADAS (haz clic para usarlas tú)	true
 auto_combat_ai_ui_army_abilities_off	Habilidades de ejército automáticas: DESACTIVADAS (haz clic para que las use Auto Combat AI)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: da las unidades seleccionadas a la IA, o recupéralas; sin selección, todo el ejército. (La estrella de al lado solo activa o desactiva las habilidades de ejército.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI está desactivado en esta batalla: AI General 3, AI Army Control o AI Generalissimus también está activado. Ambos mods controlarían las mismas unidades. Desmarca uno de los dos en el lanzador (gestor de mods).	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI está desactivado en esta batalla: AI General 3, AI Army Control, Ars Tactica 2 o AI Generalissimus también está activado. Ambos mods controlarían las mismas unidades. Desmarca uno de los dos en el lanzador (gestor de mods).	true
 auto_combat_ai_ui_thumbs_up	¡Ganaste tu última batalla con Auto Combat AI al mando! Si te gusta este mod, un pulgar arriba en su página de Steam Workshop ayuda a otros jugadores a encontrarlo. Este mensaje solo aparece una vez.	true

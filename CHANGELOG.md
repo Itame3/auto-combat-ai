@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.10.0 (2026-12-28)
+**New option: "Fewer losses to friendly fire"** (Mod Configuration Tool, tactics section, off by default)
+
+- In field battles, artillery and shooters aimed at an enemy your units are fighting take another target. Without one, artillery holds its fire, other shooters only if they kill as many of yours as of theirs. Not in sieges. Thank you Lazy Eye and Dank for the reports.
+- Measured on 30 battles, same starts with and without it: 29 victories both times, 810 men killed by their own side instead of 1,561, 366 units kept of 492 instead of 380. The units are lost against cavalry armies, so the choice is yours.
+- Without MCT: `tactics_spare_own_men` in the config file.
+
+**Fixed**
+
+- Walled sieges: when you take back the infantry that leads the assault, the other units no longer wait for it (up to 4 minutes before).
+
+**Compatibility**
+
+- Ars Tactica 2 enabled too: Auto Combat AI stays off in that battle and the advisor says why, since both would command the same units.
+- Two mods that command the enemy, Ultimate Battle Scripts (12 battles) and Adaptive Battle AI (6 field battles), work together with this one without an error. With the first, expect a harder enemy when your settlement is attacked.
+
 ## 1.9.2 (2026-12-27)
 **Fixed**
 

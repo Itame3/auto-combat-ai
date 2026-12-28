@@ -373,6 +373,19 @@ hotkey_for_spectator_camera = true
 
 ]]
 
+-- its own block too: a file written by 1.8.0 to 1.9.2 has the ones above
+local aca_1_10_0_update_text =
+[[
+----------------------------------------------------------------------------------------------
+--        ******* New in 1.10.0 *********
+----------------------------------------------------------------------------------------------
+-- Field battles: artillery and shooters aimed at an enemy your units are fighting take another target? Without one,
+-- artillery holds its fire. Fewer of your men killed by your own shots, but some armies lose more units.
+
+tactics_spare_own_men = false
+
+]]
+
 local config_filename = "./mod_config/auto_combat_ai_config.txt";
 
 --@param a config table that reflects the current environmnet state (variables and their values) that are in the config file
@@ -436,6 +449,10 @@ local function aca_update_config_file_if_needed(config)
         text_to_append = text_to_append .. aca_1_9_0_update_text;
     end;
 
+    if config.tactics_spare_own_men == nil then
+        text_to_append = text_to_append .. aca_1_10_0_update_text;
+    end;
+
     if text_to_append ~= "" then
         local file, err_str = io.open(config_filename, "a");
         if file then
@@ -456,7 +473,7 @@ local function aca_write_default_file(config_filename)
 
     local file, err_str = io.open(config_filename, "w");
     if file then
-        file:write(aca_default_config_text .. aca_2026_12_update_text .. aca_1_9_0_update_text);
+        file:write(aca_default_config_text .. aca_2026_12_update_text .. aca_1_9_0_update_text .. aca_1_10_0_update_text);
         file:close();
         out("&&&& created default config file: "..config_filename);
     else

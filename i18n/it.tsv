@@ -147,6 +147,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Cariche a ciclo della cavalleria	t
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	Nelle battaglie campali, la cavalleria bloccata 12 secondi in mischia arretra di 70 metri, poi l'IA carica di nuovo.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Ritira cavalleria e mostri gravemente feriti (sperimentale)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Disattivato di base. Un'unità di cavalleria, un carro o un mostro sotto il 30% dei punti salute in mischia arretra dietro l'esercito e vi riposa, sempre controllato dall'IA (non torna sotto il tuo controllo); torna a combattere quando un nemico si avvicina. Può costare una battaglia equilibrata.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Meno perdite da fuoco amico	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	Nelle battaglie campali, l'artiglieria e i tiratori che mirano a un nemico contro cui combattono le tue unità cambiano bersaglio. Se non ce n'è un altro, l'artiglieria cessa il fuoco; gli altri tiratori solo se uccidono tanti dei tuoi quanti nemici. Nei test gli uomini uccisi dai propri colpi si sono ridotti di circa la metà, con altrettante vittorie, ma contro eserciti di cavalleria si sono perse un po' più unità. Disattivato per impostazione predefinita.	true
 mct_auto_combat_ai_preset_text	Preimpostazione	true
 mct_auto_combat_ai_preset_tooltip	Scegli una preimpostazione per impostare le opzioni principali qui sotto con un clic. Dopo puoi cambiare qualsiasi opzione.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Personalizzata	true
@@ -160,5 +162,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Scegli tu quali unità riceve l'I
 auto_combat_ai_ui_army_abilities_on	Abilità d'esercito automatiche: ATTIVE (clicca per usarle tu)	true
 auto_combat_ai_ui_army_abilities_off	Abilità d'esercito automatiche: DISATTIVE (clicca perché le usi Auto Combat AI)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: affida le unità selezionate all'IA, o riprendile; senza selezione, tutto l'esercito. (La stella accanto attiva o disattiva solo le abilità d'esercito.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI è disattivato in questa battaglia: anche AI General 3, AI Army Control o AI Generalissimus è attivo. Entrambe le mod controllerebbero le stesse unità. Deseleziona una delle due nel launcher (gestore mod).	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI è disattivato in questa battaglia: anche AI General 3, AI Army Control, Ars Tactica 2 o AI Generalissimus è attivo. Entrambe le mod controllerebbero le stesse unità. Deseleziona una delle due nel launcher (gestore mod).	true
 auto_combat_ai_ui_thumbs_up	La tua ultima battaglia è stata vinta con Auto Combat AI al comando! Se questo mod ti piace, un pollice in su nella sua pagina del Workshop di Steam aiuta altri giocatori a trovarlo. Questo messaggio appare una sola volta.	true

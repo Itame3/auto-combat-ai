@@ -153,6 +153,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Zyklische Kavallerieangriffe	true
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	In Feldschlachten zieht sich Kavallerie, die 12 Sekunden im Nahkampf feststeckt, 70 Meter zurück, dann greift die KI erneut an.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Schwer verwundete Kavallerie und Monster zurückziehen (experimentell)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Standardmäßig aus. Kavallerie, ein Streitwagen oder ein Monster unter 30 % seiner Trefferpunkte im Nahkampf zieht sich hinter die Armee zurück und ruht dort, weiter von der KI gesteuert (nicht an Euch zurückgegeben); es kämpft wieder, wenn ein Feind näher kommt. Kann eine knappe Schlacht kosten.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Weniger Verluste durch Eigenbeschuss	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	In Feldschlachten wählen Artillerie und Schützen ein anderes Ziel, wenn sie auf einen Feind zielen, den eure Einheiten bekämpfen. Gibt es keines, stellt die Artillerie das Feuer ein, andere Schützen nur, wenn sie ebenso viele eurer Männer wie Feinde töten. In Tests fielen etwa halb so viele Männer durch eigene Schüsse, bei gleich vielen Siegen, aber gegen Kavalleriearmeen gingen etwas mehr Einheiten verloren. Standardmäßig aus.	true
 mct_auto_combat_ai_preset_text	Voreinstellung	true
 mct_auto_combat_ai_preset_tooltip	Wählt eine Voreinstellung, um die wichtigsten Optionen unten mit einem Klick zu setzen. Danach könnt Ihr jede Option weiter ändern.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Benutzerdefiniert	true
@@ -166,5 +168,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Ihr wählt, welche Einheiten die 
 auto_combat_ai_ui_army_abilities_on	Automatische Armeefähigkeiten: AN (klicken, um sie selbst einzusetzen)	true
 auto_combat_ai_ui_army_abilities_off	Automatische Armeefähigkeiten: AUS (klicken, damit Auto Combat AI sie einsetzt)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: die gewählten Einheiten der KI geben oder zurücknehmen; ohne Auswahl die ganze Armee. (Der Stern daneben schaltet nur die Armeefähigkeiten ein und aus.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI ist in dieser Schlacht aus: AI General 3, AI Army Control oder AI Generalissimus ist ebenfalls aktiviert. Beide Mods würden dieselben Einheiten steuern. Deaktiviert einen der beiden im Launcher (Mod-Manager).	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI ist in dieser Schlacht aus: AI General 3, AI Army Control, Ars Tactica 2 oder AI Generalissimus ist ebenfalls aktiviert. Beide Mods würden dieselben Einheiten steuern. Deaktiviert einen der beiden im Launcher (Mod-Manager).	true
 auto_combat_ai_ui_thumbs_up	Eure letzte Schlacht wurde mit Auto Combat AI am Kommando gewonnen! Wenn Euch dieser Mod gefällt, hilft ein Daumen hoch auf seiner Steam-Workshop-Seite anderen Spielern, ihn zu finden. Diese Nachricht erscheint nur einmal.	true

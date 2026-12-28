@@ -147,6 +147,8 @@ mct_auto_combat_ai_tactics_cavalry_cycle_text	Циклические атаки 
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	В полевых битвах кавалерия, увязшая в ближнем бою на 12 секунд, отходит на 70 метров, затем ИИ снова атакует.	true
 mct_auto_combat_ai_tactics_withdraw_rest_text	Отводить тяжело раненных всадников и монстров (экспериментально)	true
 mct_auto_combat_ai_tactics_withdraw_rest_tooltip	По умолчанию выключено. Кавалерия, колесница или монстр с менее чем 30% здоровья в ближнем бою отходит за армию и отдыхает там, оставаясь под управлением ИИ (не передаётся вам); снова вступает в бой, когда приближается враг. Может привести к поражению в равной битве.	true
+mct_auto_combat_ai_tactics_spare_own_men_text	Меньше потерь от своего огня	true
+mct_auto_combat_ai_tactics_spare_own_men_tooltip	В полевых битвах артиллерия и стрелки, целящиеся во врага, с которым сражаются ваши отряды, выбирают другую цель. Если её нет, артиллерия прекращает огонь, а остальные стрелки только тогда, когда убивают своих не меньше, чем врагов. В тестах от своих выстрелов гибло примерно вдвое меньше людей при том же числе побед, но против армий кавалерии терялось чуть больше отрядов. По умолчанию выключено.	true
 mct_auto_combat_ai_preset_text	Предустановка	true
 mct_auto_combat_ai_preset_tooltip	Выберите предустановку, чтобы одним щелчком задать основные настройки ниже. Потом любую можно изменить.	true
 mct_auto_combat_ai_PRESET_CUSTOM_value_text	Своя	true
@@ -160,5 +162,5 @@ mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Вы сами выбираете,
 auto_combat_ai_ui_army_abilities_on	Автоматические способности армии: ВКЛ. (щёлкните, чтобы применять их самим)	true
 auto_combat_ai_ui_army_abilities_off	Автоматические способности армии: ВЫКЛ. (щёлкните, чтобы их применял Auto Combat AI)	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: передать выбранные отряды ИИ или забрать их; если ничего не выбрано, всю армию. (Звезда рядом только включает и выключает способности армии.)	true
-auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI отключён в этой битве: также включён AI General 3, AI Army Control или AI Generalissimus. Оба мода управляли бы одними и теми же отрядами. Отключите один из них в лаунчере (менеджере модов).	true
+auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI отключён в этой битве: также включён AI General 3, AI Army Control, Ars Tactica 2 или AI Generalissimus. Оба мода управляли бы одними и теми же отрядами. Отключите один из них в лаунчере (менеджере модов).	true
 auto_combat_ai_ui_thumbs_up	Ваша последняя битва выиграна под командованием Auto Combat AI! Если мод вам нравится, оценка «палец вверх» на его странице в Мастерской Steam поможет другим игрокам его найти. Это сообщение появляется только один раз.	true

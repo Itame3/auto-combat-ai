@@ -20,7 +20,7 @@ mct_mod:set_description(L("mct_auto_combat_ai_description"));
 -- (Hambango, Decomposed). Our Workshop id is set here once the mod is published.
 mct_mod:set_author("Auto Combat AI (fork of AI General 3: paperpancake / Hambango / Decomposed)");
 -- shown in MCT's panel, so a player can tell which version he has
-if is_function(mct_mod.set_version) then mct_mod:set_version("1.9.2"); end;
+if is_function(mct_mod.set_version) then mct_mod:set_version("1.10.0"); end;
 if is_function(mct_mod.set_main_image) then
     mct_mod:set_main_image("ui/auto_combat_ai/auto_combat_ai.png", 300, 300);
 end;
@@ -284,6 +284,10 @@ tactics_cavalry_cycle:set_default_value(true);
 -- player): now off by default and kept by the AI, and MCT would keep the old saved "on"
 local tactics_withdraw_rest = create_local_option("section_tactics", "tactics_withdraw_rest", "checkbox");
 tactics_withdraw_rest:set_default_value(false);
+
+-- in no preset: a choice between fewer friendly fire losses and the measured best (T265)
+local tactics_spare_own_men = create_local_option("section_tactics", "tactics_spare_own_men", "checkbox");
+tactics_spare_own_men:set_default_value(false);
 
 local tactics_siege_idle_seconds = create_local_option("section_tactics", "tactics_siege_idle_seconds", "slider");
 tactics_siege_idle_seconds:slider_set_min_max(4, 30);

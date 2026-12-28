@@ -24,23 +24,25 @@ elseif bm:is_replay() then
     aca_out("Skipping Auto Combat AI startup. This is a replay.");
     return;
 elseif pan_aigeneral or (function()
-        -- AI Generalissimus (Workshop 3812982192) defines AIGX in the scripts' environment
-        -- (aigx_main.lua loads before this file); read under pcall (strict globals)
+        -- AI Generalissimus (Workshop 3812982192) defines AIGX in the scripts' environment, Ars Tactica 2
+        -- (Workshop 3851390873) ARS, with its settings in ARS.cfg (aigx_main.lua and ars_00_core.lua load
+        -- before this file); read under pcall (strict globals)
         local ok, aigx = pcall(function() return AIGX; end);
-        return ok and type(aigx) == "table";
+        local ok2, cfg = pcall(function() return ARS.cfg; end);
+        return ok and type(aigx) == "table" or ok2 and type(cfg) == "table";
     end)() then
     -- AI General 3, and AI Army Control (which replaces AI General 3's main file), define
-    -- pan_aigeneral and load before this file; AI Generalissimus defines AIGX. With one of them
+    -- pan_aigeneral and load before this file. With one of these mods
     -- enabled too, two scripts would give orders to the same units: stay off in this battle and
     -- tell the player, in the game's language, through the advisor.
-    aca_out("Skipping Auto Combat AI startup. AI General 3, AI Army Control or AI Generalissimus is enabled too.");
+    aca_out("Skipping Auto Combat AI startup. AI General 3, AI Army Control, Ars Tactica 2 or AI Generalissimus is enabled too.");
     local original_package_path = package.path;
     package.path = "data/script/auto_combat_ai/lib/?.lua;" .. (is_string(original_package_path) and original_package_path or "");
     pcall(require, "aca_i18n");
     package.path = original_package_path;
     local message = aca_i18n and aca_i18n.text("auto_combat_ai_ui_other_ai_mod_enabled");
     if not is_string(message) or message == "auto_combat_ai_ui_other_ai_mod_enabled" then
-        message = "Auto Combat AI is off: AI General 3, AI Army Control or AI Generalissimus is enabled too.";
+        message = "Auto Combat AI is off: AI General 3, AI Army Control, Ars Tactica 2 or AI Generalissimus is enabled too.";
     end;
     bm:register_phase_change_callback("Deployment", function()
         pcall(function() common.advice(message); end);
@@ -847,7 +849,7 @@ end;
 ---@param su_to_cache script_unit
 function auto_combat_ai:cache_behaviors(su_to_cache)
     local unit = su_to_cache.unit;
-    -- given again while with the AI: what is cached is the player's own setting, not the AI's
+    -- given again while with the AI: what is cached is the player's own setting, not ours (T265 holds its fire)
     if su_to_cache.aca_ai_controlled and su_to_cache.aca_cached_fire_at_will ~= nil then return; end;
 
     if unit:can_use_behaviour("fire_at_will") then
