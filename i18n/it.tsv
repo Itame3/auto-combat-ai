@@ -117,8 +117,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Assedio: secondi di inattivit
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Quanto un'unità può restare inattiva in un assedio in cui attacchi prima che Auto Combat AI le dia un ordine.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Campale: secondi di inattività prima dell'aiuto	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Quanto un'unità può restare inattiva in una battaglia campale in cui attacchi prima che Auto Combat AI le dia un ordine.	true
-mct_auto_combat_ai_tactics_write_log_text	Scrivi un registro di battaglia	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Scrive auto_combat_ai_log.txt nella cartella del gioco durante le tue battaglie, in attacco e in difesa (utile per segnalare problemi).	true
+mct_auto_combat_ai_tactics_write_log_text	Registro di battaglia dettagliato	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt, nella cartella del gioco, viene sempre scritto una volta, alla fine della battaglia. Attivo: viene scritto anche durante la battaglia, con una riga per ogni unità (utile per segnalare problemi).	true
 mct_auto_combat_ai_army_abilities_text	Abilità d'esercito	true
 mct_auto_combat_ai_army_abilities_tooltip	L'IA del gioco non usa mai le tue abilità d'esercito (i poteri a destra della schermata di battaglia). Auto Combat AI usa ogni abilità pronta appena inizia la mischia, dove combatte la maggior parte delle tue unità. Usa anche i bonus di carica e velocità dei lord e degli eroi che controlla, appena prima del contatto.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Quando tutto l'esercito è all'IA	true

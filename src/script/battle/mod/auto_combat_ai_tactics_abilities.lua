@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - army abilities                                              version 1.10.1
+    Auto Combat AI - army abilities                                              version 1.11.0
 
     Our own module (not part of AI General 3). Army abilities are the faction/army powers on the
     right of the battle HUD (hud_battle > army_ability_container > army_ability_parent, one
@@ -941,7 +941,7 @@ function A.stop(reason)
             .. string.format(" cpu=%.2f/%.2fms", (A.state.cpu_sum or 0) / math.max(1, A.state.cpu_n or 0), A.state.cpu_max or 0));
     end;
     A.active = false;
-    T.flush_log();
+    T.flush_log(true);
     -- the tactics module closed the log at its own stop (it stops first); this summary opened it
     -- again, so close it too (else the file stays open until the next battle)
     if not T.active and T.close_log then T.close_log(); end;

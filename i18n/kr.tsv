@@ -117,8 +117,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	공성전: 지원 전 대기 
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	내가 공격하는 공성전에서 부대가 Auto Combat AI의 명령을 받기 전까지 대기할 수 있는 시간입니다.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	야전: 지원 전 대기 시간 (초)	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	내가 공격하는 야전에서 부대가 Auto Combat AI의 명령을 받기 전까지 대기할 수 있는 시간입니다.	true
-mct_auto_combat_ai_tactics_write_log_text	전투 기록 작성	true
-mct_auto_combat_ai_tactics_write_log_tooltip	내가 치르는 전투(공격과 방어) 동안 게임 폴더에 auto_combat_ai_log.txt를 작성합니다(문제 보고에 유용).	true
+mct_auto_combat_ai_tactics_write_log_text	상세 전투 기록	true
+mct_auto_combat_ai_tactics_write_log_tooltip	전투가 끝날 때마다 게임 폴더에 auto_combat_ai_log.txt를 한 번 작성합니다. 켜면 전투 중에도 부대별 내용을 함께 기록합니다(문제 보고에 유용).	true
 mct_auto_combat_ai_army_abilities_text	군단 능력	true
 mct_auto_combat_ai_army_abilities_tooltip	게임 AI는 군단 능력(전투 화면 오른쪽의 힘)을 절대 사용하지 않습니다. Auto Combat AI는 근접전이 시작되자마자 준비된 능력을 내 부대가 가장 많이 싸우는 곳에 사용합니다. 또한 자신이 조종하는 군주와 영웅의 돌격 및 속도 강화 능력을 접전 직전에 사용합니다.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	군대 전체가 AI일 때	true

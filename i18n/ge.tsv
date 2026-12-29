@@ -123,8 +123,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Belagerung: Sekunden Untätig
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Wie lange eine Einheit in einer Belagerung, in der Ihr angreift, untätig sein darf, bevor Auto Combat AI ihr einen Befehl gibt.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Feldschlacht: Sekunden Untätigkeit bis zur Hilfe	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Wie lange eine Einheit in einer Feldschlacht, in der Ihr angreift, untätig sein darf, bevor Auto Combat AI ihr einen Befehl gibt.	true
-mct_auto_combat_ai_tactics_write_log_text	Schlachtprotokoll schreiben	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Schreibt auto_combat_ai_log.txt in den Spielordner, während Eurer Schlachten, im Angriff wie in der Verteidigung (nützlich für Fehlerberichte).	true
+mct_auto_combat_ai_tactics_write_log_text	Ausführliches Schlachtprotokoll	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt im Spielordner wird immer einmal geschrieben, wenn eine Schlacht endet. An: Es wird auch während der Schlacht geschrieben, mit einer Zeile je Einheit (nützlich für Fehlerberichte).	true
 mct_auto_combat_ai_army_abilities_text	Armeefähigkeiten	true
 mct_auto_combat_ai_army_abilities_tooltip	Die KI des Spiels setzt Eure Armeefähigkeiten (die Kräfte rechts im Schlachtbildschirm) nie ein. Auto Combat AI setzt jede bereite Fähigkeit ein, sobald der Nahkampf begonnen hat, dort, wo die meisten Eurer Einheiten kämpfen. Es nutzt auch die Angriffs- und Tempoboni der von ihm gesteuerten Kommandanten und Helden, kurz vor dem Kontakt.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Wenn die ganze Armee bei der KI ist	true

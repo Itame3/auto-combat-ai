@@ -117,8 +117,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Oblężenie: sekundy bezczynn
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Jak długo oddział może być bezczynny w oblężeniu, w którym atakujesz, zanim Auto Combat AI wyda mu rozkaz.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Pole: sekundy bezczynności przed pomocą	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Jak długo oddział może być bezczynny w bitwie polowej, w której atakujesz, zanim Auto Combat AI wyda mu rozkaz.	true
-mct_auto_combat_ai_tactics_write_log_text	Zapisuj dziennik bitwy	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Zapisuje auto_combat_ai_log.txt w folderze gry podczas twoich bitew, w ataku i w obronie (przydatne do zgłaszania błędów).	true
+mct_auto_combat_ai_tactics_write_log_text	Szczegółowy dziennik bitwy	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt w folderze gry jest zawsze zapisywany raz, na koniec bitwy. Włączone: zapisywany także podczas bitwy, z wierszem dla każdego oddziału (przydatne do zgłaszania błędów).	true
 mct_auto_combat_ai_army_abilities_text	Zdolności armii	true
 mct_auto_combat_ai_army_abilities_tooltip	SI gry nigdy nie używa twoich zdolności armii (mocy po prawej stronie ekranu bitwy). Auto Combat AI używa każdej gotowej, gdy tylko zacznie się walka wręcz, tam, gdzie walczy najwięcej twoich oddziałów. Używa też premii do szarży i szybkości lordów i bohaterów, którymi steruje, tuż przed zwarciem.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Gdy cała armia jest pod SI	true

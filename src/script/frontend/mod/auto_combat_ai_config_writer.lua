@@ -351,7 +351,7 @@ army_abilities = "whole_army"
 
 ai_spells = "all"
 
--- Write auto_combat_ai_log.txt in the game folder (useful for bug reports)?
+-- auto_combat_ai_log.txt, in the game folder, is written once when a battle ends. Also during the battle, with a line for each unit (useful for bug reports)?
 
 tactics_write_log = false
 

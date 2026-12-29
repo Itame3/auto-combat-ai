@@ -117,8 +117,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Kuşatma: yardımdan önce bo
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Saldırdığın bir kuşatmada bir birliğin, Auto Combat AI ona emir vermeden önce ne kadar boşta kalabileceği.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Meydan: yardımdan önce boşta kalma (saniye)	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Saldırdığın bir meydan savaşında bir birliğin, Auto Combat AI ona emir vermeden önce ne kadar boşta kalabileceği.	true
-mct_auto_combat_ai_tactics_write_log_text	Savaş günlüğü yaz	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Savaşların sırasında, saldırıda ve savunmada, oyun klasörüne auto_combat_ai_log.txt yazar (hata bildirmek için faydalı).	true
+mct_auto_combat_ai_tactics_write_log_text	Ayrıntılı savaş günlüğü	true
+mct_auto_combat_ai_tactics_write_log_tooltip	Oyun klasöründeki auto_combat_ai_log.txt, her savaş bittiğinde bir kez yazılır. Açık: savaş sırasında da, her birlik için bir satırla yazılır (hata bildirmek için faydalı).	true
 mct_auto_combat_ai_army_abilities_text	Ordu yetenekleri	true
 mct_auto_combat_ai_army_abilities_tooltip	Oyunun yapay zekâsı ordu yeteneklerini (savaş ekranının sağındaki güçler) asla kullanmaz. Auto Combat AI, yakın dövüş başlar başlamaz hazır olan her yeteneği birliklerinin en çok savaştığı yerde kullanır. Ayrıca kontrol ettiği lordların ve kahramanların hücum ve hız güçlendirmelerini temastan hemen önce kullanır.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Tüm ordu yapay zekâdayken	true

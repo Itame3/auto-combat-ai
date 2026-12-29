@@ -138,8 +138,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Siege: seconds idle before he
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	How long a unit may stand idle in a siege you attack before Auto Combat AI gives it an order.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Field battle: seconds idle before help	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	How long a unit may stand idle in a field battle you attack before Auto Combat AI gives it an order.	true
-mct_auto_combat_ai_tactics_write_log_text	Write a battle log	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Writes auto_combat_ai_log.txt in the game folder during your battles, attack or defence (useful for bug reports).	true
+mct_auto_combat_ai_tactics_write_log_text	Detailed battle log	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt, in the game folder, is always written once, when a battle ends. On: it is also written during the battle, with a line for each unit (useful for bug reports).	true
 mct_auto_combat_ai_army_abilities_text	Army abilities	true
 mct_auto_combat_ai_army_abilities_tooltip	The game's AI never casts your army abilities (the powers on the right of the battle screen). Auto Combat AI casts each ready one once the melee has started, where the most of your units are fighting. It also uses the charge and speed boosts of the lords and heroes it controls, just before contact.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	When the whole army is with the AI	true

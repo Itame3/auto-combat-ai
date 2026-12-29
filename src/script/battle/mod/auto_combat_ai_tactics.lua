@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.10.1
+    Auto Combat AI - tactics module                                              version 1.11.0
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.10.1",
+    version = "1.11.0",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,
@@ -103,10 +103,19 @@ aca_tactics = {
         objective_renew_melee = 0.7,  -- attack objective given again once this share of the army is in melee
                                       -- (as measured: given again in full melee, 12 of 16 units)
         objective_renew_min_ms = 15000, -- and when CA's target is gone, at most this often
-        defence_attack_ratio = 0,     -- EXPERIMENTAL (T223) field defence: the attack plan is forced as when
-                                      -- attacking while the enemy's strength is at most this share of ours
-                                      -- (the FORCES ratio; 0: off). Bench 10/12, field defence 3 seeds at 0.85 (ratio
-                                      -- 0.61): the same battles to the second (the enemy attacks anyway)
+        -- T282: a field defender without a line to hold attacks with the whole army (plan and march) instead
+        -- of waiting, where the game's AI sends its units in one by one: when our melee infantry units are at
+        -- most this share of the enemy's (0: off), the enemy's strength at most defence_attack_ratio of ours
+        -- (the FORCES ratio; 0.56 to 0.68 measured), most of our shooters reach no further than
+        -- defence_attack_range metres, they are a third of our units and those are defence_attack_units at
+        -- most (9 and 10 measured). Small armies on the bench, 28-29/12, victories attacking against
+        -- waiting: 90 m shooters 11/15 against 0/15 (the Changeling), 4/12 and 2/12 (Iron Hail Gunners),
+        -- 3/3 and 4/4 (Blunderbusses); longer ranges gain nothing (Skaven 7/12 and 7/12, Wood Elves 6/13
+        -- and 7/14). An army with a line loses units by it (Nagash 36/48 kept instead of 46)
+        defence_attack_line = 0.5,
+        defence_attack_ratio = 0.85,
+        defence_attack_range = 100,
+        defence_attack_units = 12,
         control_guard = true,         -- a delegated unit left with the player for a while goes back to the AI
         control_guard_ms = 2500,
         control_guard_cooldown_ms = 6000,
@@ -199,7 +208,9 @@ local TICK_PROCESS = "aca_tactics_tick";
 ---------------------------------------------------------------------------------------------
 
 local log_started = false;
+local log_file_open_mode = "a";   -- "w": this battle has written nothing yet, its first write replaces the last battle's file
 local log_buffer = {};
+local early_errors = {};         -- errors logged before the battle's start line: written after it
 local log_handle = nil;   -- kept open between writes (see T.flush_log)
 
 local function now_ms()
@@ -219,13 +230,24 @@ end;
 -- opened for every line (up to 20 per tick), and the slowest ticks measured in real battles (200
 -- to 850 ms) were in that writing: measured apart since, the tick itself stays under 3 ms while
 -- one write took 726 ms (disk or antivirus), so the file is opened as rarely as possible.
+-- T252: with the option off, the lines wait in memory for one write when the battle ends (or an *_ERROR line comes), so a
+-- player's report always has a log. The unit lines (UNIT, FOES), about two thirds of the file, stay for the option.
 function T.log(msg, reset)
     local line = string.format("[%7.1fs] %s", now_ms() / 1000, tostring(msg));
     if out then pcall(out, ">>> Auto Combat AI tactics >>> " .. line); end;
-    if not S.write_log or not (io and io.open) then return; end;
+    if not (io and io.open) then return; end;
     if reset then
-        log_buffer = {};
+        log_buffer, early_errors = early_errors, {};
         T.close_log();
+        log_file_open_mode = "a";
+        -- the date tells a report from an older battle's file (a crash or a closed game leaves that one in place)
+        local ok, date = pcall(function() return os.date("%Y-%m-%d %H:%M"); end);
+        if ok and date then line = line .. " date=" .. date; end;
+        if not S.write_log then
+            table.insert(log_buffer, 1, line);
+            log_started, log_file_open_mode = true, "w";
+            return;
+        end;
         log_started = false;   -- a failed open must not append this battle to the previous one's file
         pcall(function()
             local f = io.open(S.log_file, "w");
@@ -237,14 +259,19 @@ function T.log(msg, reset)
         end);
         return;
     end;
-    if not log_started then return; end;
+    local is_error = string.find(line, "_ERROR");
+    if not log_started then
+        if is_error and #early_errors < 20 then table.insert(early_errors, line); end;
+        return;
+    end;
     table.insert(log_buffer, line);
-    if #log_buffer >= S.log_flush_lines then T.flush_log(); end;
+    if is_error or #log_buffer >= S.log_flush_lines then T.flush_log(is_error); end;
 end;
 
 -- Writes the buffered lines (one file open); its own cost is measured apart from the tick's.
-function T.flush_log()
-    if #log_buffer == 0 then return; end;
+-- `now`: also with the option off (end of the battle, *_ERROR line).
+function T.flush_log(now)
+    if #log_buffer == 0 or not (S.write_log or now) then return; end;
     local lines = log_buffer;
     log_buffer = {};
     local t0 = cpu_clock();
@@ -253,8 +280,10 @@ function T.flush_log()
     -- antivirus scanning the file at each close, and the game stands still meanwhile. Closed at
     -- the end of the battle (T.close_log).
     local ok = pcall(function()
-        if not log_handle then log_handle = io.open(S.log_file, "a"); end;
+        if not log_handle then log_handle = io.open(S.log_file, log_file_open_mode); end;
+        if not log_handle and log_file_open_mode == "w" then log_buffer = lines; end;   -- locked: tried again at the next write
         if log_handle then
+            log_file_open_mode = "a";
             for i = 1, #lines do log_handle:write(lines[i], "\n"); end;
             log_handle:flush();
         end;
@@ -1560,7 +1589,9 @@ function T.update_objective(sus, now)
         local ours, enemy = T.forces();
         state.objective_ratio = ours > 0 and enemy / ours or 99;
         state.objective_min = S.field_objective_min_ratio;
-        if S.field_objective_ambush and T.is_ambush() then
+        if state.thin_line then
+            state.objective_min = 0;   -- a defence turned into an attack marches as one army (T282)
+        elseif S.field_objective_ambush and T.is_ambush() then
             state.objective_min = 0;   -- an ambush: the march whatever the strength (T238)
             T.log(string.format("OBJECTIVE ambush: given whatever the strength, ratio=%.2f", state.objective_ratio));
         elseif state.objective_ratio < state.objective_min then
@@ -1725,7 +1756,7 @@ function T.stop(reason)
             .. " cpu=" .. T.cpu_text());
     end;
     T.active = false;
-    T.flush_log();   -- also lines logged after the last tick (control repairs, army abilities)
+    T.flush_log(true);   -- also lines logged after the last tick (control repairs, army abilities)
     T.close_log();   -- a later line (army abilities' summary) opens it once more
 end;
 
@@ -1771,7 +1802,7 @@ function T.forces()
     local enemy = {};
     local sunits = T.enemy_sunits();
     for i = 1, #sunits do table.insert(enemy, sunits[i].unit); end;
-    return strength_of(ours), strength_of(enemy);
+    return strength_of(ours), strength_of(enemy), ours, enemy;
 end;
 
 -- Both sides' strength at the start of the battle, in the log (FORCES): what a fight looked like
@@ -1796,18 +1827,76 @@ function T.log_forces()
         ours > 0 and enemy / ours or 99, strength_of(own), tostring(armies), tostring(waiting)));
 end;
 
--- T223 (a player's report: 20 units waiting for a reinforcement against 6): a defender much
--- stronger than the enemy attacks instead of waiting. Field battles only: sieges keep their walls.
 function T.is_ambush()
     return try(function() return bm:battle_type() == "land_ambush"; end, false);
 end;
 
+local function melee_infantry(units)
+    local n = 0;
+    for i = 1, #units do
+        local class = class_of(units[i]);
+        if string.sub(class, 1, 3) == "inf" and class ~= "inf_mis" and standing(units[i]) then n = n + 1; end;
+    end;
+    return n;
+end;
+
+-- A small army of shooters who must come close to fire: it gains nothing by waiting.
+local function short_ranged(units)
+    local total, shooters, short = 0, 0, 0;
+    for i = 1, #units do
+        if standing(units[i]) then
+            total = total + 1;
+            if can_shoot(units[i]) then
+                shooters = shooters + 1;
+                if units[i]:missile_range() <= S.defence_attack_range then short = short + 1; end;
+            end;
+        end;
+    end;
+    return short * 2 > shooters and shooters * 3 >= total and total <= S.defence_attack_units, short, shooters, total;
+end;
+
+-- Part of our side still to come: waiting for it is right.
+local function reinforcements_coming(our_units)
+    for i = 1, #our_units do
+        if not try(function() return our_units[i]:is_deployed(); end, true) then return true; end;
+    end;
+    return try(function()
+        local armies = bm:get_player_alliance():armies();
+        for a = 1, armies:count() do
+            if armies:item(a):num_reinforcement_units() > 0 then return true; end;
+        end;
+        return false;
+    end, false);
+end;
+
+-- Most of the army with the AI, now: a few units alone would be sent to die.
+local function enough_delegated(sus, margin)
+    return T.delegated_share(sus) >= S.objective_min_share - (margin or 0) - 0.0001;
+end;
+
+-- Field battles only: sieges keep their walls.
 function T.defence_attack_now()
     if T.is_siege() then return false; end;
     if S.field_objective_ambush and T.is_ambush() then return true; end;   -- caught in an ambush (T238)
-    if S.defence_attack_ratio <= 0 then return false; end;
-    local ours, enemy = T.forces();
-    return ours > 0 and enemy / ours <= S.defence_attack_ratio;
+    if S.defence_attack_line <= 0 then return false; end;
+    -- T282, decided once, with the armies as they start: losses and summons do not change the plan in the middle of the fight
+    if T.state.thin_line == nil then
+        local ours, enemy, our_units, enemy_units = T.forces();   -- the units the player keeps count too
+        local line, their_line = melee_infantry(our_units), melee_infantry(enemy_units);
+        local ratio = ours > 0 and enemy / ours or 99;
+        local close, short, shooters, total = short_ranged(our_units);
+        T.state.thin_line = their_line > 0 and line <= their_line * S.defence_attack_line and ratio <= S.defence_attack_ratio
+            and close and not reinforcements_coming(our_units);
+        T.log(string.format("DEFENCE %s melee infantry ours=%d enemy=%d ratio=%.2f short-range shooters=%d/%d units=%d",
+            T.state.thin_line and "attacks" or "waits", line, their_line, ratio, short, shooters, total));
+    end;
+    return T.state.thin_line and enough_delegated(T.delegated_list());
+end;
+
+-- A defender who attacks, for the nudges: no longer once the player has taken most of the army back.
+function T.defence_attacking(sus)
+    local state = T.state;
+    return state.defence_attack and (not state.thin_line or enough_delegated(sus, S.objective_hysteresis)) or false;
 end;
 
 function T.force_attack_plan()
@@ -1856,7 +1945,7 @@ function T.tick()
     -- can stop every timer of the battle, other mods' and CA's included (Lua review, 03/12)
     if not ok then
         T.tick_errors = (T.tick_errors or 0) + 1;
-        if T.tick_errors <= 20 then T.log("TICK_ERROR " .. tostring(err)); T.flush_log(); end;
+        if T.tick_errors <= 20 then T.log("TICK_ERROR " .. tostring(err)); end;
         return;
     end;
     local t1 = cpu_clock();
@@ -1969,7 +2058,7 @@ function T.tick_body()
     if S.siege_wave and T.mode == "assist" then T.siege_wave(sus, enemies, now, player_alliance, targeted_by); end;
     local assault = S.siege_push and siege and T.mode == "assist" and T.player_attacks();
 
-    local defending = not T.player_attacks() and not T.state.defence_attack;   -- (T223)
+    local defending = not T.player_attacks() and not T.defence_attacking(sus);
     local idle_after = siege and S.siege_idle_ms or S.field_idle_ms;
     local still_after = siege and S.siege_still_ms or S.field_still_ms;
     local idle, stuck, melee, nudged = 0, 0, 0, 0;
@@ -2238,7 +2327,7 @@ end;
 function T.start(reason)
     if T.active then return; end;
     T.apply_config();
-    if T.mode == "off" then return; end;
+    if T.mode == "off" then T.log("tactics off: option", true); return; end;
     if T.multiplayer_off() then
         T.log("tactics off: multiplayer battle", true);
         return;
@@ -2293,16 +2382,15 @@ function T.start_rest()
     -- no delegated unit yet (the player's army arriving as a reinforcement, T206): the plan is
     -- forced when it arrives (tick_body), not now on the allied army alone
     start_step("attack_plan", function()
+        -- the defender's choice with the armies as they start, even when the units are given to the AI later (T282)
+        if not T.player_attacks() then T.defence_attack_now(); end;
         local here = 0;
         local list = T.delegated_list();
         for i = 1, #list do
             if standing(list[i].unit) then here = here + 1; end;
         end;
-        if here > 0 then
-            T.force_attack_plan();
-        else
-            T.state.last_count = 0;
-        end;
+        T.state.last_count = here;   -- units given before the first tick count as arriving
+        if here > 0 then T.force_attack_plan(); end;
     end);
 end;
 

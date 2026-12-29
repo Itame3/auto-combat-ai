@@ -2,7 +2,7 @@
 
 **Install it from the Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
 
-**Version:** 1.10.1
+**Version:** 1.11.0
 
 **Hand your whole army, or just a few units, to the AI and watch it win, walled sieges included.**
 
@@ -78,11 +78,11 @@ Results vary from one run to the next: each change is compared over several runs
 **How does it compare to AI Army Control?** In my tests on the same save, Auto Combat AI wins sieges that AI Army Control alone did not win before the 15-minute time limit (one test); in field battles both win. Do not enable both.
 
 ## Bugs and ideas
-Please post in the **Bug reports** discussion with: the mod version, your faction, the battle type (field, siege, defence), the units involved, what happened, and your other mods. Turning on *Write a battle log* in the options writes auto_combat_ai_log.txt next to Warhammer3.exe; it helps a lot.
+Please post in the **Bug reports** discussion with: the mod version, your faction, the battle type (field, siege, defence), the units involved, what happened, and your other mods. Attach auto_combat_ai_log.txt (next to Warhammer3.exe): the mod writes it after each battle, the next one replaces it.
 
 ## Latest changes
 
-**1.10.1** (2026-12-28): unit voices come back after a battle with them muted; option texts corrected.
+**1.11.0** (2026-12-29): if attacked, a small army of short-range shooters attacks as one; log every battle.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

@@ -138,8 +138,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Siège : secondes d'inactivit
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Combien de temps une unité peut rester inactive pendant un siège où vous attaquez avant qu'Auto Combat AI lui donne un ordre.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Terrain : secondes d'inactivité avant l'aide	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Combien de temps une unité peut rester inactive pendant une bataille de terrain où vous attaquez avant qu'Auto Combat AI lui donne un ordre.	true
-mct_auto_combat_ai_tactics_write_log_text	Écrire un journal de bataille	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Écrit auto_combat_ai_log.txt dans le dossier du jeu pendant vos batailles, en attaque comme en défense (utile pour signaler un problème).	true
+mct_auto_combat_ai_tactics_write_log_text	Journal de bataille détaillé	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt, dans le dossier du jeu, est toujours écrit une fois, à la fin d'une bataille. Activé : il est aussi écrit pendant la bataille, avec une ligne par unité (utile pour signaler un problème).	true
 mct_auto_combat_ai_army_abilities_text	Capacités d'armée	true
 mct_auto_combat_ai_army_abilities_tooltip	L'IA du jeu ne lance jamais vos capacités d'armée (les pouvoirs à droite de l'écran de bataille). Auto Combat AI lance chaque capacité prête une fois la mêlée engagée, là où le plus de vos unités se battent. Il utilise aussi les bonus de charge et de vitesse des seigneurs et héros qu'il contrôle, juste avant le contact.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Quand toute l'armée est à l'IA	true

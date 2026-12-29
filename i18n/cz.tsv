@@ -117,8 +117,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Obléhání: sekundy nečinno
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Jak dlouho smí jednotka při obléhání, kde útočíte, nečinně stát, než jí Auto Combat AI dá rozkaz.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Pole: sekundy nečinnosti před pomocí	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Jak dlouho smí jednotka v polní bitvě, kde útočíte, nečinně stát, než jí Auto Combat AI dá rozkaz.	true
-mct_auto_combat_ai_tactics_write_log_text	Zapisovat záznam bitvy	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Zapisuje auto_combat_ai_log.txt do složky hry během vašich bitev, v útoku i v obraně (užitečné pro hlášení chyb).	true
+mct_auto_combat_ai_tactics_write_log_text	Podrobný záznam bitvy	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt ve složce hry se vždy zapíše jednou, na konci bitvy. Zapnuto: zapisuje se i během bitvy, s řádkem pro každou jednotku (užitečné pro hlášení chyb).	true
 mct_auto_combat_ai_army_abilities_text	Schopnosti armády	true
 mct_auto_combat_ai_army_abilities_tooltip	AI hry nikdy nepoužívá vaše schopnosti armády (moci vpravo na obrazovce bitvy). Auto Combat AI použije každou připravenou, jakmile začne boj zblízka, tam, kde bojuje nejvíc vašich jednotek. Používá také posílení útoku a rychlosti šlechticů a hrdinů, které ovládá, těsně před střetem.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Když je celá armáda pod AI	true

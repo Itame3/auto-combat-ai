@@ -117,8 +117,8 @@ mct_auto_combat_ai_tactics_siege_idle_seconds_text	Осада: секунды б
 mct_auto_combat_ai_tactics_siege_idle_seconds_tooltip	Сколько отряд может бездействовать в осаде, где вы атакуете, прежде чем Auto Combat AI отдаст ему приказ.	true
 mct_auto_combat_ai_tactics_field_idle_seconds_text	Поле: секунды бездействия до помощи	true
 mct_auto_combat_ai_tactics_field_idle_seconds_tooltip	Сколько отряд может бездействовать в полевой битве, где вы атакуете, прежде чем Auto Combat AI отдаст ему приказ.	true
-mct_auto_combat_ai_tactics_write_log_text	Вести журнал битвы	true
-mct_auto_combat_ai_tactics_write_log_tooltip	Пишет auto_combat_ai_log.txt в папку игры во время ваших битв, в атаке и в обороне (полезно для сообщений об ошибках).	true
+mct_auto_combat_ai_tactics_write_log_text	Подробный журнал битвы	true
+mct_auto_combat_ai_tactics_write_log_tooltip	auto_combat_ai_log.txt в папке игры всегда записывается один раз, в конце битвы. Включено: он пишется и во время битвы, со строкой для каждого отряда (полезно для сообщений об ошибках).	true
 mct_auto_combat_ai_army_abilities_text	Способности армии	true
 mct_auto_combat_ai_army_abilities_tooltip	ИИ игры никогда не использует способности вашей армии (силы справа на экране битвы). Auto Combat AI применяет каждую готовую способность, как только начинается ближний бой, там, где сражается больше всего ваших отрядов. Он также применяет усиления натиска и скорости у лордов и героев под его управлением, прямо перед столкновением.	true
 mct_auto_combat_ai_ARMY_ABILITIES_WHOLE_ARMY_value_text	Когда вся армия у ИИ	true

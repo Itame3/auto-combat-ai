@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.11.0 (2026-12-29)
+**New: a small army of short-range shooters no longer waits to be overrun**
+
+- When such an army is attacked in the field, it now attacks as one instead of waiting for the enemy. This happens with at most 12 units, a third of them shooters and most of those reaching 100 m or less, at most half of the enemy's melee infantry units, an enemy somewhat weaker overall, and three quarters of the army with the AI.
+- Measured on the Changeling's army of 9 units against 11: 11 victories out of 15, instead of 0 out of 15. For two other small armies the result hardly changes: Cathay's Iron Hail Gunners won 4 battles out of 12 instead of 2, and the Chaos Dwarf Blunderbusses won with or without it. Against cavalry or monsters, the Changeling's army still loses.
+- Any other army defends as before, and so does one that starts with reinforcements still to come.
+
+**Battle log**
+
+- auto_combat_ai_log.txt (next to Warhammer3.exe) is now written at the end of each battle, without any option to turn on. The next battle replaces it: if something odd happens, copy it and attach it to your report. The option is now called "Detailed battle log" and adds a line per unit.
+
 ## 1.10.1 (2026-12-28)
 **Fixed**
 
