@@ -145,8 +145,6 @@ mct_auto_combat_ai_tactics_protect_heroes_text	Yaralı lordları ve kahramanlar�
 mct_auto_combat_ai_tactics_protect_heroes_tooltip	Canı %30'un altında olup ordudan uzakta savaşan bir lord ya da kahramana orduya dönme emri verilir (en fazla 30 saniyede bir), ardından yapay zekâ onu yeniden devralır. Yakın dövüşün ortasında çoğu zaman kurtulamaz.	true
 mct_auto_combat_ai_tactics_cavalry_cycle_text	Süvarilerin döngüsel hücumları	true
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	Meydan savaşlarında 12 saniye boyunca yakın dövüşte sıkışan süvariye geri çekilme emri verilir, ardından yapay zekâ onu yeniden devralır (en fazla 30 saniyede bir). Sıkışık dövüşte çoğu zaman yalnızca birkaç metre hareket eder.	true
-mct_auto_combat_ai_tactics_withdraw_rest_text	Ağır yaralı süvari ve canavarları geri çek (deneysel)	true
-mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Varsayılan olarak kapalı. Yakın dövüşte can puanı %30'un altına düşen süvari, savaş arabası veya canavar ordunun arkasına çekilir ve orada dinlenir, yine yapay zekâ tarafından yönetilir (sana geri verilmez); bir düşman yaklaşınca yeniden savaşır. Çekişmeli bir savaşa mal olabilir.	true
 mct_auto_combat_ai_tactics_spare_own_men_text	Dost ateşinden daha az kayıp	true
 mct_auto_combat_ai_tactics_spare_own_men_tooltip	Meydan savaşlarında, birliklerinin dövüştüğü bir düşmana nişan alan topçular ve nişancılar başka bir hedef seçer. Başka hedef yoksa topçu ateşi keser; diğer nişancılar yalnızca düşman kadar senden de asker öldürüyorsa keser. Testlerde kendi atışlarıyla ölen asker sayısı yaklaşık yarıya indi, ancak canavar ordularına karşı 12 savaşın 3'ü daha fazla kaybedildi ve süvari ordularına karşı daha az birlik kaldı. Varsayılan olarak kapalı.	true
 mct_auto_combat_ai_preset_text	Ön ayar	true

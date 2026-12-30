@@ -327,10 +327,6 @@ tactics_protect_heroes = true
 
 tactics_cavalry_cycle = true
 
--- Badly hurt cavalry and monsters rest behind the army? Can cost a close battle.
-
-tactics_withdraw_rest = false
-
 -- Seconds a unit may stand idle before it gets an order
 
 tactics_siege_idle_seconds = 8

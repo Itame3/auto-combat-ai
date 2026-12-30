@@ -145,8 +145,6 @@ mct_auto_combat_ai_tactics_protect_heroes_text	Chránit zraněné šlechtice a h
 mct_auto_combat_ai_tactics_protect_heroes_tooltip	Šlechtic nebo hrdina pod 30 % zdraví, který bojuje daleko od armády, dostane rozkaz vrátit se k ní (nejvýše jednou za 30 sekund), pak ho AI znovu převezme. Uprostřed boje zblízka se mu to často nepodaří.	true
 mct_auto_combat_ai_tactics_cavalry_cycle_text	Cyklické útoky jezdectva	true
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	V polních bitvách dostane jízda, která uvízne na 12 sekund v boji zblízka, rozkaz ustoupit, pak ji AI znovu převezme (nejvýše jednou za 30 sekund). V těsném boji se často pohne jen o pár metrů.	true
-mct_auto_combat_ai_tactics_withdraw_rest_text	Stahovat těžce zraněné jezdectvo a monstra (experimentální)	true
-mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Ve výchozím stavu vypnuto. Jezdectvo, vůz nebo monstrum pod 30 % životů v boji zblízka ustoupí za armádu a odpočívá tam, stále pod správou AI (nevrátí se pod vaši kontrolu); znovu bojuje, když se přiblíží nepřítel. Může vás stát vyrovnanou bitvu.	true
 mct_auto_combat_ai_tactics_spare_own_men_text	Méně ztrát vlastní palbou	true
 mct_auto_combat_ai_tactics_spare_own_men_tooltip	V polních bitvách si dělostřelectvo a střelci mířící na nepřítele, se kterým bojují vaše jednotky, vyberou jiný cíl. Když jiný není, dělostřelectvo přestane střílet, ostatní střelci jen tehdy, když zabíjejí stejně vašich mužů jako nepřátel. V testech padla vlastní palbou asi polovina mužů, ale proti armádám netvorů se prohrály o 3 bitvy z 12 více a proti jezdeckým armádám zůstalo méně jednotek. Ve výchozím stavu vypnuto.	true
 mct_auto_combat_ai_preset_text	Předvolba	true

@@ -145,8 +145,6 @@ mct_auto_combat_ai_tactics_protect_heroes_text	Chroń rannych lordów i bohater�
 mct_auto_combat_ai_tactics_protect_heroes_tooltip	Lord lub bohater poniżej 30% zdrowia, walczący z dala od armii, dostaje rozkaz powrotu do niej (najwyżej co 30 sekund), potem SI znów go przejmuje. W środku walki wręcz często nie udaje mu się wyrwać.	true
 mct_auto_combat_ai_tactics_cavalry_cycle_text	Cykliczne szarże kawalerii	true
 mct_auto_combat_ai_tactics_cavalry_cycle_tooltip	W bitwach polowych kawaleria uwięziona w walce wręcz przez 12 sekund dostaje rozkaz cofnięcia się, potem SI znów ją przejmuje (najwyżej co 30 sekund). W zwartej walce często przesuwa się tylko o kilka metrów.	true
-mct_auto_combat_ai_tactics_withdraw_rest_text	Wycofuj ciężko rannych jeźdźców i potwory (eksperymentalne)	true
-mct_auto_combat_ai_tactics_withdraw_rest_tooltip	Domyślnie wyłączone. Kawaleria, rydwan lub potwór poniżej 30% punktów życia w walce wręcz cofa się za armię i tam odpoczywa, nadal sterowany przez SI (nie wraca pod twoją kontrolę); wraca do walki, gdy zbliży się wróg. Może doprowadzić do przegrania wyrównanej bitwy.	true
 mct_auto_combat_ai_tactics_spare_own_men_text	Mniej strat od własnego ostrzału	true
 mct_auto_combat_ai_tactics_spare_own_men_tooltip	W bitwach polowych artyleria i strzelcy celujący we wroga, z którym walczą twoje oddziały, wybierają inny cel. Gdy innego nie ma, artyleria wstrzymuje ogień, a pozostali strzelcy tylko wtedy, gdy zabijają tylu twoich co wrogów. W testach od własnych strzałów ginęło około połowy mniej ludzi, ale przeciw armiom potworów przegrano o 3 bitwy na 12 więcej, a przeciw armiom kawalerii zostawało mniej oddziałów. Domyślnie wyłączone.	true
 mct_auto_combat_ai_preset_text	Ustawienie wstępne	true

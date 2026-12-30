@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - army abilities                                              version 1.11.0
+    Auto Combat AI - army abilities                                              version 1.12.0
 
     Our own module (not part of AI General 3). Army abilities are the faction/army powers on the
     right of the battle HUD (hud_battle > army_ability_container > army_ability_parent, one
@@ -347,8 +347,7 @@ function A.allowed(all, delegated)
     for i = 1, #delegated do ids[T.unit_id(delegated[i])] = true; end;
     for i = 1, #all do
         local id = T.unit_id(all[i]);
-        -- a unit the tactics module pulled out of the fight (T.withdraw) still counts as delegated
-        if not ids[id] and not (T.is_withdrawn and T.is_withdrawn(id)) then return false; end;
+        if not ids[id] then return false; end;
     end;
     return true;
 end;
@@ -529,7 +528,7 @@ function A.unit_abilities(now)
         local su = list[i];
         local unit = su.unit;
         local id = T.unit_id(unit);
-        -- a hero walked out by protect or withdraw, or kept on an order (T.keep), keeps it: a cast would replace it
+        -- a hero walked out by protect, held for the wave or kept on an order (T.keep), keeps it: a cast would replace it
         local walking = (ts.resting and ts.resting[id]) or (ts.held and ts.held[id])
             or (ts.last_protect and ts.last_protect[id] and now - ts.last_protect[id] < T.settings.protect_cooldown_ms);
         -- busy: a cast of this character still held (another order would replace it)
@@ -698,7 +697,7 @@ function A.cast_own(su, key, why, slot, now)
             state.unit_busy[id] = nil;
             -- the HUD button takes no control: releasing would hand the AI's unit to the player
             if mode == "context" and via == " mode=context" then return; end;
-            if not A.active then
+            if auto_combat_ai.current_phase ~= aca_util.DEPLOYED then
                 -- after the victory the chase drives su.uc (order, then its own release): releasing
                 -- it here cancelled the chase's order until its next pass, 6.1 s later (T197).
                 -- A controller made for this cast is still ours to release.
@@ -731,7 +730,7 @@ function A.cast_own(su, key, why, slot, now)
             pcall(release);
         end;
         check_body = function()
-            if not A.active then release(); return; end;   -- victory: never left out of the AI
+            if not A.active then release(); return; end;   -- victory, or option off: never left out of the AI
             if T.duel_on and T.settings.duel_pause and T.duel_on() then
                 again();
                 return;
@@ -962,6 +961,22 @@ function A.read_config()
     -- tactics_mode off keeps the abilities out too; read here because during the deployment the
     -- tactics module has not read the options yet
     A.tactics_off = type(cfg) == "table" and (cfg.tactics_mode == "off" or cfg.tactics_mode == false);
+end;
+
+-- The player changed an option during the battle (MCT panel); after the tactics module's options_changed.
+function A.options_changed()
+    local before = S.when;
+    A.read_config();
+    if S.when ~= before then A.user_enabled = nil; end;   -- the newer choice wins over the star button
+    if auto_combat_ai.current_phase ~= aca_util.DEPLOYED then A.refresh_button(); return; end;   -- read again at the start of the battle
+    if A.active then
+        for id, entry in pairs(A.state.spells_off) do A.set_spells(id, entry, false); end;   -- chosen again at the next tick
+        A.state.spells_off = {};
+        if not A.wanted() then A.stop("option"); end;
+    else
+        A.start();
+    end;
+    A.refresh_button();
 end;
 
 -- Army abilities are ours to cast in this battle (not in multiplayer, not in observe/off modes).

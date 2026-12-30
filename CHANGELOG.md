@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.12.0 (2026-12-30)
+**New: the artillery with the AI shoots the enemy infantry first**
+
+- In field battles, attack and defence, until the first melee of your side: each artillery unit shoots the biggest enemy infantry unit it can see and reach. The game's AI often preferred a single giant monster, which its shots hardly hurt. After the first melee, the AI chooses its targets as before. Sieges and ambushes do not change.
+- Measured with a Nagash army attacking an army of monsters, 12 battles played with and without it: 12 victories instead of 10, and 84 units kept out of 192 instead of 52. When that army is attacked by the monsters, 6 battles: 5 victories instead of 4.
+- Not every battle goes better: in some of them fewer units are left than without it.
+
+**Fixed**
+
+- Options changed in the MCT panel during a battle (tactics, army abilities, spells) now count at once, not at the next battle.
+- Semi-automatic mode: with nothing selected, the AI button takes your troops back. It used to give the AI the heroes you had kept.
+- When the mod compares the two armies, it now counts your reinforcements still to come, as it already did for the enemy's.
+
+**Removed**
+
+- The experimental option that let badly hurt cavalry and monsters rest behind the army. It was off by default and won nothing in the tests.
+
 ## 1.11.0 (2026-12-29)
 **New: a small army of short-range shooters no longer waits to be overrun**
 

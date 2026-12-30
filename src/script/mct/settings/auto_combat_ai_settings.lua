@@ -20,7 +20,7 @@ mct_mod:set_description(L("mct_auto_combat_ai_description"));
 -- (Hambango, Decomposed). Our Workshop id is set here once the mod is published.
 mct_mod:set_author("Auto Combat AI (fork of AI General 3: paperpancake / Hambango / Decomposed)");
 -- shown in MCT's panel, so a player can tell which version he has
-if is_function(mct_mod.set_version) then mct_mod:set_version("1.11.0"); end;
+if is_function(mct_mod.set_version) then mct_mod:set_version("1.12.0"); end;
 if is_function(mct_mod.set_main_image) then
     mct_mod:set_main_image("ui/auto_combat_ai/auto_combat_ai.png", 300, 300);
 end;
@@ -279,11 +279,6 @@ tactics_protect_heroes:set_default_value(true);
 -- so the old key kept 1.0.0's "off" for players who updated, instead of the new default
 local tactics_cavalry_cycle = create_local_option("section_tactics", "tactics_cavalry_cycle", "checkbox");
 tactics_cavalry_cycle:set_default_value(true);
-
--- key renamed in 1.2.0 (was tactics_withdraw_hurt, on in 1.1.3 and 1.1.4, handing the unit to the
--- player): now off by default and kept by the AI, and MCT would keep the old saved "on"
-local tactics_withdraw_rest = create_local_option("section_tactics", "tactics_withdraw_rest", "checkbox");
-tactics_withdraw_rest:set_default_value(false);
 
 -- in no preset: a choice between fewer friendly fire losses and the measured best (T265)
 local tactics_spare_own_men = create_local_option("section_tactics", "tactics_spare_own_men", "checkbox");

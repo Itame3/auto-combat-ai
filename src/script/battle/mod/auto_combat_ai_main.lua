@@ -1147,7 +1147,8 @@ function auto_combat_ai:get_selection_information(selected_ids_table_to_populate
     local function kept_by_choice(su, ui_id)
         return not any_is_selected and su and not su.aca_ai_controlled
             and ((config.start_with_units_given_to_AI == "ALL_BUT_LORD" and ui_id == self.general_ui_id)
-                or not self:is_ok_by_ability_check(su, true));
+                --units the start left to the player (semi-automatic preset): as his lord
+                or not self:is_ok_by_ability_check(su, not config.start_with_units_given_to_AI));
     end;
 
     for i = 1, #cards do
@@ -2160,7 +2161,13 @@ function auto_combat_ai:phase_prebattle()
     bm:register_phase_change_callback("VictoryCountdown", function() auto_combat_ai:phase_victorycountdown(); end);
     bm:register_phase_change_callback("Complete", function() auto_combat_ai:phase_complete(); end);
 
-    -- handle config changes mid-battle
+    self:listen_to_mct();
+
+end;
+
+-- handle config changes mid-battle
+function auto_combat_ai:listen_to_mct()
+
     core:add_listener(
         "aca_MCT_Finalized_listener",
         "MctOptionSettingFinalized",
@@ -2250,6 +2257,14 @@ function auto_combat_ai:phase_prebattle()
                     --it can get messy if the user is changing settings in an arbitrary order
                     --just check both settings when needed
 
+                end;
+
+                --the tactics and abilities modules keep their own copy of these options
+                if option_key == "option_which_config" or option_key == "army_abilities" or option_key == "ai_spells"
+                    or string.sub(option_key, 1, 8) == "tactics_" then
+                    --they give orders to units: not from inside this listener (as for the AI button)
+                    bm:callback(aca_util.guarded("aca_tactics_options", function() aca_tactics.options_changed(); end), 0, "aca_tactics_options");
+                    bm:callback(aca_util.guarded("aca_abilities_options", function() aca_abilities.options_changed(); end), 0, "aca_abilities_options");
                 end;
 
             end;

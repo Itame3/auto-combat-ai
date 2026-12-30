@@ -2,7 +2,7 @@
 
 **Install it from the Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
 
-**Version:** 1.11.0
+**Version:** 1.12.0
 
 **Hand your whole army, or just a few units, to the AI and watch it win, walled sieges included.**
 
@@ -82,7 +82,7 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Latest changes
 
-**1.11.0** (2026-12-29): if attacked, a small army of short-range shooters attacks as one; log every battle.
+**1.12.0** (2026-12-30): in field battles, your artillery shoots enemy infantry until the first melee.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

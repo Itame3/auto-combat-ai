@@ -113,7 +113,6 @@ function aca_config_manager:create_config_table_with_defaults()
         tactics_build_defences = true,   -- 1.3.0: towers and barricades in a settlement defence
         tactics_protect_heroes = true,
         tactics_cavalry_cycle = true,   -- was tactics_cycle_charge in 1.0.0 (off): renamed so MCT does not keep that saved value
-        tactics_withdraw_rest = false,  -- badly hurt cavalry/monsters rest behind the army (was tactics_withdraw_hurt, on in 1.1.3-1.1.4)
         tactics_spare_own_men = false,  -- T265, field battles: shots at an enemy we fight go to another target
         tactics_siege_idle_seconds = 8,
         tactics_field_idle_seconds = 20,

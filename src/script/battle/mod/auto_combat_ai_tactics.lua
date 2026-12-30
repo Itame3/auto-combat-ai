@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.11.0
+    Auto Combat AI - tactics module                                              version 1.12.0
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.11.0",
+    version = "1.12.0",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,
@@ -39,6 +39,10 @@ aca_tactics = {
         field_still_ms = 30000,
         assist_field = true,          -- help in field battles too
         assist_defence = true,        -- help in field battles the player defends, once the fight is near
+        aim_infantry = true,          -- T285, field battles: until the first melee the artillery shoots the enemy's biggest infantry
+                                      -- unit in its range. The game had it shoot the necrosphinx. Bench 29/12, monster army, seeds
+                                      -- 0 to 7: 8 won and 62 units kept of 128, 7 and 40 without; 57 to 114 killed before the
+                                      -- contact, 0 or 1 without. Halting the army at 270 m to shoot longer: 4 won, 14 kept
         defence_engage_range = 120,   -- defending: an enemy this close means the fight has come
         defence_help_range = 150,     -- defending: or one of our units fighting this close
         assist_siege_defence = true,  -- also in settlement battles the player defends (T159: units
@@ -63,17 +67,8 @@ aca_tactics = {
         cycle_distance = 70,          -- metres to pull back
         cycle_cooldown_ms = 30000,
         cycle_min_hp = 0.35,          -- not with a unit about to break
-        withdraw_hurt = false,        -- EXPERIMENTAL: a badly hurt cavalry unit, chariot or monster in melee is pulled
-                                      -- out of the fight and rests behind the army, kept by the AI (never handed to
-                                      -- the player). On in 1.1.3/1.1.4 (handed to the player): off since, players
-                                      -- want the whole battle automatic and a unit resting can cost a close battle
-        withdraw_hp = 0.3,            -- below this share of hit points
         large_men_share = 0.25,       -- is_large: infantry with at most this share of the biggest infantry's men
-        siege_withdraw = true,        -- with withdraw_hurt on: the same in sieges (3 sieges: 11.0/16 kept on average against 7.7
-                                      -- without it, 622 s against 664 s; the morghasts saved each time)
-        withdraw_distance = 150,      -- metres behind the army centre, away from the enemy army
-        withdraw_rejoin_range = 60,   -- a resting unit goes back to the AI when an enemy comes this close (or in melee)...
-        withdraw_rest_min_ms = 12000, -- ...but not before this long (it is still in the melee it leaves; code review)
+        rest_near = 60,               -- a unit held for the wave goes back to the AI when an enemy comes this close (or in melee)
         -- T118 (reported on AI General 3 and AI Army Control): a unit chasing a routing enemy while
         -- others of ours still fight is sent back to an enemy still standing. Off until measured.
         no_chase = false,
@@ -774,9 +769,10 @@ function T.repair_control_later(su)
     local unit = su.unit;
     local id = unit_id(unit);
     try(function() bm:callback(function()
-        -- not after the tactics stopped (the chase after victory releases the units: taking one
-        -- back would steal it from the chase), nor during a Single Combat! duel (it holds them)
-        if not T.active or T.duel_on() then return; end;
+        -- not after the victory (the chase releases the units: taking one back would steal it from
+        -- the chase), nor during a Single Combat! duel (it holds them); tactics turned off meanwhile
+        -- (options): still done, nobody else would give the unit back to the AI
+        if auto_combat_ai.current_phase ~= aca_util.DEPLOYED or T.duel_on() then return; end;
         if not standing(unit) or not T.is_delegated(su) then return; end;
         if T.state and (T.state.resting[id] or T.state.held[id]) then return; end;   -- the script holds it again
         if try(function() return unit:is_ai_controlled(); end, true) then return; end;
@@ -870,6 +866,9 @@ function T.holding(su, now)
         or now - hold.t >= hold.max and "time" or nil;
     if not why then return true; end;
     local text = hold.after and hold.after(why) or "";
+    if why == "blocked" then   -- T289
+        text = text .. " ladder=" .. tostring(try(function() return unit:is_climbing_ladder(); end, "?")) .. " idle=" .. tostring(idle ~= nil);
+    end;
     T.log(hold.label .. " end " .. id .. " " .. why .. string.format(" moved=%.0f after=%.0fs", moved, (now - hold.t) / 1000)
         .. text .. " ok=" .. tostring(T.back_to_planner(su, now)));
     return false;
@@ -1057,53 +1056,6 @@ function T.protect(su, centre)
     T.log("PROTECT " .. unit_id(unit) .. " " .. unit_type(unit)
         .. " hp=" .. string.format("%.0f%%", hp * 100) .. " ok=" .. tostring(ok));
     if T.state then T.state.protects = (T.state.protects or 0) + 1; end;
-    return ok;
-end;
-
--- Field battles and sieges: a delegated cavalry unit, chariot or monster below withdraw_hp of its hit points,
--- in melee, is pulled out of the fight. It is handed back to the player the way the AI button
--- does it (so the AI does not send it straight back in) and walked withdraw_distance metres
--- behind the army centre, on the side away from the enemy army. Seen in a field battle: black
--- knights and morghasts fought on to 9 % and 4 % of their hit points and died (2 of the 3 units
--- lost). Not lords and heroes (protect rule), and not infantry or artillery (too slow to get away).
-function T.withdraw(su, centre, enemies)
-    if not T.state then return false; end;
-    local unit, uc = su.unit, su.uc;
-    if (T.is_siege() and not S.siege_withdraw) or not centre or T.is_character(unit) or not is_large(unit)
-        or not in_melee(unit) then
-        return false;
-    end;
-    local hp = try(function() return unit:unary_hitpoints(); end, 1);
-    if hp >= S.withdraw_hp then return false; end;
-    local cx, cz = coords(centre);
-    local ex, ez = coords(T.centre(enemies));
-    if not cx or not ex or not v then return false; end;
-    local dx, dz = cx - ex, cz - ez;
-    local len = math.sqrt(dx * dx + dz * dz);
-    if len < 0.1 then return false; end;
-    local tx, tz = cx + dx / len * S.withdraw_distance, cz + dz / len * S.withdraw_distance;
-    -- Out of the AI planner (else the AI sends it straight back in) and walked back under the mod's
-    -- control, with no release: it stays "with the AI" for the player (fully automatic battles; 1.1.3
-    -- and 1.1.4 handed it to the player, who had to manage it). T.rest gives it back to the AI.
-    local native = auto_combat_ai.player_ai and auto_combat_ai.player_ai.planner;
-    local ok, err = pcall(function()
-        if native then native:remove_units(unit); end;
-        uc:goto_location(ground(v(tx, 0, tz)), true);
-    end);
-    if not ok then   -- the walk failed: the unit stays an ordinary AI unit
-        pcall(function() if native then native:add_units(unit); end; end);
-    end;
-    T.log("WITHDRAW " .. unit_id(unit) .. " " .. unit_type(unit)
-        .. " hp=" .. string.format("%.0f%%", hp * 100)
-        .. string.format(" to=%.0f,%.0f", tx, tz) .. " ok=" .. tostring(ok) .. (ok and "" or (" err=" .. tostring(err))));
-    if ok then
-        local id = unit_id(unit);
-        T.state.withdrawn[id] = true;
-        T.state.resting[id] = now_ms();
-        T.state.held[id] = nil;
-        table.insert(T.state.withdrawn_units, unit);
-        T.state.withdraws = (T.state.withdraws or 0) + 1;
-    end;
     return ok;
 end;
 
@@ -1308,7 +1260,7 @@ function T.siege_wave(sus, enemies, now, player_alliance, targeted_by)
                 su.uc:halt();
             end);
             if ok then
-                state.resting[unit_id(su.unit)] = now - S.withdraw_rest_min_ms;   -- not walking out: threats count at once
+                state.resting[unit_id(su.unit)] = now;
             else
                 pcall(function() if native then native:add_units(su.unit); end; end);
             end;
@@ -1365,21 +1317,19 @@ function T.siege_wave(sus, enemies, now, player_alliance, targeted_by)
     end;
 end;
 
--- A withdrawn unit rests behind the army until an enemy comes within withdraw_rejoin_range (or fights
--- it in melee); then it goes back to the AI planner, once (it is never withdrawn twice). True while resting
--- (no other order for it this tick).
+-- A unit held back for the assault wave goes back to the AI planner when an enemy comes within rest_near (or fights
+-- it in melee). True while it waits (no other order for it this tick).
 function T.rest(su, enemies)
     local state = T.state;
     local unit = su.unit;
     local id = unit_id(unit);
     if not state or not state.resting[id] then return false; end;
     local now = now_ms();
-    if now - state.resting[id] < S.withdraw_rest_min_ms then return true; end;   -- still walking out
     -- (a unit of the wave that was routing when the others left goes back as soon as it stands again)
-    local threat = in_melee(unit) or (state.wave == false and not state.withdrawn[id]);
+    local threat = in_melee(unit) or state.wave == false;
     if not threat then
         for i = 1, #enemies do
-            if distance(unit, enemies[i]) <= S.withdraw_rejoin_range then threat = true; break; end;
+            if distance(unit, enemies[i]) <= S.rest_near then threat = true; break; end;
         end;
     end;
     if not threat then return true; end;
@@ -1388,12 +1338,6 @@ function T.rest(su, enemies)
     T.log("REJOIN " .. id .. " " .. unit_type(unit) .. " enemy near, back to the AI ok=" .. tostring(ok)
         .. " hp=" .. string.format("%.0f%%", (try(function() return unit:unary_hitpoints(); end, 0) or 0) * 100));
     return true;
-end;
-
--- Pulled out by T.withdraw (it stays delegated, so it counts as with the AI for the army objective
--- and the army abilities anyway; kept for 1.1.4's hand-back and for the log).
-function T.is_withdrawn(id)
-    return T.state ~= nil and T.state.withdrawn ~= nil and T.state.withdrawn[id] == true;
 end;
 
 ---------------------------------------------------------------------------------------------
@@ -1465,7 +1409,7 @@ function T.delegated_share(sus)
             local u = units:item(i);
             if standing(u) then
                 total = total + 1;
-                if ids[unit_id(u)] or T.is_withdrawn(unit_id(u)) then inside = inside + 1; end;
+                if ids[unit_id(u)] then inside = inside + 1; end;
             end;
         end;
     end);
@@ -1553,6 +1497,71 @@ function T.renew_attack_objective(sus, planner, now)
         .. (ok and "" or (" err=" .. tostring(err))));
 end;
 
+local function is_gun(unit) return string.sub(class_of(unit), 1, 3) == "art" and can_shoot(unit); end;
+
+-- Our whole side, the units the player keeps and the allies too: has the fight begun?
+local function side_fights(friends)
+    local ours = aca_abilities and aca_abilities.our_side({}, friends) or friends;
+    for i = 1, #ours do if in_melee(ours[i]) then return true; end; end;
+    return false;
+end;
+
+-- T285: each gun shoots the biggest infantry unit it can see and reach, until the first melee; then the AI has it back.
+-- shortcut: cannons too, which do more damage to a single monster; choose by gun type if an army of cannons loses by it.
+function T.aim_guns(sus, friends, enemies, alliance, now)
+    local state = T.state;
+    if not S.aim_infantry or state.aim_over or T.mode ~= "assist" then return; end;
+    if side_fights(friends) then state.aim_over = true; return; end;   -- T.holding gives the guns back in this very tick
+    local seen_by = {};
+    local function seen(e)
+        if seen_by[e] == nil then
+            seen_by[e] = not alliance or try(function() return e:is_visible_to_alliance(alliance); end, true) and true or false;
+        end;
+        return seen_by[e];
+    end;
+    for i = 1, #sus do
+        local unit = sus[i].unit;
+        local id = unit_id(unit);
+        if is_gun(unit) and not state.held[id] and not state.resting[id]
+            and not (S.skip_wavering and try(function() return unit:is_wavering(); end, false)) then
+            local range = try(function() return unit:missile_range(); end, 0);
+            local avoid = state.avoid[id] or {};
+            state.avoid[id] = avoid;
+            local target, most = nil, 0;
+            for j = 1, #enemies do
+                local e = enemies[j];
+                if string.sub(class_of(e), 1, 3) == "inf" and not is_large(e) and distance(unit, e) <= range
+                    and now - (avoid[unit_id(e)] or -S.avoid_ms) >= S.avoid_ms then
+                    local men = try(function() return e:number_of_men_alive(); end, 0);
+                    if men > most and seen(e) then target, most = e, men; end;
+                end;
+            end;
+            if target then
+                local ok = T.keep(sus[i], now, { label = "AIM", target = target, max = 300000, done = function(at, hold)
+                    if state.aim_over then return "fight"; end;
+                    if not can_shoot(unit) then return "ammo"; end;
+                    if distance(unit, target) > range * 1.05 then return "range"; end;   -- it would walk there alone
+                    if at - math.max(hold.t, state.last_shot[id] or 0) >= 30000 then   -- no line of fire: another one
+                        avoid[unit_id(target)] = at;
+                        return "silent";
+                    end;
+                    return not try(function() return not alliance or target:is_visible_to_alliance(alliance); end, true) and "hidden";
+                end }, function(uc) uc:attack_unit(target, true, true); end);
+                T.log("AIM " .. id .. " " .. unit_type(unit) .. " target=" .. unit_id(target) .. " " .. unit_type(target) .. " men=" .. most
+                    .. string.format(" dist=%.0f range=%.0f ok=", distance(unit, target), range) .. tostring(ok));
+            end;
+        end;
+    end;
+end;
+
+function T.clear_objective(why)
+    if not T.state.objective then return; end;
+    T.set_release_shield(false);
+    pcall(function() bm:remove_process(auto_combat_ai.player_ai.name); end);   -- stop CA's re-issued orders
+    T.log("OBJECTIVE cleared (" .. why .. ")");
+    T.state.objective = nil;
+end;
+
 -- Field battles we attack with the whole army delegated: the native planner marches on the enemy
 -- army (move_to_force, CA's own choice over attack_force which ignores hidden enemies). Sieges keep
 -- the attack plan and the nudges; so do defences (a position held first lost units: D024).
@@ -1569,12 +1578,7 @@ function T.update_objective(sus, now)
     local planner = auto_combat_ai.player_ai;
 
     if not whole or not planner then
-        if state.objective then
-            T.set_release_shield(false);
-            pcall(function() bm:remove_process(planner.name); end);   -- stop CA's re-issued orders
-            T.log("OBJECTIVE cleared (army no longer entirely with the AI)");
-            state.objective = nil;
-        end;
+        T.clear_objective("army no longer entirely with the AI");
         return;
     end;
     if state.objective == "attack" then
@@ -1583,6 +1587,8 @@ function T.update_objective(sus, now)
     end;
 
     if state.objective_ratio and state.objective_ratio < state.objective_min then return; end;   -- skipped once for all
+    -- with the reinforcements still to come: only those on the field (29/12) changed nothing on the way to the enemy and lost
+    -- both ambushes that had been held for 900 s
     local targets = T.enemy_sunits();
     if #targets == 0 then return; end;
     if not state.objective_ratio then   -- decided once: switching mid-fight lost faster (log_forces)
@@ -1739,17 +1745,11 @@ function T.stop(reason)
     T.set_release_shield(false);   -- the chase after victory releases the units normally
     if T.active then
         local s = T.state or {};
-        -- what became of the units pulled out of the fight (no longer delegated: no UNIT lines)
-        for i = 1, #(s.withdrawn_units or {}) do
-            local u = s.withdrawn_units[i];
-            T.log("WITHDRAWN_END " .. unit_id(u) .. " " .. unit_type(u) .. " standing=" .. tostring(standing(u))
-                .. " hp=" .. string.format("%.0f%%", (try(function() return u:unary_hitpoints(); end, 0) or 0) * 100));
-        end;
         T.log("tactics stopped reason=" .. tostring(reason)
             .. " nudges=" .. tostring(s.nudges or 0) .. " reattached=" .. tostring(s.reattached or 0)
             .. " protects=" .. tostring(s.protects or 0) .. " cycles=" .. tostring(s.cycles or 0)
             .. " guards=" .. tostring(s.guards or 0)
-            .. " withdraws=" .. tostring(s.withdraws or 0) .. " rejoins=" .. tostring(s.rejoins or 0)
+            .. " rejoins=" .. tostring(s.rejoins or 0)
             .. " objective=" .. tostring(s.objective or "none")
             .. " winds_spent=" .. string.format("%.0f", s.winds_spent or 0)
             .. " winds_drops=" .. tostring(s.winds_drops or 0)
@@ -1780,15 +1780,20 @@ local function strength_of(units)
 end;
 
 -- Our side: every army of the player's alliance (allies too), else the player's army and the
--- delegated units. The enemy: every enemy script unit, reinforcements included.
+-- delegated units. The enemy: every enemy script unit. Both sides with the reinforcements still to come.
 function T.forces()
     local ours, seen = {}, {};
     local function add(u) local id = unit_id(u); if not seen[id] then seen[id] = true; table.insert(ours, u); end; end;
     local ok = pcall(function()
         local armies = bm:get_player_alliance():armies();
         for a = 1, armies:count() do
-            local list = armies:item(a):units();
+            local army = armies:item(a);
+            local list = army:units();
             for i = 1, list:count() do add(list:item(i)); end;
+            for r = 1, try(function() return army:num_reinforcement_units(); end, 0) or 0 do
+                local coming = try(function() return army:get_reinforcement_units(r); end, nil);
+                for i = 1, coming and coming:count() or 0 do add(coming:item(i)); end;
+            end;
         end;
     end);
     if not ok or #ours == 0 then
@@ -1970,6 +1975,22 @@ function T.cpu_text()
     return text;
 end;
 
+-- T243 (FreddieM: the buttons vanish during a battle): a line when the AI button changes, written at once when it is gone.
+function T.watch_button(state)
+    local button = auto_combat_ai.button_ai;
+    if not button or (state.button_lines or 0) >= 20 then return; end;
+    local seen = try(function() return button:VisibleFromRoot() and "visible" or "hidden"; end, "lost");
+    if seen == state.button_seen then return; end;
+    local first = state.button_seen == nil;
+    state.button_seen, state.button_lines = seen, (state.button_lines or 0) + 1;
+    T.log("AI_BUTTON " .. seen .. " " .. try(function()
+        local x, y = button:Position();
+        local w, h = core:get_screen_resolution();
+        return string.format("at=%d,%d screen=%dx%d", x, y, w, h);
+    end, "at=?"));
+    if not first and seen ~= "visible" then T.flush_log(true); end;
+end;
+
 function T.tick_body()
     if not T.active or auto_combat_ai.current_phase ~= aca_util.DEPLOYED or not T.assist_this_battle() then
         T.stop("battle_state");
@@ -1980,6 +2001,7 @@ function T.tick_body()
     state.ticks = state.ticks + 1;
     local now = now_ms();
     if now < (state.flush_until or 0) then T.log("ALIVE"); end;
+    T.watch_button(state);
     T.duel_answer(state);
     if T.duel_hold(now) then return; end;
 
@@ -2047,6 +2069,9 @@ function T.tick_body()
         end;
     end;
     local player_alliance = try(function() return bm:get_player_alliance(); end, nil);
+    -- not in an ambush (30/12, caught in one): the mortar held 42 s behind while the army marched, and the army was
+    -- lost at 574 s where it holds the 900 s without
+    if not siege and not T.is_ambush() then T.aim_guns(sus, friends, enemies, player_alliance, now); end;
     -- one of ours still fighting: the fight is not over, chasing the routed can wait (T118)
     local fighting = false;
     if S.no_chase then
@@ -2071,7 +2096,7 @@ function T.tick_body()
         local s = control_state(unit);
         states[s] = (states[s] or 0) + 1;
         if in_melee(unit) then melee = melee + 1; end;
-        -- withdrawn and resting behind the army: no other order (its own rule brings it back)
+        -- held for the wave, or by an order of the script: no other order (its own rule brings it back)
         local resting = T.mode == "assist" and (T.rest(su, enemies) or T.holding(su, now));
         if acting and not resting then T.guard_control(su, now); end;
 
@@ -2108,13 +2133,6 @@ function T.tick_body()
                 state.last_nudge[id] = now;   -- no nudge right after: let it walk back
                 if anchor then anchor.t = now; end;
             end;
-        end;
-
-        -- a badly hurt cavalry unit or monster: out of the fight, back to the player
-        if T.mode == "assist" and S.withdraw_hurt and not state.withdrawn[id] and T.withdraw(su, centre, enemies) then
-            -- no other order this tick; it rests out of the AI planner, still with the AI for the
-            -- player, until T.rest gives it back to the planner
-            state.last_nudge[id], state.last_cycle[id] = now, now;
         end;
 
         -- cavalry stuck in a long melee: pull back, the AI charges again (cycle charge)
@@ -2293,7 +2311,6 @@ local function apply_player_options(e2e_mode)
     if cfg.tactics_build_defences ~= nil then S.build_defences = cfg.tactics_build_defences and true or false; end;
     if cfg.tactics_spare_own_men ~= nil then S.clear_shot = cfg.tactics_spare_own_men and true or false; end;
     if cfg.tactics_cavalry_cycle ~= nil then S.cycle_charge = cfg.tactics_cavalry_cycle and true or false; end;
-    if cfg.tactics_withdraw_rest ~= nil then S.withdraw_hurt = cfg.tactics_withdraw_rest and true or false; end;
     if cfg.tactics_protect_heroes ~= nil then S.protect_heroes = cfg.tactics_protect_heroes and true or false; end;
     local siege_s = tonumber(cfg.tactics_siege_idle_seconds);
     if siege_s and siege_s > 0 then
@@ -2317,6 +2334,29 @@ function T.apply_config()
     T.overrides = T.apply_overrides(_G.auto_combat_ai_e2e_settings);   -- last: test variants win
 end;
 
+-- The player changed an option during the battle (MCT panel): it counts from now on.
+function T.options_changed()
+    T.apply_config();
+    if auto_combat_ai.current_phase ~= aca_util.DEPLOYED then return; end;   -- read again at the start of the battle
+    local on = T.mode ~= "off" and T.assist_this_battle();   -- field and defence options count too
+    if T.active and (not on or T.mode ~= "assist") then   -- the other modes keep no unit on an order
+        local all = T.delegated_list();
+        for i = 1, #all do   -- units on an order of the script: back to the planner, nobody else would do it
+            local id = unit_id(all[i].unit);
+            local hold = T.state.held[id];
+            if hold and hold.after then pcall(hold.after, "option"); end;   -- fire at will again (HOLD_FIRE)
+            if hold or T.state.resting[id] then T.back_to_planner(all[i], now_ms()); end;
+        end;
+        if T.state.wave then T.state.wave = false; end;
+    end;
+    if T.active and not on then
+        T.clear_objective("option");
+        T.stop("option");
+    elseif not T.active and on then
+        T.start("option");
+    end;
+end;
+
 -- Multiplayer: every player's script reads its own side (player army, attacker or defender, HUD),
 -- and these orders were never tested between two players. AI General 3's own control (tested
 -- in multiplayer by its players) stays; our tactics and army abilities stay off.
@@ -2327,14 +2367,18 @@ end;
 function T.start(reason)
     if T.active then return; end;
     T.apply_config();
-    if T.mode == "off" then T.log("tactics off: option", true); return; end;
+    -- started again in the same battle (options): the log goes on, and what was decided with the armies as they stood stays
+    local fresh = not T.begun;
+    T.begun = true;
+    local before = not fresh and T.state or {};
+    if T.mode == "off" then T.log("tactics off: option", fresh); return; end;
     if T.multiplayer_off() then
-        T.log("tactics off: multiplayer battle", true);
+        T.log("tactics off: multiplayer battle", fresh);
         return;
     end;
     T.log_writes = nil;
     if not T.assist_this_battle() then
-        T.log("tactics idle: player_attacks=" .. tostring(T.player_attacks()) .. " siege=" .. tostring(T.is_siege()), true);
+        T.log("tactics idle: player_attacks=" .. tostring(T.player_attacks()) .. " siege=" .. tostring(T.is_siege()), fresh);
         return;
     end;
     T.active = true;
@@ -2343,14 +2387,18 @@ function T.start(reason)
                 ammo = {}, last_shot = {}, kills = {}, no_clear = {}, last_order = {}, avoid = {}, last_protect = {}, protects = 0,
                 melee_since = {}, last_cycle = {}, cycles = 0,
                 player_since = {}, last_guard = {}, guards = 0,
-                enemy_seen = {}, withdrawn = {}, withdraws = 0, withdrawn_units = {}, resting = {}, rejoins = 0, chase_since = {}, join_since = {},
-                held = {}, progress = {}, gate_avoid = {}, gate_owner = {} };
+                enemy_seen = {}, resting = {}, rejoins = 0, chase_since = {}, join_since = {},
+                held = {}, progress = {}, gate_avoid = {}, gate_owner = before.gate_owner or {},   -- a gate we took since is not shut again
+                aim_over = before.aim_over,
+                thin_line = before.thin_line, defence_attack = before.defence_attack,
+                objective_ratio = before.objective_ratio, objective_min = before.objective_min };
+    if before.wave ~= nil then T.state.wave = false; end;   -- the assault is under way: nobody waits for a second one
     T.log("tactics " .. T.version .. " started mode=" .. tostring(T.mode)
         .. " reason=" .. tostring(reason)
         .. " siege=" .. tostring(T.is_siege())
         .. " battle_type=" .. try(function() return tostring(bm:battle_type()); end, "?")
         .. " delegated=" .. tostring(#T.delegated_list())
-        .. " overrides=" .. ((T.overrides and #T.overrides > 0) and table.concat(T.overrides, ",") or "none"), true);
+        .. " overrides=" .. ((T.overrides and #T.overrides > 0) and table.concat(T.overrides, ",") or "none"), fresh);
     -- T206 (Xherdos, 14/12: his army reinforcing an AI lord, the log kept only the line above): the
     -- rest of the start cannot keep the tick from starting, and an error there is written at once
     local ok, err = pcall(T.start_rest);
@@ -2358,6 +2406,10 @@ function T.start(reason)
     T.flush_log();
     bm:remove_process(TICK_PROCESS);
     bm:repeat_callback(function() T.tick(); end, S.tick_ms, TICK_PROCESS);
+    if T.build and T.build.fight and not T.build.broken then   -- T.stop ended the building
+        bm:remove_process("aca_build_defences");
+        bm:repeat_callback(function() T.build_tick(); end, S.build_tick_ms, "aca_build_defences");
+    end;
     if S.debug_toggle_test then T.toggle_test(); end;
 end;
 
@@ -2375,6 +2427,7 @@ function T.start_rest()
     T.build_notes = nil;   -- even after an error: later BUILD lines go to the log directly
     start_step("large", T.set_large_reference);
     start_step("gates", function()
+        if next(T.state.gate_owner) then return; end;   -- read at the start of the battle
         for _, gate in pairs(bm:get_fort_gate_buildings()) do T.state.gate_owner[gate] = gate:alliance_owner_id(); end;
     end);
     -- T234: whether every battle timer runs through the main file's guard (TIMER_ERROR lines)
@@ -2616,6 +2669,7 @@ end;
 function T.build_tick_body()
     local b = T.build;
     if not b or b.done then return; end;
+    if T.mode ~= "assist" or not S.build_defences then return; end;   -- option changed since: paused
     -- the AI must have the army (the player's own supplies are not ours to spend otherwise)
     -- (standing units only, the player's override excluded: review 03/12)
     if T.delegated_share(T.delegated_now()) < S.build_min_share then return; end;
@@ -2678,6 +2732,7 @@ end;
 
 bm:register_phase_change_callback("Deployment", function()
     T.build, T.build_notes = nil, nil;   -- nothing left from an earlier battle
+    T.begun, T.state = nil, nil;
     T.apply_config();
     if T.mode ~= "assist" or not S.build_defences or T.multiplayer_off() then return; end;
     if T.player_attacks() or not T.is_siege() then return; end;
