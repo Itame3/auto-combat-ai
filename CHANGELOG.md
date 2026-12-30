@@ -15,7 +15,7 @@
 
 **Removed**
 
-- The experimental option that let badly hurt cavalry and monsters rest behind the army. It was off by default and won nothing in the tests.
+- The experimental option that let badly hurt cavalry and monsters rest behind the army. It was off by default: a resting unit can cost a close battle.
 
 ## 1.11.0 (2026-12-29)
 **New: a small army of short-range shooters no longer waits to be overrun**
