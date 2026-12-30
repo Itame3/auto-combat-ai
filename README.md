@@ -2,7 +2,7 @@
 
 **Install it from the Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
 
-**Version:** 1.12.0
+**Version:** 1.12.1
 
 **Hand your whole army, or just a few units, to the AI and watch it win, walled sieges included.**
 
@@ -39,7 +39,7 @@ Whole army given to the AI, same campaign save, maximum speed:
 - **Walled siege** (1.8.0, 6 armies: Nagash, Empire, Dwarfs, Khorne, Bretonnia, Lizardmen): 20 victories out of 20, 307 of 334 units kept. On the Empire siege, AI General 3 alone: no victory after 15 minutes.
 - **Field battle** (1.2.0, 5 armies against a mixed army): 5 victories out of 5, 82 of 85 units kept.
 - **Field defence** (your 16 units attacked by 11, 6 runs): 6 victories out of 6, 358 s on average, 78 of 96 units kept. AI General 3 alone: 857 s and 1 unit of 16 left.
-Results vary from one run to the next: each change is compared over several runs. Script cost in battle: about 2 ms every 2 seconds.
+Normal difficulty. These enemies: undead, weaker than us. Against living armies of 0.7 to 1.05 times our strength: 27 victories out of 36.
 
 ## Options (Mod Configuration Tool, optional)
 
@@ -82,7 +82,7 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Latest changes
 
-**1.12.0** (2026-12-30): in field battles, your artillery shoots enemy infantry until the first melee.
+**1.12.1** (2026-12-31): artillery aims at infantry first only if the enemy has a giant monster.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

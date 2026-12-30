@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.12.0
+    Auto Combat AI - tactics module                                              version 1.12.1
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.12.0",
+    version = "1.12.1",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,
@@ -43,6 +43,7 @@ aca_tactics = {
                                       -- unit in its range. The game had it shoot the necrosphinx. Bench 29/12, monster army, seeds
                                       -- 0 to 7: 8 won and 62 units kept of 128, 7 and 40 without; 57 to 114 killed before the
                                       -- contact, 0 or 1 without. Halting the army at 270 m to shoot longer: 4 won, 14 kept
+        aim_monster_men = 4,          -- ...only if the enemy has a "_mon_" unit of this many men or fewer (T291, 30/12)
         defence_engage_range = 120,   -- defending: an enemy this close means the fight has come
         defence_help_range = 150,     -- defending: or one of our units fighting this close
         assist_siege_defence = true,  -- also in settlement battles the player defends (T159: units
@@ -1506,12 +1507,22 @@ local function side_fights(friends)
     return false;
 end;
 
+local function single_monster(unit)
+    return string.find(unit_type(unit), "_mon_") ~= nil and try(function() return unit:initial_number_of_men(); end, 99) <= S.aim_monster_men;
+end;
+
 -- T285: each gun shoots the biggest infantry unit it can see and reach, until the first melee; then the AI has it back.
+-- Only against an army with a single monster (T291): the AI spends the whole approach on it. Trolls or ushabti do not count.
 -- shortcut: cannons too, which do more damage to a single monster; choose by gun type if an army of cannons loses by it.
 function T.aim_guns(sus, friends, enemies, alliance, now)
     local state = T.state;
     if not S.aim_infantry or state.aim_over or T.mode ~= "assist" then return; end;
     if side_fights(friends) then state.aim_over = true; return; end;   -- T.holding gives the guns back in this very tick
+    if not state.aim_monster then
+        for j = 1, #enemies do state.aim_monster = state.aim_monster or single_monster(enemies[j]) and unit_id(enemies[j]); end;
+        if not state.aim_monster then return; end;
+        T.log("AIM_ON monster=" .. state.aim_monster);
+    end;
     local seen_by = {};
     local function seen(e)
         if seen_by[e] == nil then

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.1 (2026-12-31)
+**Changed: the artillery rule of 1.12.0 now works only against an army with a giant monster**
+
+- Since 1.12.0, artillery with the AI shot the biggest enemy infantry unit until the first melee. This rule had been measured against an army of undead monsters. Against living armies it cost units.
+- Measured against Skaven, Empire and Orc armies, 30 battles with and 30 without: 26 victories without it instead of 24, and 316 units kept instead of 271. In these battles the game's AI chooses its targets again.
+- Against an army with a giant monster (a unit of 4 or fewer, like a Necrosphinx), nothing changes: 2 battles played again, same results.
+
+**About our figures**
+
+- The figures under "Measured, not promised" come from battles on normal difficulty, against undead armies weaker than ours. Against living armies of 0.7 to 1.05 times our strength, with the mod attacking: 27 victories out of 36. When the enemy is nearly as strong as you, expect to lose some battles.
+
 ## 1.12.0 (2026-12-30)
 **New: the artillery with the AI shoots the enemy infantry first**
 
