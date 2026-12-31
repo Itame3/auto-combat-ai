@@ -1040,6 +1040,7 @@ function auto_combat_ai:add_to_ai(new_sunit, player_assigned, skip_controllable_
 
                 table.insert(self.ai_list, new_sunit);
                 new_sunit.aca_ai_controlled = true;
+                new_sunit.aca_taken_back = nil;
                 was_added_now = true;
 
             end;
@@ -1130,6 +1131,7 @@ end;
 ---@return boolean has_ai_controlled_unit
 ---@return boolean has_only_override_units
 ---@return table<string, boolean> tmp_optimizer
+---@return boolean any_is_selected
 function auto_combat_ai:get_selection_information(selected_ids_table_to_populate)
 
     local all_are_selected, has_player_controlled_unit, has_ai_controlled_unit = true, nil, nil;
@@ -1145,6 +1147,20 @@ function auto_combat_ai:get_selection_information(selected_ids_table_to_populate
         end,
         tmp_optimizer
     );
+
+    --a selected unit that takes no order (it routs) is not "nothing selected": one click would take the whole army back
+    if not any_is_selected then
+        local others = {};
+        aca_util.for_each_unit_in_player_army(function(unit)
+            if not unit:is_controllable() and not is_shattered_or_dead(unit) then others[tostring(unit:unique_ui_id())] = true; end;
+        end);
+        if next(others) then
+            aca_util.for_each_accessible_unit_card(function(uic_card)
+                any_is_selected = any_is_selected or tostring(uic_card:CurrentState()):lower():find("selected") ~= nil;
+            end, others);
+            if any_is_selected then return false, nil, nil, false, tmp_optimizer, true; end;
+        end;
+    end;
 
     --Auto Combat AI: nothing selected means the whole army: one click gives what the AI does not have yet, and once it
     --has everything the next click takes it all back. Units the player keeps by choice (the lord with "all but the
@@ -1197,7 +1213,7 @@ function auto_combat_ai:get_selection_information(selected_ids_table_to_populate
         end;
     end;
 
-    return all_are_selected, has_player_controlled_unit, has_ai_controlled_unit, has_only_override_units, tmp_optimizer;
+    return all_are_selected, has_player_controlled_unit, has_ai_controlled_unit, has_only_override_units, tmp_optimizer, any_is_selected;
     
 end;
 
@@ -1218,9 +1234,11 @@ function auto_combat_ai:toggle_ai_for_selected_units()
           has_player_controlled_unit,
           has_ai_controlled_unit,
           has_only_override_units,
-          tmp_optimizer = self:get_selection_information(selected_ui_ids);
+          tmp_optimizer,
+          any_is_selected = self:get_selection_information(selected_ui_ids);
 
     if #selected_ui_ids == 0 then
+        if self.button_ai and self.update_ai_button_state then self:update_ai_button_state(); end; --a selected unit that routs sends no event: the button was still lit
         return nil; --Note: if you change this, also change the comment at the top of this function
     end;
 
@@ -1229,6 +1247,21 @@ function auto_combat_ai:toggle_ai_for_selected_units()
     --If the button would currently appear to be toggled on ("selected"), this should toggle it off.
     --If the button would currently appear to be toggled off ("active"), this should toggle it on.
     local give_selected_to_ai = not has_ai_controlled_unit and not has_only_override_units;
+
+    --nothing selected, the whole army taken back: the units that rout or rampage too (no card), else they rally under the AI
+    --and the next click gives everything back
+    if not any_is_selected and not give_selected_to_ai then
+        local selected = {};
+        for i = 1, #selected_ui_ids do selected[selected_ui_ids[i]] = true; end;
+        for i = 1, #(self.ai_list or {}) do
+            local su = self.ai_list[i];
+            local ui_id = tostring(su.unit:unique_ui_id());
+            if (su.unit:is_routing() or su.unit:is_rampaging()) and not selected[ui_id] and su.unit:number_of_men_alive() > 0 then
+                su.aca_taken_back = true;   --the rally option does not give it back
+                table.insert(selected_ui_ids, ui_id);
+            end;
+        end;
+    end;
 
     --the whole army given: what arrives later follows it, as with the two other hotkeys. Taken back: as the battle
     --started. A routing unit may have no card here, but it is part of what the player has.
@@ -1387,7 +1420,7 @@ function auto_combat_ai:rout_and_rally_check()
                 local su = self:get_or_create_new_player_su(cur_unit);
 
                 if su then
-                    if not su.aca_ai_controlled and (cur_unit:is_routing() or (config.treat_end_rampage_like_rally and cur_unit:is_rampaging())) and not is_shattered_or_dead(cur_unit, true) then
+                    if not su.aca_ai_controlled and not su.aca_taken_back and (cur_unit:is_routing() or (config.treat_end_rampage_like_rally and cur_unit:is_rampaging())) and not is_shattered_or_dead(cur_unit, true) then
                         self.player_sus_routing_or_rampaging[ui_id] = su; --Note: this only contains rampaging units if the user turned on the option treat_end_rampage_like_rally
                     end;
                 end;
@@ -1817,6 +1850,18 @@ function auto_combat_ai:add_hotkey_listener_for_spectator_camera(remove_prev)
     );
 end;
 
+-- T309 (auto_combat_ai_tactics_order.lua)
+function auto_combat_ai:add_hotkey_listener_for_army_order(remove_prev)
+    aca_util.add_configured_hotkey_listener(remove_prev, "aca_hotkey_for_army_order", config.hotkey_for_army_order, "camera_bookmark_save8",
+        function() aca_order.click(); end);
+end;
+
+-- T310 (auto_combat_ai_tactics_abilities.lua)
+function auto_combat_ai:add_hotkey_listener_for_ai_spells(remove_prev)
+    aca_util.add_configured_hotkey_listener(remove_prev, "aca_hotkey_for_ai_spells", config.hotkey_for_ai_spells, "camera_bookmark_save9",
+        function() aca_abilities.toggle_spells(); end);
+end;
+
 --config must be loaded before any hotkey listeners are added
 ---@param remove_prev boolean set this to true to remove any previous listeners if this is not the first time calling this function
 function auto_combat_ai:add_all_configured_hotkeys(remove_prev)
@@ -1829,6 +1874,8 @@ function auto_combat_ai:add_all_configured_hotkeys(remove_prev)
     self:add_hotkey_listener_to_toggle_ai_for_selection(remove_prev);
     self:add_hotkey_listener_to_override_ai(remove_prev);
     self:add_hotkey_listener_for_spectator_camera(remove_prev);
+    self:add_hotkey_listener_for_army_order(remove_prev);
+    self:add_hotkey_listener_for_ai_spells(remove_prev);
 
 end;
 
@@ -2246,6 +2293,12 @@ function auto_combat_ai:listen_to_mct()
                 elseif option_key == "hotkey_for_spectator_camera" then
                     auto_combat_ai:add_hotkey_listener_for_spectator_camera(true);
 
+                elseif option_key == "hotkey_for_army_order" then
+                    auto_combat_ai:add_hotkey_listener_for_army_order(true);
+
+                elseif option_key == "hotkey_for_ai_spells" then
+                    auto_combat_ai:add_hotkey_listener_for_ai_spells(true);
+
                 elseif option_key == "unit_card_opacity_for_ai"
                     or option_key == "unit_card_opacity_for_overrides"
                     or option_key == "show_ai_icon_on_unit_card"
@@ -2267,7 +2320,7 @@ function auto_combat_ai:listen_to_mct()
 
                 --the tactics and abilities modules keep their own copy of these options
                 if option_key == "option_which_config" or option_key == "army_abilities" or option_key == "ai_spells"
-                    or string.sub(option_key, 1, 8) == "tactics_" then
+                    or option_key == "auto_start_battle" or string.sub(option_key, 1, 8) == "tactics_" then
                     --they give orders to units: not from inside this listener (as for the AI button)
                     bm:callback(aca_util.guarded("aca_tactics_options", function() aca_tactics.options_changed(); end), 0, "aca_tactics_options");
                     bm:callback(aca_util.guarded("aca_abilities_options", function() aca_abilities.options_changed(); end), 0, "aca_abilities_options");

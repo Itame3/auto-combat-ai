@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - army abilities                                              version 1.13.0
+    Auto Combat AI - army abilities                                              version 1.14.0
 
     Our own module (not part of AI General 3). Army abilities are the faction/army powers on the
     right of the battle HUD (hud_battle > army_ability_container > army_ability_parent, one
@@ -297,7 +297,7 @@ local function our_units()
         if T.is_delegated(su) and T.standing(su.unit) then table.insert(delegated, su.unit); end;
     end;
     try(function()
-        local army = bm:get_player_army();
+        local army = T.player_army();
         local units = army:units();
         for i = 1, units:count() do
             local u = units:item(i);
@@ -347,7 +347,7 @@ function A.allowed(all, delegated)
     for i = 1, #delegated do ids[T.unit_id(delegated[i])] = true; end;
     for i = 1, #all do
         local id = T.unit_id(all[i]);
-        if not ids[id] then return false; end;
+        if not ids[id] and not T.not_his(all[i]) then return false; end;
     end;
     return true;
 end;
@@ -359,8 +359,7 @@ end;
 local BUTTON_ID = "aca_button_army_abilities";
 -- The star's colour tells the state; the button itself stays in its plain state (the toggle
 -- template's "selected" frame is bright blue: a player found the button too flashy).
-local ICON_ON = "ui/auto_combat_ai/icon_army_abilities.png";
-local ICON_OFF = "ui/auto_combat_ai/icon_army_abilities_off.png";
+local ICON = "ui/auto_combat_ai/icon_army_abilities";
 
 -- Texts in the game's language (aca_i18n, loaded like AI General's own libraries).
 local function load_i18n()
@@ -380,16 +379,19 @@ local function text(key, fallback)
     if type(t) == "string" and t ~= "" and t ~= key then return t; end;
     return fallback;
 end;
+A.text = text;
 
 function A.refresh_button()
     if not A.button then return; end;
     local on = A.enabled();
+    local no_spells = (A.user_spells or S.ai_spells) == "none";
     pcall(function()
         A.button:SetState("active");
-        A.button:SetImagePath(on and ICON_ON or ICON_OFF, 0);
-        A.button:SetTooltipText(on
+        A.button:SetImagePath(ICON .. (on and "" or "_off") .. (no_spells and "_no_spells" or "") .. ".png", 0);
+        A.button:SetTooltipText((on
             and text("auto_combat_ai_ui_army_abilities_on", "Automatic army abilities: ON (click to cast them yourself)")
-            or text("auto_combat_ai_ui_army_abilities_off", "Automatic army abilities: OFF (click to let Auto Combat AI cast them)"), true);
+            or text("auto_combat_ai_ui_army_abilities_off", "Automatic army abilities: OFF (click to let Auto Combat AI cast them)"))
+            .. (no_spells and "\n" .. text("auto_combat_ai_ui_ai_spells_off", "Spells of the AI's units: OFF") or ""), true);
     end);
 end;
 
@@ -403,25 +405,27 @@ function A.toggle()
 end;
 
 -- Uses AI General's bottom-bar button helper (loaded with its own AI button).
-function A.setup_button()
+function A.order_row_button(id, click)
     -- The helper library sets the plain global battlemod_button_ext (as the main file uses it); in
     -- the game the mods' _G is not the table it lands in (seen: the button never showed in a real
     -- battle while the AI button did), so the plain name is read too.
     local ext = _G.battlemod_button_ext;
     if not ext then ext = try(function() return battlemod_button_ext; end, nil); end;
-    if A.button or not ext then return; end;
+    if not ext then return; end;
     local ok, button = pcall(function()
-        return ext:add_battle_order_button(BUTTON_ID, false, "ui/templates/square_medium_button_toggle");
+        return ext:add_battle_order_button(id, false, "ui/templates/square_medium_button_toggle");
     end);
     if not ok or not button then return; end;
-    A.button = button;
-    A.refresh_button();
     -- in the row of the battle orders, next to the AI button (see aca_battlemod_button_ext.lua)
     if type(ext.aca_place_after_orders) == "function" then pcall(function() ext:aca_place_after_orders(); end); end;
-    core:add_listener("aca_army_abilities_button", "ComponentLClickUp",
-        function(context) return context.string == BUTTON_ID; end,
-        function() A.toggle(); end,
-        true);
+    core:add_listener(id, "ComponentLClickUp", function(context) return context.string == id; end, click, true);
+    return button;
+end;
+
+function A.setup_button()
+    if A.button then return; end;
+    A.button = A.order_row_button(BUTTON_ID, A.toggle);
+    A.refresh_button();
 end;
 
 -- `from`: our unit the strike must run away from (volleys and tornadoes cross their target; without a direction the
@@ -429,7 +433,7 @@ end;
 function A.cast(ability, target_unit, label, from)
     if aca_army_on_unit[ability.key] then return A.cast_on_card(ability, target_unit, label); end;
     local pos = try(function() return target_unit:position(); end, nil);
-    local army = try(function() return bm:get_player_army(); end, nil);
+    local army = try(function() return T.player_army(); end, nil);
     if not pos or not army then return false; end;
     local ok, err = pcall(function()
         if from then
@@ -657,7 +661,7 @@ function A.cast_own(su, key, why, slot, now)
     end);
     if mode ~= "plain" then via = " mode=" .. tostring(mode); end;
     -- the script units of the player's army may have no army field (night7: no fallback was tried)
-    local army = su.army or (not ok and try(function() return bm:get_player_army(); end, nil)) or nil;
+    local army = su.army or (not ok and try(function() return T.player_army(); end, nil)) or nil;
     if not ok and army then
         -- in melee the script unit's own controller was refused ("bad self", night6, 03/12):
         -- a controller of its own for this cast
@@ -731,7 +735,7 @@ function A.cast_own(su, key, why, slot, now)
         end;
         check_body = function()
             if not A.active then release(); return; end;   -- victory, or option off: never left out of the AI
-            if T.duel_on and T.settings.duel_pause and T.duel_on() then
+            if T.paused() then
                 again();
                 return;
             end;
@@ -775,7 +779,12 @@ end;
 function A.limit_spells()
     local off = A.state.spells_off;
     local with_ai = {};
-    if S.ai_spells ~= "all" then
+    local allowed = A.user_spells or S.ai_spells;
+    if allowed ~= A.state.spells_for then   -- the hotkey
+        A.respell();
+        off, A.state.spells_for = A.state.spells_off, allowed;
+    end;
+    if allowed ~= "all" then
         local list = T.delegated_list();
         for i = 1, #list do
             local unit = list[i].unit;
@@ -787,8 +796,8 @@ function A.limit_spells()
                     local owned = A.owned_abilities(unit, id);   -- not only casters: an item can carry a bound spell
                     for k = 1, #owned do
                         local damage = aca_winds_spells[owned[k]];   -- nil: not a spell
-                        if damage == nil and S.ai_spells ~= "no_winds" then damage = aca_bound_spells[owned[k]]; end;
-                        if damage or damage == false and S.ai_spells ~= "no_damage" then table.insert(off[id].keys, owned[k]); end;
+                        if damage == nil and allowed ~= "no_winds" then damage = aca_bound_spells[owned[k]]; end;
+                        if damage or damage == false and allowed ~= "no_damage" then table.insert(off[id].keys, owned[k]); end;
                     end;
                     A.set_spells(id, off[id], true);
                 end;
@@ -801,6 +810,23 @@ function A.limit_spells()
             off[id] = nil;
         end;
     end;
+end;
+
+function A.respell()   -- chosen again at the next tick
+    for id, entry in pairs(A.state.spells_off) do A.set_spells(id, entry, false); end;
+    A.state.spells_off = {};
+end;
+
+-- The hotkey (T310): none of the AI's spells for this battle, or the option's choice again ("all" when the option is "none").
+function A.toggle_spells()
+    if not A.wanted() or not auto_combat_ai:can_use_mod_commands() or auto_combat_ai.current_phase > aca_util.DEPLOYED then return; end;
+    if (A.user_spells or S.ai_spells) == "none" then
+        A.user_spells = S.ai_spells == "none" and "all" or nil;
+    else
+        A.user_spells = S.ai_spells ~= "none" and "none" or nil;
+    end;
+    A.refresh_button();
+    T.log("AI_SPELLS " .. (A.user_spells or S.ai_spells) .. " by the player");
 end;
 
 function A.set_spells(id, entry, disabled)
@@ -823,7 +849,7 @@ function A.tick()
     if A.overrides_line and T.active then T.log(A.overrides_line); A.overrides_line = nil; end;
     A.limit_spells();
     -- a Single Combat! duel stops both armies, army abilities included (T160)
-    if T.duel_on and T.settings and T.settings.duel_pause and T.duel_on() then state.cast_seen, state.cast_charges = {}, {}; return; end;
+    if T.paused() then state.cast_seen, state.cast_charges = {}, {}; return; end;
 
     local all, delegated = our_units();
     if not A.allowed(all, delegated) then state.cast_seen, state.cast_charges = {}, {}; return; end;
@@ -965,13 +991,13 @@ end;
 
 -- The player changed an option during the battle (MCT panel); after the tactics module's options_changed.
 function A.options_changed()
-    local before = S.when;
+    local before, spells = S.when, S.ai_spells;
     A.read_config();
+    if S.ai_spells ~= spells then A.user_spells = nil; end;
     if S.when ~= before then A.user_enabled = nil; end;   -- the newer choice wins over the star button
     if auto_combat_ai.current_phase ~= aca_util.DEPLOYED then A.refresh_button(); return; end;   -- read again at the start of the battle
     if A.active then
-        for id, entry in pairs(A.state.spells_off) do A.set_spells(id, entry, false); end;   -- chosen again at the next tick
-        A.state.spells_off = {};
+        A.respell();
         if not A.wanted() then A.stop("option"); end;
     else
         A.start();

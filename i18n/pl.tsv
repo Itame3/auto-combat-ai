@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Przyzwania pod SI od 
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Włączone czy wyłączone na początku bitwy? (W trakcie bitwy nadal możesz użyć skrótu.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Zbierające się oddziały pod SI od początku	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Włączone czy wyłączone na początku bitwy? (W trakcie bitwy nadal możesz użyć skrótu.)	false
+mct_auto_combat_ai_auto_start_battle_text	Rozpoczynaj bitwę automatycznie	true
+mct_auto_combat_ai_auto_start_battle_tooltip	Gdy cała armia jest pod kontrolą SI, bitwa zaczyna się sama około 8 sekund po pojawieniu się ekranu rozmieszczania, bez kliknięcia. Aby najpierw ustawić oddziały, włącz pauzę lub odbierz SI jeden oddział. Nie działa w trybie wieloosobowym. Domyślnie wyłączone.	true
 mct_auto_combat_ai_spectator_camera_text	Kamera widza	true
 mct_auto_combat_ai_spectator_camera_tooltip	Gdy twoja armia jest pod SI, kamera sama przechodzi od walki do walki. Porusz nią, a jest twoja: następne ujęcie pojawi się, gdy nie dotkniesz jej przez 15 sekund. Skrót włącza ją lub wyłącza w trakcie bitwy.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Skrót: zaznaczenie do SI	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Skrót: przejmij dowodzenie	true
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Tymczasowo odbiera zaznaczone oddziały Auto Combat AI, abyś mógł wydać im rozkazy.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Skrót: kamera widza	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Włącza lub wyłącza kamerę, która sama podąża za walkami, w każdej bitwie.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Skrót: rozkaz dla armii	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Zmienia rozkaz oddziałów pod kontrolą SI: atakuj, podążaj za moim lordem, trzymaj pozycję. Tak samo jak przycisk obok przycisku SI. Brak domyślnego klawisza: przypisz go do „Save Camera 9” w sterowaniu gry albo wybierz tutaj.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Skrót: zaklęcia SI	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Wyłącza wszystkie zaklęcia oddziałów pod kontrolą SI albo przywraca je na czas tej bitwy (opcja „Zaklęcia rzucane przez SI” się nie zmienia). Niebieski pasek na przycisku z gwiazdą oznacza, że są wyłączone. Brak domyślnego klawisza: przypisz go do „Save Camera 10” w sterowaniu gry albo wybierz tutaj.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Sekundy przejęcia dowodzenia	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	Ile Auto Combat AI czeka po skrócie, zanim sprawdzi, czy oddziały są bezczynne. To czas na wydanie rozkazu.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Sekundy bezczynności przed oddaniem dowodzenia	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Tylko asystent	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Sam wybierasz, które oddziały dostaje SI (przycisk na dolnym pasku lub skróty); Auto Combat AI pomaga tym oddziałom. Zdolności armii tylko wtedy, gdy cała armia jest pod SI.	true
 auto_combat_ai_ui_army_abilities_on	Automatyczne zdolności armii: WŁĄCZONE (kliknij, aby używać ich samemu)	true
 auto_combat_ai_ui_army_abilities_off	Automatyczne zdolności armii: WYŁĄCZONE (kliknij, aby Auto Combat AI ich używało)	true
+auto_combat_ai_ui_ai_spells_off	Zaklęcia oddziałów SI: WYŁĄCZONE	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: oddaj zaznaczone oddziały SI albo je odbierz; bez zaznaczenia całą armię. (Gwiazdka obok przełącza tylko zdolności armii.)	true
+auto_combat_ai_ui_order_attack	Rozkaz dla armii: ATAKUJ. SI walczy po swojemu (kliknij, aby zmienić rozkaz)	true
+auto_combat_ai_ui_order_lord	Rozkaz dla armii: PODĄŻAJ ZA MOIM LORDEM. Oddziały SI trzymają się lorda, którego zachowałeś, idą razem z nim i walczą z tym, co się zbliży (kliknij, aby zmienić rozkaz)	true
+auto_combat_ai_ui_order_hold	Rozkaz dla armii: TRZYMAJ POZYCJĘ. Oddziały SI zostają w tym miejscu (w obronie: na linii wybranej przez SI) i walczą z tym, co się zbliży; nie idą do wroga (kliknij, aby zmienić rozkaz)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI jest wyłączony w tej bitwie: AI General 3, AI Army Control, Ars Tactica 2 lub AI Generalissimus również jest włączony. Oba mody sterowałyby tymi samymi oddziałami. Odznacz jeden z nich w launcherze (menedżer modów).	true
 auto_combat_ai_ui_thumbs_up	Twoja ostatnia bitwa została wygrana pod dowództwem Auto Combat AI! Jeśli podoba ci się ten mod, łapka w górę na jego stronie w Warsztacie Steam pomoże innym graczom go znaleźć. Ta wiadomość pojawia się tylko raz.	true

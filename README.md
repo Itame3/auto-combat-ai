@@ -2,7 +2,7 @@
 
 Install it from the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442>
 
-Version 1.13.0, 2026-12-31
+Version 1.14.0, 2027-01-01
 
 **Let the AI control your whole army, or only the units you choose, in Total War: WARHAMMER III battles, and watch it win, walled sieges included.**
 
@@ -18,10 +18,13 @@ Yes. **Auto Combat AI** gives your whole army, or only the units you select, to 
 Yes. Choose to fight the battle, give your army to the AI and watch. The option "Spectator camera" moves the camera from fight to fight by itself. The result comes from the real battle, with your units and the terrain, so it can differ from auto resolve, for better or worse.
 
 ### Is AI General 3 still updated? What can I use instead?
-Its author writes on its Workshop page that they no longer update it, that it likely still works, and that other modders may pick it up. Auto Combat AI is based on it and is updated: version 1.13.0, 2026-12-31. It keeps the same button and hotkeys and adds an attack plan, orders for idle units, automatic army abilities and walled sieges. Enable only one of the two.
+Its author writes on its Workshop page that they no longer update it, that it likely still works, and that other modders may pick it up. Auto Combat AI is based on it and is updated: version 1.14.0, 2027-01-01. It keeps the same button and hotkeys and adds an attack plan, orders for idle units, automatic army abilities and walled sieges. Enable only one of the two.
 
 ### Can the AI win a walled siege for me?
 With no overhaul mod: 20 walled sieges won out of 20 on version 1.8.0, with 6 different armies. With the SFO overhaul: 1 won out of 7, so lead those yourself.
+
+### Can I play my lord myself, in third person too, while the AI leads the rest of the army?
+Yes. Keep your lord (the Semi-automatic preset does it, or select him and click the AI button) and give the other units to the AI. Since 1.14.0 a button beside the AI button also tells them to follow your lord: they stay around him, move with him and fight what comes near. "Hold here" and "Attack" are the other two orders. With a third person mod (Derpy's Third-Person Battles), one test battle with both loaded had no error; I have not tested the view itself. That view hides the interface, the order button too: choose the order before you enter it.
 
 ### Which battles should I lead myself?
 Walled sieges with SFO, and field battles against two enemy armies that are together stronger than yours: 0 won out of 8. Against living armies of 0.7 to 1.05 times my strength, the AI won 27 battles out of 36.
@@ -47,7 +50,8 @@ No. It is online and updated. Steam puts a hidden "removed from the community" s
 - **Army abilities**: the game's AI never casts them; Auto Combat AI casts nearly all of them: strikes where they spare your troops, buffs and heals on your units. On/off button next to the AI button.
 - **Settlement defence**: your supplies buy towers and barricades during the deployment and the battle, and your units hold their positions until the enemy reaches them. Needs three quarters of your army with the AI.
 - **Lords and heroes**: a badly wounded lord or hero fighting away from the army is called back to it; one left out of a nearby melee joins it. Their charge and speed boosts are used about 60 m before contact. Spells, heals and fight boosts are left to the game's AI; an option limits its spells (1.7.0).
-- **After victory**: the AI hunts down the routing enemies (improved in 1.13.0).
+- **After victory**: the AI hunts down the routing enemies.
+- **Army order**: one button: attack, follow my lord (you play him yourself), hold here.
 
 ## Compared with AI General 3
 | Feature | AI General 3 | Auto Combat AI |
@@ -78,7 +82,6 @@ Normal difficulty. These enemies: undead, weaker than us. Against living armies 
 - Safe to add to or remove from a running campaign (no campaign script).
 - Unit and faction mods: expected to work (units are read from the game).
 - **Tested with SFO and Radious**: field battle won with each; walled siege won with Radious (1 of 1), with SFO 1 of 7: with SFO, lead walled siege attacks yourself.
-- **Also tested with** AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul (6 wins out of 6).
 
 ## Known issues
 - Two enemy armies stronger than yours in the same field battle: 0 victories out of 8 in our tests.
@@ -105,7 +108,7 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Latest changes
 
-**1.13.0** (2026-12-31): after victory, the AI kills more of the routing enemies.
+**1.14.0** (2027-01-01): army order button, hotkey for the AI's spells, optional automatic start.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

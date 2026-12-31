@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Beschwörungen von Be
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Zu Schlachtbeginn an oder aus? (Mit dem Tastenkürzel könnt Ihr es während der Schlacht weiter umschalten.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Sammelnde Einheiten von Beginn an unter KI	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Zu Schlachtbeginn an oder aus? (Mit dem Tastenkürzel könnt Ihr es während der Schlacht weiter umschalten.)	false
+mct_auto_combat_ai_auto_start_battle_text	Schlacht automatisch starten	true
+mct_auto_combat_ai_auto_start_battle_tooltip	Wenn Eure ganze Armee bei der KI ist, beginnt die Schlacht etwa 8 Sekunden nach dem Erscheinen des Aufstellungsbildschirms von selbst, ohne Klick. Um vorher Eure Einheiten aufzustellen, pausiert das Spiel oder nehmt eine Einheit zurück. Nicht im Mehrspielermodus. Standardmäßig aus.	true
 mct_auto_combat_ai_spectator_camera_text	Zuschauerkamera	true
 mct_auto_combat_ai_spectator_camera_tooltip	Ist Eure Armee bei der KI, wandert die Kamera von selbst von Kampf zu Kampf. Bewegt sie, und sie gehört Euch: Die nächste Ansicht kommt, wenn Ihr sie 15 Sekunden lang nicht berührt habt. Ein Tastenkürzel schaltet sie während der Schlacht an oder aus.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Tastenkürzel: Auswahl an die KI	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Tastenkürzel: KI übersteuern	tru
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Nimmt die ausgewählten Einheiten vorübergehend Auto Combat AI weg, damit Ihr ihnen Befehle geben könnt.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Tastenkürzel: Zuschauerkamera	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Schaltet die Kamera, die den Kämpfen von selbst folgt, in jeder Schlacht an oder aus.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Tastenkürzel: Armeebefehl	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Ändert den Befehl für die Einheiten der KI: angreifen, meinem Kommandanten folgen, hier halten. Wie die Schaltfläche neben der KI-Schaltfläche. Keine Standardtaste: Weist „Save Camera 9“ in der Steuerung des Spiels eine zu oder wählt hier eine aus.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Tastenkürzel: Zauber der KI an/aus	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Schaltet alle Zauber der Einheiten der KI für diese Schlacht ab oder wieder an (die Option „Zauber der KI“ bleibt unverändert). Ein blauer Balken auf der Stern-Schaltfläche zeigt, dass sie aus sind. Keine Standardtaste: Weist „Save Camera 10“ in der Steuerung des Spiels eine zu oder wählt hier eine aus.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Sekunden für die Übernahme	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	Wie lange Auto Combat AI nach dem Übernahme-Tastenkürzel wartet, bevor geprüft wird, ob die Einheiten untätig sind. In dieser Zeit gebt Ihr der Einheit Euren Befehl.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Untätige Sekunden bis zum Ende der Übernahme	true
@@ -165,6 +171,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Nur Assistent	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Ihr wählt, welche Einheiten die KI erhält (Schaltfläche in der unteren Leiste oder Tastenkürzel); Auto Combat AI hilft diesen Einheiten. Armeefähigkeiten nur, wenn Eure ganze Armee bei der KI ist.	true
 auto_combat_ai_ui_army_abilities_on	Automatische Armeefähigkeiten: AN (klicken, um sie selbst einzusetzen)	true
 auto_combat_ai_ui_army_abilities_off	Automatische Armeefähigkeiten: AUS (klicken, damit Auto Combat AI sie einsetzt)	true
+auto_combat_ai_ui_ai_spells_off	Zauber der KI-Einheiten: AUS	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: die gewählten Einheiten der KI geben oder zurücknehmen; ohne Auswahl die ganze Armee. (Der Stern daneben schaltet nur die Armeefähigkeiten ein und aus.)	true
+auto_combat_ai_ui_order_attack	Armeebefehl: ANGREIFEN. Die KI kämpft auf ihre Weise (Klick für einen anderen Befehl)	true
+auto_combat_ai_ui_order_lord	Armeebefehl: MEINEM KOMMANDANTEN FOLGEN. Die Einheiten der KI bleiben bei dem Kommandanten, den Ihr behalten habt, ziehen mit ihm und bekämpfen, was näher kommt (Klick für einen anderen Befehl)	true
+auto_combat_ai_ui_order_hold	Armeebefehl: HIER HALTEN. Die Einheiten der KI halten diese Stellung (in der Verteidigung die Linie, die die KI gewählt hat) und bekämpfen, was näher kommt; sie gehen nicht auf den Feind zu (Klick für einen anderen Befehl)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI ist in dieser Schlacht aus: AI General 3, AI Army Control, Ars Tactica 2 oder AI Generalissimus ist ebenfalls aktiviert. Beide Mods würden dieselben Einheiten steuern. Deaktiviert einen der beiden im Launcher (Mod-Manager).	true
 auto_combat_ai_ui_thumbs_up	Eure letzte Schlacht wurde mit Auto Combat AI am Kommando gewonnen! Wenn Euch dieser Mod gefällt, hilft ein Daumen hoch auf seiner Steam-Workshop-Seite anderen Spielern, ihn zu finden. Diese Nachricht erscheint nur einmal.	true

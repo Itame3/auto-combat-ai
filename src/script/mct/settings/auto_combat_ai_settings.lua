@@ -20,7 +20,7 @@ mct_mod:set_description(L("mct_auto_combat_ai_description"));
 -- (Hambango, Decomposed). Our Workshop id is set here once the mod is published.
 mct_mod:set_author("Auto Combat AI (fork of AI General 3: paperpancake / Hambango / Decomposed)");
 -- shown in MCT's panel, so a player can tell which version he has
-if is_function(mct_mod.set_version) then mct_mod:set_version("1.13.0"); end;
+if is_function(mct_mod.set_version) then mct_mod:set_version("1.14.0"); end;
 if is_function(mct_mod.set_main_image) then
     mct_mod:set_main_image("ui/auto_combat_ai/auto_combat_ai.png", 300, 300);
 end;
@@ -163,6 +163,9 @@ start_with_auto_controlled_summons:set_default_value(false);
 local start_with_auto_controlled_rallying = create_local_option("section_init", "start_with_auto_controlled_rallying", "checkbox");
 start_with_auto_controlled_rallying:set_default_value(false);
 
+local auto_start_battle = create_local_option("section_init", "auto_start_battle", "checkbox");
+auto_start_battle:set_default_value(false);
+
 local spectator_camera = create_local_option("section_init", "spectator_camera", "checkbox");
 spectator_camera:set_default_value(false);
 
@@ -199,6 +202,8 @@ treat_end_rampage_like_rally:set_default_value(false);
 local hotkey_to_toggle_ai_for_selection = create_configured_hotkey_dropdown("section_hotkeys", "hotkey_to_toggle_ai_for_selection", 5, true);
 local hotkey_to_override_ai = create_configured_hotkey_dropdown("section_hotkeys", "hotkey_to_override_ai", 6, true);
 local hotkey_for_spectator_camera = create_configured_hotkey_dropdown("section_hotkeys", "hotkey_for_spectator_camera", 7, true);
+local hotkey_for_army_order = create_configured_hotkey_dropdown("section_hotkeys", "hotkey_for_army_order", 8, true);
+local hotkey_for_ai_spells = create_configured_hotkey_dropdown("section_hotkeys", "hotkey_for_ai_spells", 9, true);
 
 local seconds_for_initial_override = create_local_option("section_hotkeys", "seconds_for_initial_override", "slider");
 seconds_for_initial_override:slider_set_min_max(3, 10);

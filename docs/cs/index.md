@@ -4,7 +4,7 @@ lang: "cs"
 title: "Auto Combat AI: automatická bitva a režim diváka, AI velí vaší armádě a vyhrává obléhání (na bázi AI General 3)"
 description: "Nech AI ovládat celou tvou armádu, nebo jen vybrané jednotky, v bitvách Total War: WARHAMMER III a dívej se, jak vyhrává, včetně obléhání s hradbami."
 ---
-# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
 
 [Nainstalovat z Workshopu služby Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,13 @@ Ano. **Auto Combat AI** svěří celou vaši armádu, nebo jen vybrané jednotky
 Ano. Zvolte, že bitvu vybojujete, svěřte armádu AI a dívejte se. Možnost „Divácká kamera“ sama přesouvá kameru od jednoho střetu k druhému. Výsledek vychází ze skutečné bitvy, s vašimi jednotkami a terénem, takže může být lepší i horší než při automatickém rozhodnutí.
 
 ### Je AI General 3 ještě aktualizován? Co použít místo něj?
-Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.13.0). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
+Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.14.0). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
 
 ### Dokáže za mě AI vyhrát obléhání s hradbami?
 Bez overhaul modu: 20 vyhraných obléhání s hradbami z 20 ve verzi 1.8.0, se 6 různými armádami. S overhaulem SFO: 1 vyhrané ze 7, takže tato obléhání veďte sami.
+
+### Mohu hrát za svého šlechtice sám, i z pohledu třetí osoby, zatímco AI vede zbytek armády?
+Ano. Nechte si svého šlechtice (zařídí to poloautomatické nastavení, nebo ho vyberte a klikněte na tlačítko AI) a ostatní jednotky předejte AI. Od verze 1.14.0 jim tlačítko vedle tlačítka AI také nařídí šlechtice následovat: zůstávají kolem něj, jdou s ním a bojují s tím, co se přiblíží. „Držet zde“ a „Útočit“ jsou další dva rozkazy. S modem pro pohled třetí osoby (Derpy's Third-Person Battles) proběhla jedna zkušební bitva s oběma načtenými bez chyby; samotný pohled jsem nezkoušel. Tento pohled skryje rozhraní i tlačítko rozkazu: zvolte rozkaz předem.
 
 ### Které bitvy je lepší vést osobně?
 Obléhání s hradbami s modem SFO a polní bitvy proti dvěma nepřátelským armádám, které jsou dohromady silnější než ta vaše: 0 vyhraných z 8. Proti živým armádám (ne nemrtvým) o síle 0,7- až 1,05násobku síly mé armády vyhrála AI 27 bitev z 36.
@@ -47,9 +50,10 @@ Ne. Je online a aktualizovaný. Steam vkládá do kódu každé stránky Worksho
 - **Konec nečinných jednotek**: jednotka svěřená AI, která stojí nečinně, dostane jeden rozkaz k užitečnému cíli (nejprve nepřátelé, kteří už bojují s vašimi jednotkami, výhodné souboje, několik jednotek na nepřítele), a pak se hned vrátí AI.
 - **Útočný plán**: když útočíte, vaše armáda AI vyrazí na nepřátelskou armádu jako celek (proti mnohem slabší armádě si jednotky volí vlastní souboje) a při střetu linií dostane nové rozkazy.
 - **Schopnosti armády**: AI hry je nikdy nepoužívá; Auto Combat AI použije téměř všechny: údery tam, kde ušetří vaše jednotky, posily a léčení na vaše jednotky. Tlačítko zap./vyp. vedle tlačítka AI.
+- **Rozkaz armádě** (1.14.0): jedno tlačítko pro všechny jednotky AI: útočit, následovat mého šlechtice, držet zde.
 - **Plně automaticky**: žádná jednotka se vám nikdy nevrací; AI může odehrát celou bitvu.
 - **Lordi a hrdinové**: těžce zraněný lord nebo hrdina bojující daleko od armády se k ní stáhne. Kouzla sesílá AI hry.
-- **Po vítězství**: AI pronásleduje prchající nepřátele (vylepšeno v 1.13.0).
+- **Po vítězství**: AI pronásleduje prchající nepřátele.
 
 ## Srovnání s AI General 3
 | Funkce | AI General 3 | Auto Combat AI |
@@ -106,7 +110,7 @@ Pište do diskuze **Bug reports** (hlášení chyb) a uveďte: verzi modu, vaši
 
 ## Poslední změny
 
-**1.13.0** (2026-12-31): po vítězství AI pobije více prchajících nepřátel.
+**1.14.0** (2027-01-01): tlačítko rozkazu armádě, klávesa pro kouzla AI, automatický začátek bitvy.
 
 Celá historie je na kartě Change Notes (poznámky ke změnám).
 

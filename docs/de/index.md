@@ -4,7 +4,7 @@ lang: "de"
 title: "Auto Combat AI: automatische Schlacht & Zuschauermodus, KI steuert Eure Armee, gewinnt Belagerungen (auf Basis von AI General 3)"
 description: "Lasst die KI Eure ganze Armee oder nur gewählte Einheiten in Schlachten von Total War: WARHAMMER III steuern und seht ihr beim Siegen zu, auch bei Belagerungen mit Mauern."
 ---
-# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
 
 [Im Steam Workshop installieren](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,13 @@ Ja. **Auto Combat AI** übergibt deine ganze Armee oder nur die ausgewählten Ei
 Ja. Trag die Schlacht aus, übergib deine Armee der KI und sieh zu. Die Option „Zuschauerkamera“ bewegt die Kamera von selbst von Kampf zu Kampf. Das Ergebnis entsteht in der echten Schlacht, mit deinen Einheiten und dem Gelände; es kann also besser oder schlechter ausfallen als beim automatischen Gefecht.
 
 ### Wird AI General 3 noch aktualisiert? Was kann ich stattdessen nehmen?
-Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.13.0). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
+Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.14.0). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
 
 ### Kann die KI eine Belagerung mit Mauern für mich gewinnen?
 Ohne Overhaul-Mod: 20 von 20 Belagerungen mit Mauern gewonnen, mit Version 1.8.0 und 6 verschiedenen Armeen. Mit dem Overhaul SFO: 1 von 7 gewonnen, führe diese also selbst.
+
+### Kann ich meinen Kommandanten selbst spielen, auch in der dritten Person, während die KI den Rest der Armee führt?
+Ja. Behaltet Euren Kommandanten (die Voreinstellung „Halbautomatisch“ macht das, oder wählt ihn aus und klickt auf die KI-Schaltfläche) und gebt die übrigen Einheiten der KI. Seit 1.14.0 befiehlt eine Schaltfläche neben der KI-Schaltfläche ihnen auch, ihm zu folgen: Sie bleiben bei ihm, ziehen mit ihm und bekämpfen, was näher kommt. „Hier halten“ und „Angreifen“ sind die beiden anderen Befehle. Mit einem Mod für die dritte Person (Derpy's Third-Person Battles) lief eine Testschlacht mit beiden geladen ohne Fehler; die Ansicht selbst habe ich nicht getestet. Diese Ansicht blendet die Oberfläche aus, auch die Befehlsschaltfläche: Wählt den Befehl vorher.
 
 ### Welche Schlachten sollte ich selbst führen?
 Belagerungen mit Mauern unter SFO und Feldschlachten gegen zwei feindliche Armeen, die zusammen stärker sind als deine: 0 von 8 gewonnen. Gegen lebende Armeen mit dem 0,7- bis 1,05-Fachen meiner Stärke hat die KI 27 von 36 Schlachten gewonnen.
@@ -47,9 +50,10 @@ Nein. Sie ist online und wird aktualisiert. Steam versteckt im Code jeder Worksh
 - **Keine untätigen Einheiten mehr**: Eine der KI übergebene Einheit, die untätig herumsteht, erhält einen Befehl zu einem sinnvollen Ziel (zuerst Feinde, die bereits mit Euren Einheiten kämpfen, günstige Paarungen, einige Einheiten pro Feind) und geht dann sofort zurück an die KI.
 - **Angriffsplan**: Wenn Ihr angreift, marschiert Eure KI-Armee geschlossen auf die feindliche Armee zu (gegen eine viel schwächere Armee suchen sich Eure Einheiten stattdessen eigene Kämpfe) und erhält einen neuen Befehl, wenn die Linien aufeinandertreffen.
 - **Armeefähigkeiten**: Die KI des Spiels setzt sie nie ein; Auto Combat AI setzt fast alle ein: Schläge dort, wo sie Eure Truppen verschonen, Stärkungen und Heilungen auf Eure Einheiten. Ein/Aus-Schaltfläche neben der KI-Schaltfläche.
+- **Armeebefehl**: angreifen, meinem Kommandanten folgen, hier halten.
 - **Vollautomatisch**: Keine Einheit wird Euch je zurückgegeben; die KI kann die ganze Schlacht schlagen.
 - **Fürsten und Helden**: Ein schwer verwundeter Fürst oder Held, der abseits der Armee kämpft, zieht sich zu ihr zurück. Zauber wirkt die KI des Spiels.
-- **Nach dem Sieg**: Die KI jagt fliehende Feinde (verbessert in 1.13.0).
+- **Nach dem Sieg**: Die KI jagt fliehende Feinde.
 
 ## Im Vergleich zu AI General 3
 | Funktion | AI General 3 | Auto Combat AI |
@@ -103,7 +107,7 @@ Bitte postet in der Diskussion **Bug reports** und nennt: die Mod-Version, Eure 
 
 ## Neueste Änderungen
 
-**1.13.0** (2026-12-31): Nach dem Sieg tötet die KI mehr fliehende Feinde.
+**1.14.0** (2027-01-01): Schaltfläche für den Armeebefehl, Taste für die Zauber der KI.
 
 ## Danksagung
 Basiert auf [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) von **paperpancake**, der Modder einlädt, es weiterzuführen, und das selbst auf AI General II von **Hambango** und **Decomposed** basiert. Es wird kein Code aus anderen Mods verwendet.

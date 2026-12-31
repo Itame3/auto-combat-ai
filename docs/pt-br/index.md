@@ -4,7 +4,7 @@ lang: "pt-BR"
 title: "Auto Combat AI: batalha automática e modo espectador, a IA controla seu exército e vence cercos (baseado no AI General 3)"
 description: "Deixe a IA controlar todo o seu exército, ou só as unidades que você escolher, nas batalhas de Total War: WARHAMMER III, e veja ela vencer, cercos com muralhas incluídos."
 ---
-# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
 
 [Instalar pela Oficina Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,13 @@ Sim. O **Auto Combat AI** entrega todo o seu exército, ou só as unidades que v
 Sim. Escolha travar a batalha, entregue seu exército à IA e assista. A opção "Câmera de espectador" move a câmera automaticamente de um combate a outro. O resultado vem da batalha de verdade, com as suas unidades e o terreno, então pode ser melhor ou pior que o da batalha automática.
 
 ### O AI General 3 ainda é atualizado? O que posso usar no lugar dele?
-A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.13.0). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
+A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.14.0). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
 
 ### A IA consegue vencer um cerco com muralhas por mim?
 Sem mod de overhaul: 20 cercos com muralhas vencidos de 20 na versão 1.8.0, com 6 exércitos diferentes. Com o overhaul SFO: 1 vencido de 7, então comande esses você mesmo.
+
+### Posso jogar com meu Senhor eu mesmo, também em terceira pessoa, enquanto a IA lidera o resto do exército?
+Sim. Fique com o seu Senhor (a predefinição Semiautomático faz isso, ou selecione-o e clique no botão de IA) e dê as outras unidades à IA. Desde a 1.14.0, um botão ao lado do botão de IA também manda que elas sigam o seu Senhor: ficam ao redor dele, avançam com ele e lutam contra o que se aproximar. "Manter posição aqui" e "Atacar" são as outras duas ordens. Com um mod de terceira pessoa (Derpy's Third-Person Battles), uma batalha de teste com os dois carregados não teve erro; não testei a visão em si. Essa visão esconde a interface, inclusive o botão de ordem: escolha a ordem antes de entrar nela.
 
 ### Quais batalhas é melhor eu mesmo comandar?
 Os cercos com muralhas no SFO e as batalhas em campo aberto contra dois exércitos inimigos que, juntos, são mais fortes que o seu: 0 vencidas de 8. Contra exércitos vivos (não mortos-vivos) com 0,7 a 1,05 vez a minha força, a IA venceu 27 batalhas de 36.
@@ -47,9 +50,10 @@ Não. Ele está no ar e atualizado. A Steam coloca uma frase oculta, "removido d
 - **Chega de unidades paradas**: uma unidade entregue à IA que fica ociosa recebe uma ordem rumo a um alvo útil (primeiro os inimigos que já lutam com suas unidades, bons confrontos, poucas unidades por inimigo) e volta direto para a IA.
 - **Plano de ataque**: quando você ataca, seu exército da IA marcha unido contra o exército inimigo (contra um exército muito mais fraco, suas unidades escolhem as próprias lutas) e recebe novas ordens quando as linhas se encontram.
 - **Habilidades de exército**: a IA do jogo nunca as usa; o Auto Combat AI usa quase todas: ataques onde poupam suas tropas, melhorias e curas nas suas unidades. Botão liga/desliga ao lado do botão de IA.
+- **Ordem ao exército** (1.14.0): um botão para todas as unidades da IA: atacar, seguir meu Senhor, manter posição aqui.
 - **Totalmente automático**: nenhuma unidade é devolvida a você; a IA pode jogar a batalha inteira.
 - **Lordes e heróis**: um lorde ou herói muito ferido, lutando longe do exército, recua até ele. Os feitiços são lançados pela IA do jogo.
-- **Depois da vitória**: a IA persegue os inimigos em debandada (melhorado na 1.13.0).
+- **Depois da vitória**: a IA persegue os inimigos em debandada.
 
 ## Comparado com o AI General 3
 | Recurso | AI General 3 | Auto Combat AI |
@@ -83,7 +87,6 @@ Dificuldade normal. Esses inimigos eram mortos-vivos e mais fracos que nós. Con
 - Seguro para adicionar ou remover de uma campanha em andamento (sem script de campanha).
 - Mods de unidades e facções: devem funcionar (as unidades são lidas do jogo).
 - **Testado com SFO e Radious**: batalhas de campo vencidas com os dois; cerco com muralhas vencido com Radious, com SFO 1 de 7.
-- **Testado com quatro mods de IA**: AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul: 6 batalhas vencidas de 6.
 
 ## Problemas conhecidos
 - Dois exércitos inimigos mais fortes que o seu na mesma batalha de campo: 0 vitórias em 8 nos nossos testes.
@@ -106,7 +109,7 @@ Poste na discussão **Bug reports** com: a versão do mod, sua facção, o tipo 
 
 ## Últimas mudanças
 
-**1.13.0** (2026-12-31): depois da vitória, a IA mata mais inimigos em debandada.
+**1.14.0** (2027-01-01): botão de ordem ao exército, tecla para os feitiços da IA, início automático.
 
 ## Créditos
 Baseado no [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, que convida modders a dar continuidade a ele, por sua vez baseado no AI General II de **Hambango** e **Decomposed**. Nenhum código de outros mods é usado.

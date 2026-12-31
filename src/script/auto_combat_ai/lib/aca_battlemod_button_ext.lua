@@ -219,7 +219,7 @@ end;
     1166 and 1223, ours at 1154 and 1219). Ours then go between the row and them, closer together, or after them
     when there is no room before them. Placed again whenever the bottom bar is laid out again, and every second.
 --]]
-local ACA_BUTTON_IDS = { "aca_button_ai", "aca_button_army_abilities" };
+local ACA_BUTTON_IDS = { "aca_button_army_order", "aca_button_ai", "aca_button_army_abilities" };
 local ACA_ORDER_ROW = { "button_melee", "button_halt", "button_group", "button_guard", "stack_formations", "behaviour_parent", "hud_extension" };
 
 function battlemod_button_ext:aca_place_after_orders()
@@ -248,13 +248,8 @@ function battlemod_button_ext:aca_place_after_orders()
         end;
         if #buttons == 0 then return false; end;
 
-        local margin, width = self.small_button_margin or 10, 0;
-        for i = 1, #buttons do width = width + buttons[i]:Width(); end;
-
         -- room until the small round button at the end of the row (when there is one), or another mod's buttons
-        local limit = nil;
         local holder = find_uicomponent(orders, "button_holder");
-        if holder and holder:Visible() then limit = holder:Position(); end;
         local others = {};
         for i = 0, orders:ChildCount() - 1 do
             local c = UIComponent(orders:Find(i));
@@ -262,17 +257,34 @@ function battlemod_button_ext:aca_place_after_orders()
             if c:Visible() and cx >= right and math.abs(cy - top) <= 8 then table.insert(others, { cx, cx + c:Width() }); end;
         end;
         table.sort(others, function(a, b) return a[1] < b[1]; end);
-        for i = 1, #others do
-            if others[i][1] - right > width then limit = math.min(limit or others[i][1], others[i][1]); break; end;
-            right = math.max(right, others[i][2]);
+
+        local function first_place()
+            local margin, width, free = self.small_button_margin or 10, 0, right;
+            for i = 1, #buttons do width = width + buttons[i]:Width(); end;
+            local limit = holder and holder:Visible() and holder:Position() or nil;
+            for i = 1, #others do
+                if others[i][1] - free > width then limit = math.min(limit or others[i][1], others[i][1]); break; end;
+                free = math.max(free, others[i][2]);
+            end;
+            local x = free + margin;
+            if limit then
+                if limit - x < width + #buttons * margin and #others > 0 then margin = 2; end;
+                -- against the round button, away from withdraw (T240); without the room (another HUD mod),
+                -- over the round button, not left at an old position (T244)
+                x = math.max(x, limit - width - #buttons * margin);
+            end;
+            return x, margin, not limit or limit - free >= width;
         end;
 
-        local x = right + margin;
-        if limit then
-            if limit - x < width + #buttons * margin and #others > 0 then margin = 2; end;
-            -- against the round button, away from withdraw (T240); without the room (another HUD mod),
-            -- over the round button, not left at an old position (T244)
-            x = math.max(x, limit - width - #buttons * margin);
+        local x, margin, room = first_place();
+        if buttons[1]:Id() == ACA_BUTTON_IDS[1] then   -- the army order leaves its place to the other two; its hotkey stays (T309)
+            room = room and not self.aca_no_army_order;   -- no order without our tactics
+            buttons[1]:SetVisible(room);
+            if not room then
+                table.remove(buttons, 1);
+                if #buttons == 0 then return true; end;
+                x, margin = first_place();
+            end;
         end;
 
         for i = 1, #buttons do

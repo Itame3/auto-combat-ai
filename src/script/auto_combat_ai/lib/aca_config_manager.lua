@@ -77,6 +77,7 @@ function aca_config_manager:create_config_table_with_defaults()
         start_with_auto_controlled_rallying = nil,
         start_with_auto_controlled_summons = nil,
         spectator_camera = false,           -- T255
+        auto_start_battle = false,          -- T179
 
         chasing_channel = "current",
         allies_are_expendable = false,
@@ -91,6 +92,8 @@ function aca_config_manager:create_config_table_with_defaults()
 
         hotkey_to_override_ai = true,
         hotkey_for_spectator_camera = true,
+        hotkey_for_army_order = true,
+        hotkey_for_ai_spells = true,
         seconds_for_initial_override = 5,
         seconds_idle_before_override_ends = 2,
 

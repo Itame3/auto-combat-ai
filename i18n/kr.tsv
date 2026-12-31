@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	소환 부대를 처�
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	전투 시작 시 켜짐 또는 꺼짐? (전투 중에도 단축키를 쓸 수 있습니다.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	재집결 부대를 처음부터 AI에게	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	전투 시작 시 켜짐 또는 꺼짐? (전투 중에도 단축키를 쓸 수 있습니다.)	false
+mct_auto_combat_ai_auto_start_battle_text	전투 자동 시작	true
+mct_auto_combat_ai_auto_start_battle_tooltip	군대 전체를 AI에게 맡기면 배치 화면이 나타나고 약 8초 뒤에 클릭 없이 전투가 저절로 시작됩니다. 먼저 부대를 배치하려면 일시 정지하거나 부대 하나를 되찾으십시오. 멀티플레이에서는 작동하지 않습니다. 기본값은 꺼짐입니다.	true
 mct_auto_combat_ai_spectator_camera_text	관전 카메라	true
 mct_auto_combat_ai_spectator_camera_tooltip	군대를 AI에게 맡기면 카메라가 스스로 교전 지점을 옮겨 다닙니다. 카메라를 움직이면 직접 조작할 수 있고, 15초 동안 건드리지 않으면 다음 장면으로 넘어갑니다. 전투 중 단축키로 켜거나 끌 수 있습니다.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	단축키: 선택 부대를 AI에게	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	단축키: 직접 지휘	true
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	선택한 부대를 Auto Combat AI에게서 잠시 되찾아 직접 명령을 내릴 수 있게 합니다.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	단축키: 관전 카메라	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	교전을 스스로 따라가는 카메라를 모든 전투에서 켜거나 끕니다.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	단축키: 군대 명령	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	AI가 맡은 부대의 명령을 바꿉니다: 공격, 내 군주 따라가기, 여기서 버티기. AI 버튼 옆의 버튼과 같습니다. 기본 키가 없습니다: 게임 조작 설정에서 "Save Camera 9"에 키를 지정하거나 여기서 고르십시오.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	단축키: AI 주문 켜기/끄기	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	이번 전투 동안 AI가 맡은 부대의 모든 주문을 끄거나 다시 켭니다("AI가 사용하는 주문" 옵션은 바뀌지 않습니다). 별 버튼의 파란 막대는 주문이 꺼져 있음을 뜻합니다. 기본 키가 없습니다: 게임 조작 설정에서 "Save Camera 10"에 키를 지정하거나 여기서 고르십시오.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	직접 지휘 시간 (초)	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	단축키를 누른 뒤 Auto Combat AI가 부대의 대기 여부를 확인하기 전까지 기다리는 시간입니다. 명령을 내릴 수 있는 시간입니다.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	제어 반환 전 대기 시간 (초)	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	보조만	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	AI가 받을 부대를 내가 고릅니다(하단 바 버튼 또는 단축키). Auto Combat AI는 그 부대를 지원합니다. 군단 능력은 군대 전체가 AI일 때만.	true
 auto_combat_ai_ui_army_abilities_on	자동 군단 능력: 켜짐 (직접 사용하려면 클릭)	true
 auto_combat_ai_ui_army_abilities_off	자동 군단 능력: 꺼짐 (Auto Combat AI가 사용하게 하려면 클릭)	true
+auto_combat_ai_ui_ai_spells_off	AI 부대의 주문: 꺼짐	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: 선택한 부대를 AI에게 맡기거나 되찾습니다. 선택한 부대가 없으면 군대 전체가 대상입니다. (옆의 별은 군단 능력만 켜고 끕니다.)	true
+auto_combat_ai_ui_order_attack	군대 명령: 공격. AI가 스스로 싸웁니다 (클릭하면 다른 명령)	true
+auto_combat_ai_ui_order_lord	군대 명령: 내 군주 따라가기. AI 부대가 직접 조작하는 군주 주위에 머물며 함께 움직이고 다가오는 적과 싸웁니다 (클릭하면 다른 명령)	true
+auto_combat_ai_ui_order_hold	군대 명령: 여기서 버티기. AI 부대가 이 자리(방어전에서는 AI가 고른 전열)를 지키며 다가오는 적과 싸웁니다. 적에게 다가가지는 않습니다 (클릭하면 다른 명령)	true
 auto_combat_ai_ui_other_ai_mod_enabled	이 전투에서 Auto Combat AI가 꺼져 있습니다: AI General 3, AI Army Control, Ars Tactica 2 또는 AI Generalissimus도 활성화되어 있습니다. 두 모드가 같은 부대를 제어하게 됩니다. 런처(모드 관리자)에서 둘 중 하나의 체크를 해제하세요.	true
 auto_combat_ai_ui_thumbs_up	지난 전투는 Auto Combat AI의 지휘로 승리했습니다! 이 모드가 마음에 든다면 Steam 창작마당 페이지에서 추천을 눌러 주세요. 다른 플레이어가 찾는 데 도움이 됩니다. 이 메시지는 한 번만 표시됩니다.	true

@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.13.0
+    Auto Combat AI - tactics module                                              version 1.14.0
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.13.0",
+    version = "1.14.0",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,
@@ -55,6 +55,9 @@ aca_tactics = {
         duel_accept_share = 0.55,     -- player when one of ours has at least this share of the pair
         build_defences = true,        -- settlement defence, army with the AI: towers and barricades in deployment (T161)
         skip_wavering = true,         -- no nudge for a wavering unit (T167)
+        auto_start_battle = false,    -- option auto_start_battle (T179): no click to end the deployment
+        auto_start_ms = 8000,         -- battle time between the start button's appearance and the click
+        auto_start_build_ms = 40000,  -- the same while the defences are still being built
         build_tick_ms = 1000,         -- one purchase per tick
         build_max_slots = 60,
         build_min_share = 0.75,       -- share of the standing army with the AI before supplies are spent
@@ -308,6 +311,12 @@ local function try(fn, fallback)
     local ok, result = pcall(fn);
     if ok then return result; end;
     return fallback;
+end;
+
+-- The player's own army. CA's get_player_army() is the first army of the alliance: an AI ally's one when that ally leads
+-- the battle and the player comes as a reinforcement.
+function T.player_army()
+    return try(function() return bm:get_player_alliance():armies():item(bm:local_army()); end, nil) or bm:get_player_army();
 end;
 
 function T.player_attacks()
@@ -773,7 +782,7 @@ function T.repair_control_later(su)
         -- not after the victory (the chase releases the units: taking one back would steal it from
         -- the chase), nor during a Single Combat! duel (it holds them); tactics turned off meanwhile
         -- (options): still done, nobody else would give the unit back to the AI
-        if auto_combat_ai.current_phase ~= aca_util.DEPLOYED or T.duel_on() then return; end;
+        if auto_combat_ai.current_phase ~= aca_util.DEPLOYED or T.duel_on() or T.paused() then return; end;
         if not standing(unit) or not T.is_delegated(su) then return; end;
         if T.state and (T.state.resting[id] or T.state.held[id]) then return; end;   -- the script holds it again
         if try(function() return unit:is_ai_controlled(); end, true) then return; end;
@@ -962,7 +971,7 @@ function T.nudge(su, enemies, centre, player_alliance, reason, targeted_by, push
     local id = unit_id(unit);
     local now = now_ms();
 
-    local assault = T.state and (S.siege_push or S.siege_gates) and T.is_siege() and T.player_attacks();
+    local assault = T.state and not T.waiting() and (S.siege_push or S.siege_gates) and T.is_siege() and T.player_attacks();
     local open = assault and T.within_reach(unit, enemies);
     if assault and S.siege_gates and not open and (is_large(unit) or T.is_character(unit) or string.sub(class_of(unit), 1, 3) == "art") then
         local shot, last = T.state.last_shot[id], T.state.gate_avoid[id];
@@ -1399,18 +1408,23 @@ end;
 -- army objective (CA's native planner) and control guard
 ---------------------------------------------------------------------------------------------
 
+-- A unit of the army that obeys neither the player nor us (reinforcements left to the game's AI): not one he kept.
+function T.not_his(unit)
+    return try(function() return not unit:is_controllable() and not unit:is_rampaging(); end, false) and true or false;
+end;
+
 -- Share of the standing units of the player's main army that are delegated (not overridden).
 function T.delegated_share(sus)
     local ids = {};
     for i = 1, #sus do ids[unit_id(sus[i].unit)] = true; end;
     local total, inside = 0, 0;
     local ok = pcall(function()
-        local units = bm:get_player_army():units();
+        local units = T.player_army():units();
         for i = 1, units:count() do
             local u = units:item(i);
             if standing(u) then
-                total = total + 1;
-                if ids[unit_id(u)] then inside = inside + 1; end;
+                if ids[unit_id(u)] then total, inside = total + 1, inside + 1;
+                elseif not T.not_his(u) then total = total + 1; end;
             end;
         end;
     end);
@@ -1579,6 +1593,7 @@ end;
 function T.update_objective(sus, now)
     local state = T.state;
     if T.mode ~= "assist" and T.mode ~= "plan" then return; end;
+    if T.waiting() then T.hold_position(sus, now); return; end;
     if T.is_siege() then return; end;
     local attacking = T.player_attacks() or state.defence_attack;   -- T223: a defence turned into an attack
     local wanted = attacking and S.field_objective;
@@ -1648,18 +1663,23 @@ function T.duel_on()
     end, false) and true or false;
 end;
 
+-- Why our orders wait: a cutscene (quest battles: CA's script holds both armies until its end), or a duel.
+function T.paused()
+    if try(function() return bm:is_any_cutscene_running(); end, false) then return "cutscene"; end;
+    return S.duel_pause and T.duel_on() and "duel" or nil;
+end;
+
 -- While a duel or its pause is on: no order at all (guard, nudges, rules). Afterwards the waiting
 -- times start again, so the whole army is not nudged at once when the battle goes on.
 function T.duel_hold(now)
     local state = T.state;
-    if not S.duel_pause then return false; end;
-    local on = T.duel_on();
+    local on = T.paused();
     if on and not state.duel_since then
         state.duel_since = now;
-        state.duels = (state.duels or 0) + 1;
-        T.log("DUEL Single Combat! duel: our orders paused");
+        if on == "duel" then state.duels = (state.duels or 0) + 1; end;
+        T.log(on == "duel" and "DUEL Single Combat! duel: our orders paused" or "CUTSCENE our orders paused");
     elseif not on and state.duel_since then
-        T.log(string.format("DUEL over after %.0fs: our orders again", (now - state.duel_since) / 1000));
+        T.log(string.format("PAUSE over after %.0fs: our orders again", (now - state.duel_since) / 1000));
         if state.wave then state.wave.t = state.wave.t + now - state.duel_since; end;
         state.duel_since = nil;
         state.idle_since, state.player_since, state.anchor, state.melee_since = {}, {}, {}, {};
@@ -1809,7 +1829,7 @@ function T.forces()
     end);
     if not ok or #ours == 0 then
         pcall(function()
-            local list = bm:get_player_army():units();
+            local list = T.player_army():units();
             for i = 1, list:count() do add(list:item(i)); end;
         end);
         local delegated = T.delegated_list();
@@ -1832,15 +1852,16 @@ function T.log_forces()
     local ours, enemy = T.forces();
     local own = {};
     pcall(function()
-        local list = bm:get_player_army():units();
+        local list = T.player_army():units();
         for i = 1, list:count() do table.insert(own, list:item(i)); end;
     end);
     -- T146: the game attaches reinforcing armies to the army they join (num_reinforcement_units);
     -- armies= above 1 in a player's log means other armies on his side that the mod does not read
     local armies = try(function() return bm:get_player_alliance():armies():count(); end, "?");
-    local waiting = try(function() return bm:get_player_army():num_reinforcement_units(); end, "?");
-    T.log(string.format("FORCES ours=%.0f enemy=%.0f ratio=%.2f army=%.0f armies=%s reinforcing=%s", ours, enemy,
-        ours > 0 and enemy / ours or 99, strength_of(own), tostring(armies), tostring(waiting)));
+    local waiting = try(function() return T.player_army():num_reinforcement_units(); end, "?");
+    T.log(string.format("FORCES ours=%.0f enemy=%.0f ratio=%.2f army=%.0f armies=%s reinforcing=%s mine=%s", ours, enemy,
+        ours > 0 and enemy / ours or 99, strength_of(own), tostring(armies), tostring(waiting),
+        tostring(try(function() return bm:local_army(); end, "?"))));
 end;
 
 function T.is_ambush()
@@ -1915,8 +1936,11 @@ function T.defence_attacking(sus)
     return state.defence_attack and (not state.thin_line or enough_delegated(sus, S.objective_hysteresis)) or false;
 end;
 
+-- The player's order (auto_combat_ai_tactics_order.lua, T309): his units stay around his lord or hold their place.
+function T.waiting() return T.order == "lord" or T.order == "hold"; end;
+
 function T.force_attack_plan()
-    if T.mode == "observe" or not (T.player_attacks() or T.defence_attack_now()) then return; end;
+    if T.mode == "observe" or T.waiting() or not (T.player_attacks() or T.defence_attack_now()) then return; end;
     local alliance = try(function() return bm:get_player_alliance(); end, nil);
     if alliance then
         local ok = pcall(function() alliance:force_ai_plan_type_attack(); end);
@@ -2015,6 +2039,7 @@ function T.tick_body()
     T.watch_button(state);
     T.duel_answer(state);
     if T.duel_hold(now) then return; end;
+    if T.order and aca_order.apply() then return; end;
 
     local sus, friends = {}, {};
     local all = T.delegated_list();
@@ -2091,10 +2116,10 @@ function T.tick_body()
         end;
     end;
 
-    if S.siege_wave and T.mode == "assist" then T.siege_wave(sus, enemies, now, player_alliance, targeted_by); end;
-    local assault = S.siege_push and siege and T.mode == "assist" and T.player_attacks();
+    if S.siege_wave and T.mode == "assist" and not T.waiting() then T.siege_wave(sus, enemies, now, player_alliance, targeted_by); end;
+    local assault = S.siege_push and siege and T.mode == "assist" and T.player_attacks() and not T.waiting();
 
-    local defending = not T.player_attacks() and not T.defence_attacking(sus);
+    local defending = T.waiting() or not T.player_attacks() and not T.defence_attacking(sus);
     local idle_after = siege and S.siege_idle_ms or S.field_idle_ms;
     local still_after = siege and S.siege_still_ms or S.field_still_ms;
     local idle, stuck, melee, nudged = 0, 0, 0, 0;
@@ -2245,7 +2270,7 @@ function T.tick_body()
 
     -- Winds of magic of the player's army: a drop between two ticks means spells were cast (by
     -- the game's AI when it has the casters). Logged: does the AI cast the lord's and heroes' spells?
-    local winds = try(function() return bm:get_player_army():winds_of_magic_current(); end, nil);
+    local winds = try(function() return T.player_army():winds_of_magic_current(); end, nil);
     if type(winds) == "number" then
         if state.winds and state.winds - winds >= S.winds_drop_min then
             state.winds_spent = (state.winds_spent or 0) + (state.winds - winds);
@@ -2320,6 +2345,7 @@ local function apply_player_options(e2e_mode)
     if cfg.tactics_in_field ~= nil then S.assist_field = cfg.tactics_in_field and true or false; end;
     if cfg.tactics_in_defence ~= nil then S.assist_defence = cfg.tactics_in_defence and true or false; end;
     if cfg.tactics_build_defences ~= nil then S.build_defences = cfg.tactics_build_defences and true or false; end;
+    if cfg.auto_start_battle ~= nil then S.auto_start_battle = cfg.auto_start_battle and true or false; end;
     if cfg.tactics_spare_own_men ~= nil then S.clear_shot = cfg.tactics_spare_own_men and true or false; end;
     if cfg.tactics_cavalry_cycle ~= nil then S.cycle_charge = cfg.tactics_cavalry_cycle and true or false; end;
     if cfg.tactics_protect_heroes ~= nil then S.protect_heroes = cfg.tactics_protect_heroes and true or false; end;
@@ -2345,22 +2371,30 @@ function T.apply_config()
     T.overrides = T.apply_overrides(_G.auto_combat_ai_e2e_settings);   -- last: test variants win
 end;
 
+-- Units on an order of the script: back to the planner, nobody else would do it.
+function T.release_holds(why)
+    local all = T.delegated_list();
+    for i = 1, #all do
+        local id = unit_id(all[i].unit);
+        local hold = T.state.held[id];
+        if hold and hold.after then pcall(hold.after, why); end;   -- fire at will again (HOLD_FIRE)
+        if hold or T.state.resting[id] then T.back_to_planner(all[i], now_ms()); end;
+    end;
+    if T.state.wave then T.state.wave = false; end;
+end;
+
 -- The player changed an option during the battle (MCT panel): it counts from now on.
 function T.options_changed()
     T.apply_config();
+    if aca_order and auto_combat_ai.current_phase >= aca_util.DEPLOYMENT then aca_order.update(); end;
     if auto_combat_ai.current_phase ~= aca_util.DEPLOYED then return; end;   -- read again at the start of the battle
     local on = T.mode ~= "off" and T.assist_this_battle();   -- field and defence options count too
     if T.active and (not on or T.mode ~= "assist") then   -- the other modes keep no unit on an order
-        local all = T.delegated_list();
-        for i = 1, #all do   -- units on an order of the script: back to the planner, nobody else would do it
-            local id = unit_id(all[i].unit);
-            local hold = T.state.held[id];
-            if hold and hold.after then pcall(hold.after, "option"); end;   -- fire at will again (HOLD_FIRE)
-            if hold or T.state.resting[id] then T.back_to_planner(all[i], now_ms()); end;
-        end;
-        if T.state.wave then T.state.wave = false; end;
+        T.release_holds("option");
     end;
     if T.active and not on then
+        if T.waiting() then aca_order.set("attack", "option"); end;
+        if T.order then aca_order.apply(); end;
         T.clear_objective("option");
         T.stop("option");
     elseif not T.active and on then
@@ -2463,7 +2497,7 @@ function T.set_large_reference()
     if S.large_men_share > 0 then
         local all = {};
         pcall(function()
-            local units = bm:get_player_army():units();
+            local units = T.player_army():units();
             for i = 1, units:count() do table.insert(all, units:item(i)); end;
         end);
         local enemies = T.collect_enemy_units();
@@ -2741,10 +2775,42 @@ function T.build_tick_body()
     end;
 end;
 
+-- Option auto_start_battle (T179): with the whole army with the AI, the battle starts without a click. One unit taken
+-- back, a pause or a cutscene: the wait starts again.
+local START_PROCESS = "aca_auto_start_battle";
+function T.auto_start_tick(a)
+    local function button(...)
+        local uic = find_uicomponent(core:get_ui_root(), ...);
+        return uic and uic:VisibleFromRoot() and uic:CurrentState() ~= "inactive" and uic or nil;
+    end;
+    local t = now_ms();
+    if t == a.last then a.since = nil; return; end;   -- the game is paused: battle time stands still
+    a.last = t;
+    if not S.auto_start_battle or T.paused() or T.delegated_share(T.delegated_now()) < 1 then a.since = nil; return; end;
+    local start = button("finish_deployment", "deployment_end_sp", "button_battle_start");
+    if not start then
+        a.since = nil;
+        local winds = button("winds_of_magic", "pre_deployment_parent", "button_start_deployment");
+        if winds then winds:SimulateLClick(); end;
+        return;
+    end;
+    a.since = a.since or now_ms();
+    local building = T.build and not T.build.done;
+    if now_ms() - a.since < (building and S.auto_start_build_ms or S.auto_start_ms) then return; end;
+    a.since = nil;   -- a click without effect: again after the same wait
+    T.build_note("AUTO START the battle starts by itself");
+    start:SimulateLClick();
+end;
+
 bm:register_phase_change_callback("Deployment", function()
     T.build, T.build_notes = nil, nil;   -- nothing left from an earlier battle
     T.begun, T.state = nil, nil;
     T.apply_config();
+    if not T.multiplayer_off() then
+        local a = {};
+        bm:remove_real_callback(START_PROCESS);
+        bm:repeat_real_callback(function() try(function() T.auto_start_tick(a); end); end, 1000, START_PROCESS);
+    end;
     if T.mode ~= "assist" or not S.build_defences or T.multiplayer_off() then return; end;
     if T.player_attacks() or not T.is_siege() then return; end;
     T.build = { bought = 0 };
@@ -2752,6 +2818,7 @@ bm:register_phase_change_callback("Deployment", function()
     bm:repeat_callback(function() T.build_tick(); end, S.build_tick_ms, BUILD_PROCESS);
 end);
 bm:register_phase_change_callback("Deployed", function()
+    bm:remove_real_callback(START_PROCESS);
     local b = T.build;
     if not b then return; end;
     T.build_confirm(b);

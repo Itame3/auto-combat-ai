@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.14.0 (2027-01-01)
+**New: tell the AI's army what to do**
+
+- A new button before the AI button gives one order to all the units the AI has: Attack (every battle starts with it, as before), Follow my lord, Hold here. Click it to change.
+- Follow my lord: the AI's units stay around the lord you kept, move with him and fight what comes near. Made for players who lead their lord themselves. It needs you to play him: with the lord standing still behind the line, my army lost 3 defences of 3 with this order against an army 1.3 times stronger (it won 1 of 3 without it).
+- Hold here: they keep their place and fight what comes near. They do not go to the enemy, so this order alone does not end a battle. In a defence, the AI keeps the line it has chosen. When you attack in the field, waiting has a price: one of my test battles, won without the order, was lost after a minute of waiting.
+- If your lord dies, or if you give him to the AI, the army attacks again.
+
+**New: two hotkeys**
+
+- One changes the army order, the other takes all their spells from the AI's units, or gives them back, for this battle (a blue bar on the star button shows it).
+- Neither has a key by default: give one to "Save Camera 9" and "Save Camera 10" in the game's controls, or choose one in the mod's options.
+
+**New option: start the battle automatically** (off by default)
+
+- With your whole army with the AI, the battle starts by itself about 8 seconds after the deployment screen appears (40 seconds at most while your defences are being built), no click needed. A pause starts the wait again; a unit you take back stops it.
+
+**Fixed**
+
+- When an AI ally leads the battle and your army comes as a reinforcement, the tactics now use your army, not the ally's.
+- AI button: with only a routing unit selected, it no longer takes the whole army back. Your whole army taken back now includes the routing units.
+- Units you cannot command (reinforcements left to the game's AI) no longer stop the attack plan and the army abilities.
+- Quest battles: no order during a cutscene.
+
 ## 1.13.0 (2026-12-31)
 **Changed: after victory, the AI hunts down more of the routing enemies**
 

@@ -38,6 +38,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Start with auto-contr
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Would you like it on or off at the beginning of the battle? (You can still use the hotkey during the battle to turn it on or off.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Start with auto-controlled rallying	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Would you like it on or off at the beginning of the battle? (You can still use the hotkey during the battle to turn it on or off.)	false
+mct_auto_combat_ai_auto_start_battle_text	Start the battle automatically	true
+mct_auto_combat_ai_auto_start_battle_tooltip	With your whole army with the AI, the battle starts by itself about 8 seconds after the deployment screen appears, with no click. To place your units first, pause or take one unit back. Not in multiplayer. Off by default.	true
 mct_auto_combat_ai_spectator_camera_text	Spectator camera	true
 mct_auto_combat_ai_spectator_camera_tooltip	When your army is with the AI, the camera goes from fight to fight by itself. Move it and it is yours: the next view comes once you have left it alone for 15 seconds. A hotkey turns it on or off during the battle.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Hotkey for Set AI Selection	false
@@ -54,6 +56,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Hotkey to override the AI	true
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	This new hotkey will temporarily remove the selected units from Auto Combat AI so that you can give it orders	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Hotkey: spectator camera	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Turns the camera that follows the fights by itself on or off, in any battle.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Hotkey: army order	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Changes the order of the units the AI has: attack, follow my lord, hold here. The same as the button beside the AI button. This key has no default: give "Save Camera 9" one in the game's controls, or choose one here.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Hotkey: AI spells on/off	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Switches off every spell of the units the AI has, or gives them back, for this battle (the option "Spells cast by the AI" does not change). A blue bar on the star button shows that they are off. No default key: give "Save Camera 10" one in the game's controls, or choose one here.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Seconds for initial override	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	How long after you press the override hotkey should Auto Combat AI wait before checking to see if the units are idle? This is the time you use to give an order to a unit after pressing the override hotkey. 	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Seconds idle before override ends	true
@@ -180,6 +186,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Assistant only	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	You choose which units the AI gets (bottom-bar button or hotkeys); Auto Combat AI helps those units. Army abilities only when your whole army is with the AI.	true
 auto_combat_ai_ui_army_abilities_on	Automatic army abilities: ON (click to cast them yourself)	true
 auto_combat_ai_ui_army_abilities_off	Automatic army abilities: OFF (click to let Auto Combat AI cast them)	true
+auto_combat_ai_ui_ai_spells_off	Spells of the AI's units: OFF	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: give the selected units to the AI, or take them back; with nothing selected, the whole army. (The star next to it only switches the army abilities.)	true
+auto_combat_ai_ui_order_attack	Army order: ATTACK. The AI fights its own way (click for another order)	true
+auto_combat_ai_ui_order_lord	Army order: FOLLOW MY LORD. The AI's units stay around the lord you kept, move with him and fight what comes near (click for another order)	true
+auto_combat_ai_ui_order_hold	Army order: HOLD HERE. The AI's units keep this place (in a defence, the line the AI has chosen) and fight what comes near; they do not go to the enemy (click for another order)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI is off in this battle: AI General 3, AI Army Control, Ars Tactica 2 or AI Generalissimus is enabled too. Both mods would control the same units. Untick one of them in the launcher (mod manager).	true
 auto_combat_ai_ui_thumbs_up	Your last battle was won with Auto Combat AI in command! If you like this mod, a thumbs-up on its Steam Workshop page helps other players find it. This message appears only once.	true

@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Vyvolané jednotky po
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Zapnuto nebo vypnuto na začátku bitvy? (Zkratku můžete během bitvy dál používat.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Shromážděné jednotky pod AI od začátku	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Zapnuto nebo vypnuto na začátku bitvy? (Zkratku můžete během bitvy dál používat.)	false
+mct_auto_combat_ai_auto_start_battle_text	Spustit bitvu automaticky	true
+mct_auto_combat_ai_auto_start_battle_tooltip	Když je celá vaše armáda pod velením AI, bitva začne sama asi 8 sekund po zobrazení obrazovky rozmístění, bez kliknutí. Chcete-li nejdřív rozmístit jednotky, pozastavte hru nebo si jednu jednotku vezměte zpět. Ne ve hře více hráčů. Ve výchozím nastavení vypnuto.	true
 mct_auto_combat_ai_spectator_camera_text	Divácká kamera	true
 mct_auto_combat_ai_spectator_camera_tooltip	Když je vaše armáda pod AI, kamera sama přechází od boje k boji. Pohněte jí a je vaše: další záběr přijde, až se jí 15 sekund nedotknete. Zkratka ji během bitvy zapne nebo vypne.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Zkratka: výběr pro AI	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Zkratka: převzít velení	true
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Dočasně odebere vybrané jednotky Auto Combat AI, abyste jim mohli dávat rozkazy.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Zkratka: divácká kamera	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Zapne nebo vypne kameru, která sama sleduje boje, v jakékoli bitvě.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Klávesová zkratka: rozkaz armádě	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Mění rozkaz jednotek pod velením AI: útočit, následovat mého šlechtice, držet zde. Stejné jako tlačítko vedle tlačítka AI. Bez výchozí klávesy: přiřaďte ji k „Save Camera 9“ v ovládání hry, nebo ji zvolte zde.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Klávesová zkratka: kouzla AI	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Pro tuto bitvu vypne všechna kouzla jednotek pod velením AI, nebo jí je vrátí (možnost „Kouzla sesílaná AI“ se nemění). Modrý pruh na tlačítku s hvězdou ukazuje, že jsou vypnutá. Bez výchozí klávesy: přiřaďte ji k „Save Camera 10“ v ovládání hry, nebo ji zvolte zde.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Sekundy převzetí velení	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	Jak dlouho Auto Combat AI po zkratce čeká, než zkontroluje, zda jsou jednotky nečinné. To je čas na váš rozkaz.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Sekundy nečinnosti před vrácením velení	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Jen asistent	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Sami volíte, které jednotky AI dostane (tlačítko na spodní liště nebo zkratky); Auto Combat AI těmto jednotkám pomáhá. Schopnosti armády jen tehdy, když je celá armáda pod AI.	true
 auto_combat_ai_ui_army_abilities_on	Automatické schopnosti armády: ZAPNUTO (kliknutím je budete používat sami)	true
 auto_combat_ai_ui_army_abilities_off	Automatické schopnosti armády: VYPNUTO (kliknutím je bude používat Auto Combat AI)	true
+auto_combat_ai_ui_ai_spells_off	Kouzla jednotek AI: VYPNUTO	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: předat vybrané jednotky AI, nebo je vzít zpět; bez výběru celou armádu. (Hvězda vedle jen zapíná a vypíná schopnosti armády.)	true
+auto_combat_ai_ui_order_attack	Rozkaz armádě: ÚTOČIT. AI bojuje po svém (kliknutím změníte rozkaz)	true
+auto_combat_ai_ui_order_lord	Rozkaz armádě: NÁSLEDOVAT MÉHO ŠLECHTICE. Jednotky AI zůstávají kolem šlechtice, kterého jste si nechali, jdou s ním a bojují s tím, co se přiblíží (kliknutím změníte rozkaz)	true
+auto_combat_ai_ui_order_hold	Rozkaz armádě: DRŽET ZDE. Jednotky AI drží toto místo (v obraně linii, kterou si AI zvolila) a bojují s tím, co se přiblíží; k nepříteli nejdou (kliknutím změníte rozkaz)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI je v této bitvě vypnutý: zapnutý je také AI General 3, AI Army Control, Ars Tactica 2 nebo AI Generalissimus. Oba mody by ovládaly stejné jednotky. Jeden z nich vypněte v launcheru (správce modů).	true
 auto_combat_ai_ui_thumbs_up	Tvoje poslední bitva byla vyhrána pod velením Auto Combat AI! Pokud se vám tento mod líbí, palec nahoru na jeho stránce ve Workshopu služby Steam pomůže ostatním hráčům ho najít. Tato zpráva se zobrazí jen jednou.	true

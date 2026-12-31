@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Призванные 
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Включено или выключено в начале битвы? (Клавишей можно переключать и во время битвы.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Собравшиеся отряды под ИИ с начала	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Включено или выключено в начале битвы? (Клавишей можно переключать и во время битвы.)	false
+mct_auto_combat_ai_auto_start_battle_text	Начинать битву автоматически	true
+mct_auto_combat_ai_auto_start_battle_tooltip	Когда вся армия передана ИИ, битва начинается сама примерно через 8 секунд после появления экрана расстановки, без щелчка. Чтобы сначала расставить отряды, поставьте паузу или заберите один отряд себе. Не работает в сетевой игре. По умолчанию выключено.	true
 mct_auto_combat_ai_spectator_camera_text	Камера зрителя	true
 mct_auto_combat_ai_spectator_camera_tooltip	Когда ваша армия под управлением ИИ, камера сама переходит от схватки к схватке. Подвиньте её, и она ваша: следующий вид появится, когда вы не трогали её 15 секунд. Клавиша включает и выключает её во время битвы.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Клавиша: выбранные к ИИ	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Клавиша: перехвати
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Временно забирает выбранные отряды у Auto Combat AI, чтобы вы могли отдать им приказы.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Клавиша: камера зрителя	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Включает и выключает камеру, которая сама следит за схватками, в любой битве.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Горячая клавиша: приказ армии	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Меняет приказ отрядов под управлением ИИ: атаковать, следовать за моим лордом, держаться здесь. То же, что кнопка рядом с кнопкой ИИ. Клавиши по умолчанию нет: назначьте её для «Save Camera 9» в управлении игры или выберите здесь.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Горячая клавиша: заклинания ИИ	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Отключает все заклинания отрядов под управлением ИИ или возвращает их на время этой битвы (настройка «Заклинания, применяемые ИИ» не меняется). Синяя полоса на кнопке со звездой показывает, что они отключены. Клавиши по умолчанию нет: назначьте её для «Save Camera 10» в управлении игры или выберите здесь.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Секунды перехвата управления	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	Сколько Auto Combat AI ждёт после клавиши перехвата, прежде чем проверить, бездействуют ли отряды. Это время на ваш приказ.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Секунды бездействия до возврата управления	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Только помощник	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Вы сами выбираете, какие отряды получает ИИ (кнопка на нижней панели или клавиши); Auto Combat AI помогает этим отрядам. Способности армии только когда вся армия у ИИ.	true
 auto_combat_ai_ui_army_abilities_on	Автоматические способности армии: ВКЛ. (щёлкните, чтобы применять их самим)	true
 auto_combat_ai_ui_army_abilities_off	Автоматические способности армии: ВЫКЛ. (щёлкните, чтобы их применял Auto Combat AI)	true
+auto_combat_ai_ui_ai_spells_off	Заклинания отрядов ИИ: ВЫКЛ.	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: передать выбранные отряды ИИ или забрать их; если ничего не выбрано, всю армию. (Звезда рядом только включает и выключает способности армии.)	true
+auto_combat_ai_ui_order_attack	Приказ армии: АТАКОВАТЬ. ИИ сражается по-своему (щёлкните, чтобы сменить приказ)	true
+auto_combat_ai_ui_order_lord	Приказ армии: СЛЕДОВАТЬ ЗА МОИМ ЛОРДОМ. Отряды ИИ держатся рядом с лордом, которого вы оставили себе, идут вместе с ним и сражаются с теми, кто подойдёт (щёлкните, чтобы сменить приказ)	true
+auto_combat_ai_ui_order_hold	Приказ армии: ДЕРЖАТЬСЯ ЗДЕСЬ. Отряды ИИ удерживают это место (в обороне: линию, которую выбрал ИИ) и сражаются с теми, кто подойдёт; к врагу они не идут (щёлкните, чтобы сменить приказ)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI отключён в этой битве: также включён AI General 3, AI Army Control, Ars Tactica 2 или AI Generalissimus. Оба мода управляли бы одними и теми же отрядами. Отключите один из них в лаунчере (менеджере модов).	true
 auto_combat_ai_ui_thumbs_up	Ваша последняя битва выиграна под командованием Auto Combat AI! Если мод вам нравится, оценка «палец вверх» на его странице в Мастерской Steam поможет другим игрокам его найти. Это сообщение появляется только один раз.	true

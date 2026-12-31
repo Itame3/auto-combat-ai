@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	召喚單位開局即
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	戰鬥開始時開啟還是關閉？（戰鬥中仍可使用快速鍵。）	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	重整單位開局即交給AI	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	戰鬥開始時開啟還是關閉？（戰鬥中仍可使用快速鍵。）	false
+mct_auto_combat_ai_auto_start_battle_text	自動開始戰鬥	true
+mct_auto_combat_ai_auto_start_battle_tooltip	整支軍隊都交給AI時，部署畫面出現約8秒後戰鬥會自動開始，無需點擊。如果想先布置單位，請暫停遊戲或收回一支單位。多人遊戲中無效。預設關閉。	true
 mct_auto_combat_ai_spectator_camera_text	觀戰鏡頭	true
 mct_auto_combat_ai_spectator_camera_tooltip	軍隊交給AI後，鏡頭會自動在各處交戰之間切換。移動鏡頭即可自己操作：15秒不碰它，才會切到下一個畫面。戰鬥中可用快速鍵開啟或關閉。	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	快速鍵：所選單位交給AI	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	快速鍵：手動接管	true
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	暫時從Auto Combat AI收回所選單位，以便你向它們下達命令。	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	快速鍵：觀戰鏡頭	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	在任何戰鬥中，開啟或關閉自動跟隨交戰的鏡頭。	true
+mct_auto_combat_ai_hotkey_for_army_order_text	快捷鍵：軍隊命令	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	更改AI所控制單位的命令：進攻、跟隨我的領主、堅守此地。與AI按鈕旁邊的按鈕作用相同。沒有預設按鍵：請在遊戲的按鍵設定中為「Save Camera 9」指定按鍵，或在此選擇。	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	快捷鍵：AI法術開關	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	在本場戰鬥中關閉AI所控制單位的全部法術，或重新開啟（「AI施放的法術」選項不變）。星形按鈕上的藍色斜線表示法術已關閉。沒有預設按鍵：請在遊戲的按鍵設定中為「Save Camera 10」指定按鍵，或在此選擇。	true
 mct_auto_combat_ai_seconds_for_initial_override_text	手動接管秒數	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	按下快速鍵後，Auto Combat AI在檢查單位是否閒置前等待的時間。這是你下達命令的時間。	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	交還控制前的閒置秒數	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	僅助手	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	由你選擇交給AI的單位（底列按鈕或快速鍵）；Auto Combat AI協助這些單位。軍隊技能僅在整支軍隊交給AI時使用。	true
 auto_combat_ai_ui_army_abilities_on	自動軍隊技能：開啟（點擊後由你自己使用）	true
 auto_combat_ai_ui_army_abilities_off	自動軍隊技能：關閉（點擊後由Auto Combat AI使用）	true
+auto_combat_ai_ui_ai_spells_off	AI單位的法術：關閉	true
 auto_combat_ai_ui_ai_button	Auto Combat AI：把選中的單位交給AI，或收回；未選中任何單位時，對整支軍隊生效。（旁邊的星形按鈕只切換軍隊技能。）	true
+auto_combat_ai_ui_order_attack	軍隊命令：進攻。AI按自己的方式作戰（點擊切換命令）	true
+auto_combat_ai_ui_order_lord	軍隊命令：跟隨我的領主。AI的單位留在你保留的領主周圍，隨他移動，並與靠近的敵人作戰（點擊切換命令）	true
+auto_combat_ai_ui_order_hold	軍隊命令：堅守此地。AI的單位守住這裡（防守時守住AI自己選擇的陣線），與靠近的敵人作戰，不會主動走向敵人（點擊切換命令）	true
 auto_combat_ai_ui_other_ai_mod_enabled	本場戰鬥中Auto Combat AI已關閉：同時啟用了AI General 3、AI Army Control、Ars Tactica 2或AI Generalissimus。兩個模組會控制相同的單位。請在啟動器（模組管理器）中取消勾選其中一個。	true
 auto_combat_ai_ui_thumbs_up	您的上一場戰鬥在Auto Combat AI的指揮下獲勝！如果你喜歡這個模組，在它的Steam工作坊頁面按個讚，能幫助其他玩家找到它。此訊息只顯示一次。	true

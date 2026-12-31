@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Çağrılanlar başta
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Savaşın başında açık mı kapalı mı? (Savaş sırasında kısayolu yine kullanabilirsin.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Toparlananlar baştan yapay zekâda	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Savaşın başında açık mı kapalı mı? (Savaş sırasında kısayolu yine kullanabilirsin.)	false
+mct_auto_combat_ai_auto_start_battle_text	Savaşı otomatik başlat	true
+mct_auto_combat_ai_auto_start_battle_tooltip	Tüm ordun yapay zekâdayken savaş, konuşlandırma ekranı göründükten yaklaşık 8 saniye sonra hiç tıklamadan kendiliğinden başlar. Önce birliklerini yerleştirmek için oyunu duraklat ya da bir birliği geri al. Çok oyunculuda çalışmaz. Varsayılan olarak kapalı.	true
 mct_auto_combat_ai_spectator_camera_text	İzleyici kamerası	true
 mct_auto_combat_ai_spectator_camera_tooltip	Ordun yapay zekâdayken kamera kendi kendine çatışmadan çatışmaya geçer. Hareket ettirirsen senindir: 15 saniye dokunmazsan sıradaki görüntü gelir. Bir kısayol onu savaş sırasında açar veya kapatır.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Kısayol: seçimi yapay zekâya ver	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Kısayol: kontrolü geri al	true
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Seçili birlikleri geçici olarak Auto Combat AI'den alır, böylece onlara emir verebilirsin.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Kısayol: izleyici kamerası	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Çatışmaları kendi kendine izleyen kamerayı her savaşta açar veya kapatır.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Kısayol: ordu emri	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Yapay zekâdaki birliklerin emrini değiştirir: saldır, lordumu izle, burada kal. Yapay zekâ düğmesinin yanındaki düğmeyle aynıdır. Varsayılan tuşu yoktur: oyunun kontrollerinde "Save Camera 9" için bir tuş ata ya da buradan bir tuş seç.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Kısayol: yapay zekâ büyüleri	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Bu savaş için yapay zekâdaki birliklerin tüm büyülerini kapatır ya da geri verir ("Yapay zekânın yaptığı büyüler" seçeneği değişmez). Yıldız düğmesindeki mavi çubuk kapalı olduklarını gösterir. Varsayılan tuşu yoktur: oyunun kontrollerinde "Save Camera 10" için bir tuş ata ya da buradan bir tuş seç.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Kontrolü geri alma süresi (saniye)	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	Kısayoldan sonra Auto Combat AI'nin birliklerin boşta olup olmadığını kontrol etmeden önce ne kadar bekleyeceği. Emrini vermek için olan süren budur.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Kontrolü bırakmadan önce boşta kalma (saniye)	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Yalnızca asistan	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Yapay zekânın hangi birlikleri alacağını sen seçersin (alt çubuk düğmesi ya da kısayollar); Auto Combat AI bu birliklere yardım eder. Ordu yetenekleri yalnızca tüm ordun yapay zekâdayken.	true
 auto_combat_ai_ui_army_abilities_on	Otomatik ordu yetenekleri: AÇIK (kendin kullanmak için tıkla)	true
 auto_combat_ai_ui_army_abilities_off	Otomatik ordu yetenekleri: KAPALI (Auto Combat AI kullansın diye tıkla)	true
+auto_combat_ai_ui_ai_spells_off	Yapay zekâ birliklerinin büyüleri: KAPALI	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: seçili birlikleri yapay zekâya ver ya da geri al; seçim yoksa tüm orduyu. (Yanındaki yıldız yalnızca ordu yeteneklerini açıp kapatır.)	true
+auto_combat_ai_ui_order_attack	Ordu emri: SALDIR. Yapay zekâ kendi bildiği gibi savaşır (başka emir için tıkla)	true
+auto_combat_ai_ui_order_lord	Ordu emri: LORDUMU İZLE. Yapay zekânın birlikleri kendinde tuttuğun lordun çevresinde kalır, onunla ilerler ve yaklaşanla savaşır (başka emir için tıkla)	true
+auto_combat_ai_ui_order_hold	Ordu emri: BURADA KAL. Yapay zekânın birlikleri bu yeri (savunmada, yapay zekânın seçtiği hattı) tutar ve yaklaşanla savaşır; düşmanın üzerine gitmez (başka emir için tıkla)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI bu savaşta kapalı: AI General 3, AI Army Control, Ars Tactica 2 ya da AI Generalissimus de etkin. İki mod aynı birlikleri kontrol ederdi. Başlatıcıda (mod yöneticisi) birinin işaretini kaldır.	true
 auto_combat_ai_ui_thumbs_up	Son savaşın Auto Combat AI komutasında kazanıldı! Bu modu beğendiysen, Steam Atölyesi sayfasında bir beğeni diğer oyuncuların onu bulmasına yardım eder. Bu mesaj yalnızca bir kez görünür.	true

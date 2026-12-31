@@ -37,6 +37,8 @@ mct_auto_combat_ai_start_with_auto_controlled_summons_text	Evocazioni all'IA fin
 mct_auto_combat_ai_start_with_auto_controlled_summons_tooltip	Attivo o disattivo all'inizio della battaglia? (Puoi sempre usare la scorciatoia durante la battaglia.)	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_text	Unità riorganizzate all'IA fin dall'inizio	false
 mct_auto_combat_ai_start_with_auto_controlled_rallying_tooltip	Attivo o disattivo all'inizio della battaglia? (Puoi sempre usare la scorciatoia durante la battaglia.)	false
+mct_auto_combat_ai_auto_start_battle_text	Avvia la battaglia automaticamente	true
+mct_auto_combat_ai_auto_start_battle_tooltip	Quando tutto il tuo esercito è affidato all'IA, la battaglia inizia da sola circa 8 secondi dopo la comparsa della schermata di schieramento, senza alcun clic. Per disporre prima le tue unità, metti in pausa o riprendi un'unità. Non in multigiocatore. Disattivato per impostazione predefinita.	true
 mct_auto_combat_ai_spectator_camera_text	Telecamera da spettatore	true
 mct_auto_combat_ai_spectator_camera_tooltip	Quando il tuo esercito è affidato all'IA, la telecamera passa da sola da uno scontro all'altro. Muovila ed è tua: la vista successiva arriva quando non la tocchi da 15 secondi. Una scorciatoia la attiva o la disattiva durante la battaglia.	true
 mct_auto_combat_ai_hotkey_for_set_ai_selection_text	Scorciatoia: selezione all'IA	false
@@ -53,6 +55,10 @@ mct_auto_combat_ai_hotkey_to_override_ai_text	Scorciatoia per riprendere il coma
 mct_auto_combat_ai_hotkey_to_override_ai_tooltip	Toglie temporaneamente le unità selezionate ad Auto Combat AI per permetterti di dare loro ordini.	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_text	Scorciatoia: telecamera da spettatore	true
 mct_auto_combat_ai_hotkey_for_spectator_camera_tooltip	Attiva o disattiva la telecamera che segue da sola gli scontri, in qualsiasi battaglia.	true
+mct_auto_combat_ai_hotkey_for_army_order_text	Tasto rapido: ordine all'esercito	true
+mct_auto_combat_ai_hotkey_for_army_order_tooltip	Cambia l'ordine delle unità affidate all'IA: attaccare, seguire il mio lord, tenere qui. Come il pulsante accanto a quello dell'IA. Nessun tasto predefinito: assegnane uno a "Save Camera 9" nei comandi del gioco o scegline uno qui.	true
+mct_auto_combat_ai_hotkey_for_ai_spells_text	Tasto rapido: incantesimi dell'IA	true
+mct_auto_combat_ai_hotkey_for_ai_spells_tooltip	Disattiva tutti gli incantesimi delle unità affidate all'IA, o li ripristina, per questa battaglia (l'opzione "Incantesimi lanciati dall'IA" non cambia). Una barra blu sul pulsante a stella indica che sono disattivati. Nessun tasto predefinito: assegnane uno a "Save Camera 10" nei comandi del gioco o scegline uno qui.	true
 mct_auto_combat_ai_seconds_for_initial_override_text	Secondi di ripresa del comando	true
 mct_auto_combat_ai_seconds_for_initial_override_tooltip	Quanto Auto Combat AI attende dopo la scorciatoia prima di controllare se le unità sono inattive. È il tempo che hai per dare il tuo ordine.	true
 mct_auto_combat_ai_seconds_idle_before_override_ends_text	Secondi di inattività prima di restituire il comando	true
@@ -159,6 +165,10 @@ mct_auto_combat_ai_PRESET_ASSIST_value_text	Solo assistente	true
 mct_auto_combat_ai_PRESET_ASSIST_value_tooltip	Scegli tu quali unità riceve l'IA (pulsante nella barra in basso o scorciatoie); Auto Combat AI aiuta quelle unità. Abilità d'esercito solo quando tutto l'esercito è all'IA.	true
 auto_combat_ai_ui_army_abilities_on	Abilità d'esercito automatiche: ATTIVE (clicca per usarle tu)	true
 auto_combat_ai_ui_army_abilities_off	Abilità d'esercito automatiche: DISATTIVE (clicca perché le usi Auto Combat AI)	true
+auto_combat_ai_ui_ai_spells_off	Incantesimi delle unità dell'IA: DISATTIVATI	true
 auto_combat_ai_ui_ai_button	Auto Combat AI: affida le unità selezionate all'IA, o riprendile; senza selezione, tutto l'esercito. (La stella accanto attiva o disattiva solo le abilità d'esercito.)	true
+auto_combat_ai_ui_order_attack	Ordine all'esercito: ATTACCARE. L'IA combatte a modo suo (clic per un altro ordine)	true
+auto_combat_ai_ui_order_lord	Ordine all'esercito: SEGUIRE IL MIO LORD. Le unità dell'IA restano attorno al lord che hai tenuto, si muovono con lui e combattono ciò che si avvicina (clic per un altro ordine)	true
+auto_combat_ai_ui_order_hold	Ordine all'esercito: TENERE QUI. Le unità dell'IA mantengono questa posizione (in difesa, la linea scelta dall'IA) e combattono ciò che si avvicina; non vanno verso il nemico (clic per un altro ordine)	true
 auto_combat_ai_ui_other_ai_mod_enabled	Auto Combat AI è disattivato in questa battaglia: anche AI General 3, AI Army Control, Ars Tactica 2 o AI Generalissimus è attivo. Entrambe le mod controllerebbero le stesse unità. Deseleziona una delle due nel launcher (gestore mod).	true
 auto_combat_ai_ui_thumbs_up	La tua ultima battaglia è stata vinta con Auto Combat AI al comando! Se questo mod ti piace, un pollice in su nella sua pagina del Workshop di Steam aiuta altri giocatori a trovarlo. Questo messaggio appare una sola volta.	true

@@ -4,7 +4,7 @@ lang: "fr"
 title: "Auto Combat AI : bataille automatique et mode spectateur, l'IA mène votre armée et gagne les sièges (basé sur AI General 3)"
 description: "Laissez l'IA contrôler toute votre armée, ou les unités choisies, dans les batailles de Total War: WARHAMMER III, et regardez-la gagner, sièges avec murs compris."
 ---
-# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
 
 [Installer depuis le Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -22,10 +22,13 @@ Oui. **Auto Combat AI** confie toute votre armée, ou seulement les unités sél
 Oui. Choisissez de livrer la bataille, confiez votre armée à l'IA et regardez. L'option « Caméra de spectateur » déplace seule la caméra d'un combat à l'autre. Le résultat vient de la vraie bataille, avec vos unités et le terrain : il peut donc être meilleur ou moins bon que la résolution automatique.
 
 ### AI General 3 est-il encore mis à jour ? Que prendre à la place ?
-Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.13.0). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
+Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.14.0). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
 
 ### L'IA peut-elle gagner un siège avec murailles à ma place ?
 Sans mod de refonte : 20 sièges avec murailles gagnés sur 20 avec la version 1.8.0 et 6 armées différentes. Avec la refonte SFO : 1 gagné sur 7, menez donc ceux-là vous-même.
+
+### Puis-je jouer mon seigneur moi-même, à la troisième personne aussi, pendant que l'IA mène le reste de l'armée ?
+Oui. Gardez votre seigneur (le préréglage Semi-automatique le fait, ou sélectionnez-le et cliquez sur le bouton IA) et confiez les autres unités à l'IA. Depuis la 1.14.0, un bouton à côté du bouton IA leur dit aussi de suivre votre seigneur : elles restent autour de lui, avancent avec lui et combattent ce qui approche. « Tenir ici » et « Attaquer » sont les deux autres ordres. Avec un mod de vue à la troisième personne (Derpy's Third-Person Battles), une bataille d'essai avec les deux chargés n'a montré aucune erreur ; je n'ai pas testé la vue elle-même. Cette vue cache l'interface, donc aussi le bouton d'ordre : choisissez l'ordre avant d'y entrer.
 
 ### Quelles batailles vaut-il mieux mener soi-même ?
 Les sièges avec murailles sous SFO, et les batailles rangées contre deux armées ennemies qui, ensemble, sont plus fortes que la vôtre : 0 gagnée sur 8. Contre des armées vivantes de 0,7 à 1,05 fois ma force, l'IA a gagné 27 batailles sur 36.
@@ -47,6 +50,7 @@ Non. Il est en ligne et mis à jour. Steam place une phrase cachée « retiré d
 - **Plan d'attaque** : quand vous attaquez, votre armée IA marche d'un seul bloc sur l'armée ennemie et reçoit un nouvel ordre quand les lignes se rencontrent.
 - **Sièges avec murs** (1.8.0) : l'infanterie mène ; tireurs, cavalerie et monstres suivent quand elle est aux murs ; ceux qui n'ont pas de chemin brisent la porte la plus proche ; une unité qui n'avance plus est envoyée jusqu'au combat.
 - **Capacités d'armée** : l'IA du jeu ne les lance jamais ; Auto Combat AI les lance presque toutes : frappes là où elles épargnent vos troupes, soutiens et soins sur vos unités. Bouton marche/arrêt près du bouton IA.
+- **Ordre à l'armée** : attaquer, suivre mon seigneur (vous le jouez vous-même), tenir ici.
 - **Défense des villes** : vos ressources achètent des tours et des barricades, et vos unités tiennent leur position jusqu'à ce que l'ennemi les atteigne. Il faut les trois quarts de l'armée à l'IA. Option « Construire les défenses ».
 - **Seigneurs et héros** : un seigneur ou un héros gravement blessé loin de l'armée est rappelé vers elle. Leurs bonus de charge et de vitesse partent à environ 60 m du contact. Une option limite les sorts de l'IA.
 
@@ -78,7 +82,6 @@ Difficulté normale. Ennemis : morts-vivants plus faibles. Contre des vivants, 0
 - Peut être ajouté à une campagne en cours ou en être retiré (aucun script de campagne).
 - Mods d'unités et de factions : devraient fonctionner (les unités sont lues dans le jeu).
 - **Testé avec SFO et Radious** : une bataille de terrain gagnée avec chacun ; siège avec murs gagné avec Radious (1 sur 1), avec SFO 1 sur 7 : avec SFO, menez vous-même ces sièges.
-- **Testé avec** : AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul (6 victoires sur 6).
 
 ## Problèmes connus
 - Deux armées ennemies plus fortes que la vôtre en bataille de terrain : 0 victoire sur 8 en test.
@@ -104,7 +107,7 @@ Postez dans la discussion **Bug reports** avec : la version du mod, votre factio
 
 ## Derniers changements
 
-**1.13.0** (2026-12-31) : après la victoire, l'IA tue davantage d'ennemis en déroute.
+**1.14.0** (2027-01-01) : bouton d'ordre à l'armée, touche pour les sorts de l'IA, début automatique en option.
 
 ## Crédits
 Basé sur [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, qui invite les moddeurs à le reprendre, lui-même basé sur AI General II de **Hambango** et **Decomposed**. Aucun code d'autres mods n'est utilisé.
