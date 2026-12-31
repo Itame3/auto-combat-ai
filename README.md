@@ -1,13 +1,36 @@
 # Auto Combat AI (Total War: WARHAMMER III)
 
-**Install it from the Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
+Install it from the Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
 
-**Version:** 1.12.1
+Version 1.12.1, 2026-12-31
 
-**Hand your whole army, or just a few units, to the AI and watch it win, walled sieges included.**
+**Let the AI control your whole army, or only the units you choose, in Total War: WARHAMMER III battles, and watch it win, walled sieges included.**
 
-Measured on 1.8.0: 20 walled sieges won out of 20, with 6 different armies (no overhaul mod). If it works for you, a thumbs-up helps other players find it.
-Based on AI General 3, with new battle tactics, automatic army abilities and one-click presets. One subscription, no requirement (MCT optional). Use it as an auto battle (autobattle, autoplay, autopilot, AFK) or as an auto resolve you can actually watch. In-game texts in 13 languages.
+Measured on 1.8.0: 20 walled sieges won out of 20, with 6 armies (no overhaul mod). If it works for you, a thumbs-up helps others find it.
+Based on AI General 3 and still updated, with new battle tactics, automatic army abilities and one-click presets. No requirement (MCT optional). Use it as an auto battle (autobattle, autoplay, autopilot, AFK) or as an auto resolve you can watch. 13 languages.
+
+## Questions players ask
+
+### Is there a mod that lets the AI control my whole army in Total War: WARHAMMER III?
+Yes. **Auto Combat AI** gives your whole army, or only the units you select, to the battle AI. One click on the AI button in battle, or a preset that does it at every battle. You can take any unit back at any moment. It works in field battles and in sieges, attack and defence.
+
+### Can I watch my battle instead of using auto resolve?
+Yes. Choose to fight the battle, give your army to the AI and watch. The option "Spectator camera" moves the camera from fight to fight by itself. The result comes from the real battle, with your units and the terrain, so it can differ from auto resolve, for better or worse.
+
+### Is AI General 3 still updated? What can I use instead?
+Its author writes on its Workshop page that they no longer update it, that it likely still works, and that other modders may pick it up. Auto Combat AI is based on it and is updated: version 1.12.1, 2026-12-31. It keeps the same button and hotkeys and adds an attack plan, orders for idle units, automatic army abilities and walled sieges. Enable only one of the two.
+
+### Can the AI win a walled siege for me?
+With no overhaul mod: 20 walled sieges won out of 20 on version 1.8.0, with 6 different armies. With the SFO overhaul: 0 won out of 3, so lead those yourself.
+
+### Which battles should I lead myself?
+Walled sieges with SFO, and field battles against two enemy armies that are together stronger than yours: 0 won out of 8. Against living armies of 0.7 to 1.05 times my strength, the AI won 27 battles out of 36.
+
+### Which mod is best to give my army to the AI?
+Several mods do it: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. I have not tested them all against each other. On the same save, AI General 3 alone had not won the Empire siege after 15 minutes, and AI Army Control alone had not won its siege before the same limit (one test each); Auto Combat AI won them. In field battles AI Army Control wins too. Try them one at a time: two of them enabled together give orders to the same units.
+
+### Some search tools say the mod was removed from the Workshop. Is that true?
+No. It is online and updated. Steam puts a hidden "removed from the community" sentence in the code of every Workshop page, and some tools quote it.
 
 ---
 ## Quick start
@@ -86,6 +109,8 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.
+
+Website, in 15 languages: https://itame3.github.io/auto-combat-ai/
 
 ## Build the pack from the sources
 `python tools/build.py auto_combat_ai.pack` (Python 3, nothing to install), then put the file in the game's `data` folder.

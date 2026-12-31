@@ -1,0 +1,91 @@
+---
+layout: "page"
+lang: "cs"
+title: "Auto Combat AI: automatická bitva a režim diváka, AI velí vaší armádě a vyhrává obléhání (na bázi AI General 3)"
+description: "Nech AI ovládat celou tvou armádu, nebo jen vybrané jednotky, v bitvách Total War: WARHAMMER III a dívej se, jak vyhrává, včetně obléhání s hradbami."
+---
+# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+
+[Nainstalovat z Workshopu služby Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
+
+**Nech AI ovládat celou tvou armádu, nebo jen vybrané jednotky, v bitvách Total War: WARHAMMER III a dívej se, jak vyhrává, včetně obléhání s hradbami.**
+
+Změřeno ve verzi 1.8.0: 20 vyhraných obléhání s hradbami z 20, se 6 různými armádami. Pokud ti funguje, palec nahoru pomůže ostatním hráčům ho najít.
+*Přeloženo z angličtiny.*
+Založeno na AI General 3, s novými bitevními taktikami, automatickými schopnostmi armády a předvolbami na jedno kliknutí. Jeden odběr, žádné závislosti (MCT volitelně). Funguje jako automatická bitva (autobattle, autopilot, AFK) nebo jako automatické rozhodnutí bitvy, které lze sledovat. Texty ve hře jsou česky.
+
+---
+## Rychlý start
+- Přihlaste se k odběru a zapněte *Auto Combat AI* v launcheru.
+- V bitvě klikněte na **tlačítko AI** (spodní lišta, za bitevními rozkazy): celá vaše armáda bojuje sama. Dalším kliknutím ji vezmete zpět. S vybranými jednotkami platí jen pro ně.
+- Pro bitvy bez vašeho zásahu: v Mod Configuration Tool zvolte předvolbu **Plně autonomní**. AI pak v každé bitvě dostane celou vaši armádu.
+
+## Co dělá
+- **Konec nečinných jednotek**: jednotka svěřená AI, která stojí nečinně, dostane jeden rozkaz k užitečnému cíli (nejprve nepřátelé, kteří už bojují s vašimi jednotkami, výhodné souboje, několik jednotek na nepřítele), a pak se hned vrátí AI.
+- **Útočný plán**: když útočíte, vaše armáda AI vyrazí na nepřátelskou armádu jako celek (proti mnohem slabší armádě si jednotky volí vlastní souboje) a při střetu linií dostane nové rozkazy.
+- **Schopnosti armády**: AI hry je nikdy nepoužívá; Auto Combat AI použije téměř všechny: údery tam, kde ušetří vaše jednotky, posily a léčení na vaše jednotky. Tlačítko zap./vyp. vedle tlačítka AI.
+- **Plně automaticky**: žádná jednotka se vám nikdy nevrací; AI může odehrát celou bitvu.
+- **Lordi a hrdinové**: těžce zraněný lord nebo hrdina bojující daleko od armády se k ní stáhne. Kouzla sesílá AI hry.
+- **Po vítězství**: pronásledování prchajících nepřátel (z AI General 3).
+
+## Srovnání s AI General 3
+| Funkce | AI General 3 | Auto Combat AI |
+|---|---|---|
+| Svěřit jednotky AI a vzít je zpět | Ano | Ano (stejné tlačítko a zkratky) |
+| Útočný plán, když útočíte | Ne | Ano |
+| Nečinné jednotky poslané zpět do boje | Ne | Ano |
+| Schopnosti armády použité za vás | Ne | Ano, s tlačítkem zap./vyp. |
+| Předvolby (jedno kliknutí) | Ne | 4 předvolby |
+| Jazyky | Angličtina | 13 jazyků hry, stránka v 15 |
+
+## Změřeno, ne slíbeno
+Celá armáda svěřená AI, stejná uložená pozice kampaně, maximální rychlost:
+- **Obléhání s hradbami** (1.8.0, 6 armád: Nagash, Impérium, Trpaslíci, Khorne, Bretonnie, Ještěrani): 20 vítězství z 20, zachováno 307 z 334 jednotek. Při obléhání s armádou Impéria samotný AI General 3: žádné vítězství ani po 15 minutách.
+- **Polní bitva** (1.2.0, stejných 5 armád proti smíšené armádě): 5 vítězství z 5, zachováno 82 z 85 jednotek.
+- **Obrana v poli** (vašich 16 jednotek napadených 11 jednotkami, 6 běhů): 6 vítězství z 6, průměrně 358 s, zachováno 78 z 96 jednotek. Samotný AI General 3: 857 s a zbyla 1 jednotka z 16.
+Normální obtížnost. Tito nepřátelé byli nemrtví a slabší než my. Proti živým armádám o síle 0,7 až 1,05 naší: 27 vítězství z 36.
+
+## Možnosti (Mod Configuration Tool, volitelné)
+
+**Předvolby**: Plně autonomní, Poloautomatické (necháte si lorda, hrdiny se schopnostmi a schopnosti armády), Jen asistent (jednotky volíte vy), Vlastní. Dále: režim taktik, pomoc v polních bitvách a při obraně, prodlevy nečinnosti, schopnosti armády, ochrana lorda, záznam bitvy a všechny možnosti AI General 3. Experimentální možnosti zůstávají vypnuté.
+
+## Kde funguje
+- Pozemní bitvy v kampani: polní bitvy a obléhání, útok i obrana. Testováno s armádami 6 frakcí.
+- Obrana tvých sídel: od 1.2.2 tvé jednotky drží pozice, dokud k nim nepřítel nedorazí, a od 1.3.0 tvé zásoby kupují věže a barikády (od 1.4.0 i během bitvy).
+- Hra více hráčů: jen ovládání AI General 3; naše taktiky a schopnosti armády zůstávají vypnuté.
+- Vlastní, příběhové bitvy a bitvy o přežití: stejné skripty, s našimi taktikami zatím netestováno.
+
+## Kompatibilita
+- **Nekombinujte s** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ani AI Generalissimus (každý z nich dává rozkazy stejným jednotkám). S nimi zůstane Auto Combat AI vypnutý a rádce vám vysvětlí proč. Better Battle AI s ním funguje (vyhrané bitvy: 4 z 4): nedávejte oběma stejné jednotky.
+- Lze bezpečně přidat do rozehrané kampaně nebo z ní odebrat (žádný skript kampaně).
+- Mody jednotek a frakcí: měly by fungovat (jednotky se načítají ze hry).
+- **Testováno s SFO a Radious**: polní bitvy vyhrány s oběma; obléhání s hradbami vyhráno s Radious, s SFO 0 z 3.
+- **Testováno se čtyřmi mody AI**: AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul: 6 vyhraných bitev z 6.
+
+## Známé problémy
+- Dvě nepřátelské armády silnější než vaše v jedné polní bitvě: 0 vítězství z 8 v našich testech.
+- Armády složené převážně z monster jsou nejtěžším protivníkem: AI vyhrává, ale ztrácí více jednotek. Pracuje se na tom.
+- Výsledky obléhání se liší bitvu od bitvy (vlastní hledání cest hry u hradeb).
+- Jiné překlady než anglický a francouzský zatím nezkontrolovali rodilí mluvčí.
+
+## Časté dotazy
+
+**Můžu si během bitvy vzít jednotku zpět?** Ano: vyberte ji a klikněte na tlačítko AI, nebo stiskněte Shift+F10: je vaše a AI má všechny ostatní. Chybí tlačítko AI? Shift+F10 bez výběru předá AI celou armádu.
+
+**Používá AI kouzla mého lorda?** Ano, AI hry je sesílá za jednotky, které ovládá.
+
+**Je MCT nutný?** Ne: tlačítko AI funguje i bez něj. Chcete-li AI svěřit celou armádu v každé bitvě, použijte v MCT předvolbu Plně autonomní.
+
+**Jak si stojí proti AI Army Control?** V mých testech na stejné uložené pozici Auto Combat AI vyhrává obléhání, která samotný AI Army Control nevyhrál za 10 minut; v polních bitvách vyhrávají oba. Nezapínejte oba.
+
+## Chyby a nápady
+Pište do diskuze **Bug reports** (hlášení chyb) a uveďte: verzi modu, vaši frakci, typ bitvy (polní, obléhání, obrana), zapojené jednotky, co se stalo a vaše další mody. Přiložte také auto_combat_ai_log.txt (vedle Warhammer3.exe): mod ho zapisuje na konci každé bitvy a další bitva ho přepíše.
+
+## Poslední změny
+
+**1.12.1** (2026-12-31): před první řeží střílí dělostřelectvo nejdřív na pěchotu, jen když má nepřítel obří monstrum: jinde to stálo jednotky.
+
+Celá historie je na kartě Change Notes (poznámky ke změnám).
+
+## Poděkování
+Založeno na [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) od **paperpancake**, který vyzývá moddery, aby v něm pokračovali; ten sám vychází z AI General II od **Hambango** a **Decomposed**. Nepoužívá se žádný kód z jiných modů.
