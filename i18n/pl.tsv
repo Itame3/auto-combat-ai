@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	Tryb pościgu	false
 mct_auto_combat_ai_chasing_channel_tooltip	Wybierz skrypt, który steruje oddziałami po zwycięstwie. Planista SI gry nie ściga uciekających wrogów; wszystkie te tryby stworzyli modderzy.	false
 mct_auto_combat_ai_BETA_value_text	beta	false
 mct_auto_combat_ai_CURRENT_value_text	bieżący	false
-mct_auto_combat_ai_CURRENT_value_tooltip	Od 03/2025 tryb „bieżący” ściga tak samo jak „oryginalny” (który dostał drobne poprawki).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Ten sam skrypt co „beta”: rozdziela uciekających wrogów między twoje jednostki. „Oryginalny” zachowuje starszy, prostszy pościg.	false
 mct_auto_combat_ai_ORIGINAL_value_text	oryginalny	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Ten tryb czasem dostaje drobne poprawki, ale zachowuje podejście sprzed przejęcia AI General II przez paperpancake. Wybierając go, rezygnujesz z większości przyszłych zmian (poza drobnymi poprawkami).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta bez strzelania	false

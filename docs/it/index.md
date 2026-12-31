@@ -4,7 +4,7 @@ lang: "it"
 title: "Auto Combat AI: battaglia automatica e modalità spettatore, l'IA controlla il tuo esercito e vince gli assedi (da AI General 3)"
 description: "Lascia che l'IA controlli tutto il tuo esercito, o solo le unità che scegli, nelle battaglie di Total War: WARHAMMER III, e guardala vincere, assedi con mura compresi."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Installa da Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Sì. **Auto Combat AI** affida all'IA di battaglia tutto il tuo esercito, o solo
 Sì. Scegli di combattere la battaglia, affida il tuo esercito all'IA e guarda. L'opzione "Telecamera da spettatore" sposta da sola la telecamera da uno scontro all'altro. Il risultato viene dalla battaglia vera, con le tue unità e il terreno, quindi può essere migliore o peggiore di quello della risoluzione automatica.
 
 ### AI General 3 viene ancora aggiornata? Cosa posso usare al suo posto?
-La sua pagina del Workshop dice che non viene più aggiornata, che probabilmente funziona ancora e che altri modder possono riprenderla. Auto Combat AI si basa su di essa e viene aggiornata (versione 1.12.1). Mantiene lo stesso pulsante e le stesse scorciatoie, e aggiunge un piano d'attacco, ordini per le unità inattive, abilità dell'esercito automatiche e assedi con mura. Attiva solo una delle due.
+La sua pagina del Workshop dice che non viene più aggiornata, che probabilmente funziona ancora e che altri modder possono riprenderla. Auto Combat AI si basa su di essa e viene aggiornata (versione 1.13.0). Mantiene lo stesso pulsante e le stesse scorciatoie, e aggiunge un piano d'attacco, ordini per le unità inattive, abilità dell'esercito automatiche e assedi con mura. Attiva solo una delle due.
 
 ### L'IA può vincere un assedio con mura al posto mio?
-Senza mod overhaul: 20 assedi con mura vinti su 20 con la versione 1.8.0, con 6 eserciti diversi. Con l'overhaul SFO: 0 vinti su 3, quindi quelli guidali tu.
+Senza mod overhaul: 20 assedi con mura vinti su 20 con la versione 1.8.0, con 6 eserciti diversi. Con l'overhaul SFO: 1 vinto su 7, quindi quelli guidali tu.
 
 ### Quali battaglie è meglio guidare di persona?
 Gli assedi con mura con SFO, e le battaglie campali contro due eserciti nemici che insieme sono più forti del tuo: 0 vinte su 8. Contro eserciti di viventi (non di Nonmorti) con una forza da 0,7 a 1,05 volte la mia, l'IA ha vinto 27 battaglie su 36.
@@ -49,7 +49,7 @@ No. È online e viene aggiornata. Steam inserisce una frase nascosta, "rimosso d
 - **Abilità d'esercito**: l'IA del gioco non le usa mai; Auto Combat AI le usa quasi tutte: gli attacchi dove risparmiano le tue truppe, potenziamenti e cure sulle tue unità. Pulsante di attivazione/disattivazione accanto al pulsante IA.
 - **Completamente automatico**: nessuna unità ti viene mai restituita; l'IA può giocare l'intera battaglia.
 - **Signori ed eroi**: un signore o un eroe gravemente ferito che combatte lontano dall'esercito ripiega verso di esso. Gli incantesimi li lancia l'IA del gioco.
-- **Dopo la vittoria**: inseguimento dei nemici in rotta (da AI General 3).
+- **Dopo la vittoria**: l'IA insegue i nemici in rotta (migliorato nella 1.13.0).
 
 ## Confronto con AI General 3
 | Funzione | AI General 3 | Auto Combat AI |
@@ -82,7 +82,7 @@ Difficoltà normale. Questi nemici erano non morti e più deboli di noi. Contro 
 - **Non combinare con** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics o AI Generalissimus (ognuna dà ordini alle stesse unità). Con questi, Auto Combat AI resta disattivato e il consigliere ti spiega perché. Better Battle AI funziona insieme (4 battaglie vinte su 4): non affidare le stesse unità a entrambe.
 - Si può aggiungere a una campagna in corso o rimuovere da essa (nessuno script di campagna).
 - Mod di unità e fazioni: dovrebbero funzionare (le unità vengono lette dal gioco).
-- **Testato con SFO e Radious**: battaglie campali vinte con entrambi; assedio con mura vinto con Radious, con SFO 0 su 3.
+- **Testato con SFO e Radious**: battaglie campali vinte con entrambi; assedio con mura vinto con Radious, con SFO 1 su 7.
 - **Testato con quattro mod di IA**: AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul: 6 battaglie vinte su 6.
 
 ## Problemi noti
@@ -106,7 +106,7 @@ Scrivi nella discussione **Bug reports** indicando: la versione della mod, la tu
 
 ## Ultime modifiche
 
-**1.12.1** (2026-12-31): prima della prima mischia, l'artiglieria tira prima sulla fanteria solo se il nemico ha un mostro gigante: altrove costava unità.
+**1.13.0** (2026-12-31): dopo la vittoria, l'IA uccide più nemici in rotta.
 
 ## Riconoscimenti
 Basato su [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) di **paperpancake**, che invita i modder a riprenderlo, a sua volta basato su AI General II di **Hambango** e **Decomposed**. Non viene usato codice di altre mod.

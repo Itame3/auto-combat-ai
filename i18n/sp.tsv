@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	Modo de persecución	false
 mct_auto_combat_ai_chasing_channel_tooltip	Elige el script que controla tus unidades tras la victoria. El planificador de IA del juego no persigue a los enemigos en huida; todos estos modos los crearon modders.	false
 mct_auto_combat_ai_BETA_value_text	beta	false
 mct_auto_combat_ai_CURRENT_value_text	actual	false
-mct_auto_combat_ai_CURRENT_value_tooltip	Desde 03/2025, el modo «actual» persigue igual que el «original» (que recibió pequeñas correcciones).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Mismo script que «beta»: reparte los enemigos que huyen entre tus unidades. «original» conserva la persecución anterior, más sencilla.	false
 mct_auto_combat_ai_ORIGINAL_value_text	original	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Este modo recibe a veces pequeñas correcciones, pero mantiene el enfoque de antes de que paperpancake retomara AI General II. Al elegirlo renuncias a casi todos los cambios futuros (salvo pequeñas correcciones).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta sin disparar	false

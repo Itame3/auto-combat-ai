@@ -4,7 +4,7 @@ lang: "es"
 title: "Auto Combat AI: batalla automática y modo espectador, la IA controla tu ejército y gana asedios (basado en AI General 3)"
 description: "Deja que la IA controle todo tu ejército, o solo las unidades que elijas, en las batallas de Total War: WARHAMMER III, y mírala ganar, asedios con murallas incluidos."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Instalar desde Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Sí. **Auto Combat AI** entrega todo tu ejército, o solo las unidades que selec
 Sí. Elige librar la batalla, entrega tu ejército a la IA y mira. La opción «Cámara de espectador» mueve la cámara automáticamente de un combate a otro. El resultado sale de la batalla real, con tus unidades y el terreno, así que puede ser mejor o peor que el de la resolución automática.
 
 ### ¿AI General 3 se sigue actualizando? ¿Qué puedo usar en su lugar?
-Su página del Workshop indica que ya no se actualiza, que probablemente sigue funcionando y que otros modders pueden continuarlo. Auto Combat AI está basado en él y se actualiza (versión 1.12.1). Conserva el mismo botón y los mismos atajos, y añade un plan de ataque, órdenes para las unidades inactivas, habilidades de ejército automáticas y asedios con murallas. Activa solo uno de los dos.
+Su página del Workshop indica que ya no se actualiza, que probablemente sigue funcionando y que otros modders pueden continuarlo. Auto Combat AI está basado en él y se actualiza (versión 1.13.0). Conserva el mismo botón y los mismos atajos, y añade un plan de ataque, órdenes para las unidades inactivas, habilidades de ejército automáticas y asedios con murallas. Activa solo uno de los dos.
 
 ### ¿Puede la IA ganar por mí un asedio con murallas?
-Sin mods de tipo overhaul: 20 asedios con murallas ganados de 20 con la versión 1.8.0 y 6 ejércitos distintos. Con el overhaul SFO: 0 ganados de 3, así que dirige esos tú mismo.
+Sin mods de tipo overhaul: 20 asedios con murallas ganados de 20 con la versión 1.8.0 y 6 ejércitos distintos. Con el overhaul SFO: 1 ganado de 7, así que dirige esos tú mismo.
 
 ### ¿Qué batallas conviene que dirija yo?
 Los asedios con murallas con SFO y las batallas campales contra dos ejércitos enemigos que juntos sean más fuertes que el tuyo: 0 ganadas de 8. Contra ejércitos vivos de 0,7 a 1,05 veces mi fuerza, la IA ganó 27 batallas de 36.
@@ -49,7 +49,7 @@ No. Está en línea y se actualiza. Steam incluye en el código de cada página 
 - **Habilidades de ejército**: la IA del juego nunca las usa; Auto Combat AI usa casi todas: los ataques donde no dañan a tus tropas, las mejoras y curaciones en tus unidades. Botón de activar/desactivar junto al botón de IA.
 - **Totalmente automático**: nunca se te devuelve ninguna unidad; la IA puede jugar toda la batalla.
 - **Señores y héroes**: un señor o héroe gravemente herido que lucha lejos del ejército se repliega hacia él. Los hechizos los lanza la IA del juego.
-- **Tras la victoria**: persecución de los enemigos en desbandada (de AI General 3).
+- **Tras la victoria**: la IA persigue a los enemigos en desbandada (mejorado en 1.13.0).
 
 ## Comparado con AI General 3
 | Función | AI General 3 | Auto Combat AI |
@@ -82,7 +82,7 @@ Dificultad normal. Estos enemigos eran no muertos y más débiles que nosotros. 
 - **No combinar con** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ni AI Generalissimus (todos dan órdenes a las mismas unidades). Con ellos, Auto Combat AI permanece desactivado y el consejero te explica por qué. Better Battle AI funciona con él (4 de 4 batallas ganadas): no des las mismas unidades a los dos.
 - Se puede añadir a una campaña en curso o quitar de ella (no tiene script de campaña).
 - Mods de unidades y facciones: deberían funcionar (las unidades se leen del juego).
-- **Probado con SFO y Radious**: batallas de campo ganadas con ambos; asedio con murallas ganado con Radious, con SFO 0 de 3.
+- **Probado con SFO y Radious**: batallas de campo ganadas con ambos; asedio con murallas ganado con Radious, con SFO 1 de 7.
 
 ## Problemas conocidos
 - Dos ejércitos enemigos más fuertes que el tuyo en la misma batalla de campo: 0 victorias de 8 en nuestras pruebas.
@@ -105,7 +105,7 @@ Publica en la discusión **Bug reports** indicando: la versión del mod, tu facc
 
 ## Últimos cambios
 
-**1.12.1** (2026-12-31): la artillería dispara primero a la infantería solo si el enemigo tiene un monstruo gigante: en otros casos costaba unidades.
+**1.13.0** (2026-12-31): tras la victoria, la IA mata a más enemigos en desbandada.
 
 ## Créditos
 Basado en [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, que invita a los modders a continuarlo, basado a su vez en AI General II de **Hambango** y **Decomposed**. No se usa código de otros mods.

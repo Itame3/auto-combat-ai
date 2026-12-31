@@ -86,7 +86,7 @@ mct_auto_combat_ai_chasing_channel_text	Verfolgungsmodus	false
 mct_auto_combat_ai_chasing_channel_tooltip	Wählt das Skript, das Eure Einheiten nach dem Sieg steuert. Der KI-Planer des Spiels verfolgt fliehende Feinde nach dem Sieg nicht; alle diese Modi stammen von Moddern.	false
 mct_auto_combat_ai_BETA_value_text	Beta	false
 mct_auto_combat_ai_CURRENT_value_text	aktuell	false
-mct_auto_combat_ai_CURRENT_value_tooltip	Seit 03/2025 verfolgt der Modus „aktuell“ genauso wie „original“ (mit kleinen Korrekturen).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Gleiches Skript wie „Beta“: Es verteilt die fliehenden Feinde auf Eure Einheiten. „original“ behält die ältere, einfachere Verfolgung.	false
 mct_auto_combat_ai_ORIGINAL_value_text	original	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Dieser Modus erhält manchmal kleine Korrekturen, behält aber den Ansatz von vor der Übernahme von AI General II durch paperpancake. Damit verzichtet Ihr auf die meisten künftigen Änderungen (außer kleinen Korrekturen).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	Beta ohne Feuer	false

@@ -20,7 +20,7 @@ mct_mod:set_description(L("mct_auto_combat_ai_description"));
 -- (Hambango, Decomposed). Our Workshop id is set here once the mod is published.
 mct_mod:set_author("Auto Combat AI (fork of AI General 3: paperpancake / Hambango / Decomposed)");
 -- shown in MCT's panel, so a player can tell which version he has
-if is_function(mct_mod.set_version) then mct_mod:set_version("1.12.1"); end;
+if is_function(mct_mod.set_version) then mct_mod:set_version("1.13.0"); end;
 if is_function(mct_mod.set_main_image) then
     mct_mod:set_main_image("ui/auto_combat_ai/auto_combat_ai.png", 300, 300);
 end;

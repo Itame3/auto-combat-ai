@@ -4,7 +4,7 @@ lang: "tr"
 title: "Auto Combat AI: otomatik savaş ve izleyici modu, ordunu yapay zekâ yönetir ve kuşatma kazanır (AI General 3 tabanlı)"
 description: "Total War: WARHAMMER III savaşlarında ordunun tamamını ya da seçtiğin birlikleri yapay zekâ yönetsin, kazanmasını izle, surlu kuşatmalar dahil."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Steam Atölyesi üzerinden yükle](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Evet. **Auto Combat AI**, tüm ordunu ya da yalnızca seçtiğin birimleri muhar
 Evet. Muharebeye girmeyi seç, ordunu yapay zekâya ver ve izle. "İzleyici kamerası" seçeneği kamerayı kendi kendine çatışmadan çatışmaya geçirir. Sonuç, senin birimlerinle ve o arazide yapılan gerçek muharebeden çıkar; bu yüzden otomatik sonuçlandırmadan daha iyi de olabilir, daha kötü de.
 
 ### AI General 3 hâlâ güncelleniyor mu? Yerine ne kullanabilirim?
-Yazarı, Workshop sayfasında modu artık güncellemediğini, modun büyük ihtimalle hâlâ çalıştığını ve başka modcuların onu devralabileceğini yazıyor. Auto Combat AI onu temel alıyor ve güncelleniyor (sürüm 1.12.1). Aynı düğmeyi ve kısayolları korur; üzerine saldırı planı, boştaki birimlere emirler, otomatik ordu yetenekleri ve surlu kuşatmalar ekler. İkisinden yalnızca birini etkinleştir.
+Yazarı, Workshop sayfasında modu artık güncellemediğini, modun büyük ihtimalle hâlâ çalıştığını ve başka modcuların onu devralabileceğini yazıyor. Auto Combat AI onu temel alıyor ve güncelleniyor (sürüm 1.13.0). Aynı düğmeyi ve kısayolları korur; üzerine saldırı planı, boştaki birimlere emirler, otomatik ordu yetenekleri ve surlu kuşatmalar ekler. İkisinden yalnızca birini etkinleştir.
 
 ### Yapay zekâ surlu bir kuşatmayı benim yerime kazanabilir mi?
-Kapsamlı bir dönüşüm modu olmadan: 1.8.0 sürümünde, 6 farklı orduyla 20 surlu kuşatmanın 20'si kazanıldı. SFO dönüşüm moduyla: 3 kuşatmada 0 zafer; bu yüzden onları kendin yönet.
+Kapsamlı bir dönüşüm modu olmadan: 1.8.0 sürümünde, 6 farklı orduyla 20 surlu kuşatmanın 20'si kazanıldı. SFO dönüşüm moduyla: 7 kuşatmada 1 zafer; bu yüzden onları kendin yönet.
 
 ### Hangi muharebeleri kendim yönetmeliyim?
 SFO ile surlu kuşatmaları ve toplamda seninkinden güçlü iki düşman ordusuna karşı meydan muharebelerini: bu meydan muharebelerinde 8'de 0 zafer. Gücü benimkinin 0,7 ila 1,05 katı olan canlı (hortlak olmayan) ordulara karşı yapay zekâ 36 muharebenin 27'sini kazandı.
@@ -49,7 +49,7 @@ Hayır. Mod yayında ve güncelleniyor. Steam, her Workshop sayfasının koduna 
 - **Ordu yetenekleri**: oyunun yapay zekâsı bunları asla kullanmaz; Auto Combat AI neredeyse hepsini kullanır: saldırıları birliklerine zarar vermeyecek yere, güçlendirme ve iyileştirmeleri birliklerine. Yapay zekâ düğmesinin yanında açma/kapama düğmesi var.
 - **Tamamen otomatik**: hiçbir birlik sana geri verilmez; yapay zekâ tüm savaşı oynayabilir.
 - **Lordlar ve kahramanlar**: ordudan uzakta savaşan ağır yaralı bir lord ya da kahraman orduya geri çekilir. Büyüleri oyunun yapay zekâsı yapar.
-- **Zaferden sonra**: kaçan düşmanların takibi (AI General 3'ten).
+- **Zaferden sonra**: yapay zekâ kaçan düşmanları kovalar (1.13.0'da geliştirildi).
 
 ## AI General 3 ile karşılaştırma
 | Özellik | AI General 3 | Auto Combat AI |
@@ -82,7 +82,7 @@ Normal zorluk. Bu düşmanlar yaşayan ölülerdi ve bizden zayıftı. Gücümü
 - **Birlikte kullanma:** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ya da AI Generalissimus (her biri aynı birliklere emir verir). Bunlar etkinken Auto Combat AI kapalı kalır ve danışman nedenini söyler. Better Battle AI onunla birlikte çalışır (kazanılan savaş: 4/4): aynı birlikleri ikisine birden verme.
 - Süren bir kampanyaya eklemek ya da ondan çıkarmak güvenlidir (kampanya betiği yok).
 - Birlik ve fraksiyon modları: çalışması beklenir (birlikler oyundan okunur).
-- **SFO ve Radious ile test edildi**: meydan savaşları ikisiyle de kazanıldı; surlu kuşatma Radious ile kazanıldı, SFO ile 3 denemede 0.
+- **SFO ve Radious ile test edildi**: meydan savaşları ikisiyle de kazanıldı; surlu kuşatma Radious ile kazanıldı, SFO ile 7 denemede 1.
 
 ## Bilinen sorunlar
 - Aynı meydan savaşında seninkinden güçlü iki düşman ordusu: testlerimizde 8 savaşta 0 zafer.
@@ -105,7 +105,7 @@ Lütfen **Bug reports** (hata bildirimleri) tartışmasına şunlarla yaz: mod s
 
 ## Son değişiklikler
 
-**1.12.1** (2026-12-31): ilk yakın dövüşten önce topçu, yalnızca düşmanda dev bir canavar varsa önce piyadeye ateş eder: diğer durumlarda bu, birlik kaybettiriyordu.
+**1.13.0** (2026-12-31): zaferden sonra yapay zekâ kaçan düşmanların daha fazlasını öldürür.
 
 ## Emeği geçenler
 [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) tabanlıdır; yazarı **paperpancake**, modcuları onu devralmaya davet ediyor. AI General 3 de **Hambango** ve **Decomposed** tarafından yapılan AI General II'ye dayanır. Başka modların kodu kullanılmamıştır.

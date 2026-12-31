@@ -27,6 +27,10 @@ end;
 
 local config;
 
+local prev_ranged_target_table = {}; --prev_ranged_target_table[friend_su.unit:unique_ui_id()] = enemy_unit or nil
+local prev_melee_target_table = {}; -- we can't rely on unit:current_target, because it might not match range and melee, and ranged units seem to sometimes switch current_target without orders
+local prev_halted_table = {};
+
 --initializing function
 function aca_chasing:start_chasing_mode()
 
@@ -46,6 +50,9 @@ function aca_chasing:start_chasing_mode()
     ]]--
 
     config = auto_combat_ai:get_config();
+
+    --T286: orders given before a change of channel no longer hold
+    prev_ranged_target_table, prev_melee_target_table, prev_halted_table = {}, {}, {};
 
     config.ms_between_chase_logic = 6100; --TOCONSIDER: this currently isn't a config option. Should it be?
 
@@ -170,6 +177,11 @@ function aca_chasing:_assign_all(enemyforce, proximity_cache, free_melee_sus, fr
 
         self:_assign_ranged_third_pass_helper(free_ranged_sus, unmatched_enemy_fliers, unmatched_enemy_ground, matched_under_fire_enemies, matched_enemies, proximity_cache);
 
+        --T286: every enemy left is a shooter's target: the others go too instead of halting (a wall may stop the shots)
+        if #matched_enemies + #unmatched_enemy_fliers + #unmatched_enemy_ground == 0 then
+            matched_enemies = matched_under_fire_enemies;
+        end;
+
         free_leftover_sus = free_fwm_sus;
         if #free_melee_sus > 0 then
             self:add_to_list(free_leftover_sus, free_melee_sus);
@@ -264,10 +276,6 @@ function aca_chasing:find_nearest_enemy_to(friend_unit, enemy_list)
 end;
 
 
---TOCONSIDER: should these variable declarations move to a better location?
-local prev_ranged_target_table = {}; --prev_ranged_target_table[friend_su.unit:unique_ui_id()] = enemy_unit or nil
-local prev_melee_target_table = {}; -- we can't rely on unit:current_target, because it might not match range and melee, and ranged units seem to sometimes switch current_target without orders
-local prev_halted_table = {};
 local orig_func_rmv_ai = auto_combat_ai.remove_from_ai;
 auto_combat_ai.remove_from_ai = function(self, su_to_remove, skip_ai_list_update, skip_exclusion)
     orig_func_rmv_ai(self, su_to_remove, skip_ai_list_update, skip_exclusion);
@@ -335,7 +343,7 @@ function aca_chasing:_try_to_keep_ranged_targets_consistent(free_ranged_sus, fre
     
     for _, friend_sus in ipairs({free_ranged_sus, free_hybrid_sts_sus}) do
 
-        for friend_i = 1, #friend_sus do
+        for friend_i = #friend_sus, 1, -1 do
 
             --we can assume the friend_su still has ammo because it was categorized by _fill_friendly_tables
             local friend_su = friend_sus[friend_i];
@@ -344,6 +352,8 @@ function aca_chasing:_try_to_keep_ranged_targets_consistent(free_ranged_sus, fre
             local still_valid_target = self:_prev_range_target_if_still_valid(friend_unit, proximity_cache);
 
             if still_valid_target and not friend_unit:is_idle() then --TOCONSIDER: Do I need to check idle over time?
+
+                table.remove(friend_sus, friend_i); --T286: without this the unit changed target at every pass
                 
                 --find enemy in whatever table it currently is in. If it is in matched_enemies, leave it there.
                 local enemies_to_search = unmatched_enemy_ground;
@@ -397,10 +407,9 @@ function aca_chasing:_fill_friendly_tables(proximity_cache, free_melee_sus, free
                 tmp_su.uc:melee(true);
 
                 if (tmp_unit:can_use_behaviour("abandon_artillery_engines") or tmp_unit:has_attribute("melee_disabled")) then
-                    self:_halt_su(tmp_su); --this should call release_control
-                else
-                    tmp_su.uc:release_control();
+                    self:_halt_su(tmp_su);
                 end;
+                tmp_su.uc:release_control(); --at every pass: a unit already halted is not halted (nor released) again
             end;
 
             --insert into appropriate tables
@@ -447,7 +456,8 @@ function aca_chasing:_fill_friendly_tables(proximity_cache, free_melee_sus, free
                     table.insert(free_ranged_sus, tmp_su);
                     --self:debug("added "..tostring(tmp_unit:type()).." "..tostring(tmp_unit:unique_ui_id()).." to RANGED sus");
                 end;
-            elseif not tmp_unit:has_attribute("melee_disabled") then
+            elseif not tmp_unit:has_attribute("melee_disabled")
+                    and not (should_forbid_firing and has_ammo and tmp_unit:can_use_behaviour("abandon_artillery_engines")) then --T286: artillery halted above
                 table.insert(free_melee_sus, tmp_su);
                 --self:debug("added "..tostring(tmp_unit:type()).." "..tostring(tmp_unit:unique_ui_id()).." to MELEE sus");
             else
@@ -458,8 +468,10 @@ function aca_chasing:_fill_friendly_tables(proximity_cache, free_melee_sus, free
 
     for i = 1, #free_fwm_sus do
         local tmp_su = free_fwm_sus[i];
-        tmp_su.uc:melee(true);
-        tmp_su.uc:release_control();
+        if not prev_ranged_target_table[tmp_su.unit:unique_ui_id()] then --else it would stop shooting: that order is not given twice
+            tmp_su.uc:melee(true);
+            tmp_su.uc:release_control();
+        end;
     end;
 
 end;
@@ -1240,16 +1252,13 @@ end;
 --assigns to unmatched enemies only
 function aca_chasing:_assign_fwm_tailers(free_fwm_sus, unmatched_enemy_fliers, unmatched_enemy_ground, matched_under_fire_enemies, proximity_cache)
 
+    local skip_whole_t = {}; --T286: outside the loop, a list with no match now has none later (the free units only get fewer)
     while #free_fwm_sus > 0 do
 
         local assignment_was_made_any_table = false;
 
         --note that this only loops over matched_under_fire_enemies one additional time. ?To test: I think we don't want too many fwm assigned to the same target lest they get in each other's way
         local enemy_tables_to_loop = {unmatched_enemy_fliers, unmatched_enemy_ground, matched_under_fire_enemies}; --TOCONSIDER: should matched_under_fire_enemies be here at all? should be here multiple times?
-        local skip_whole_t = {};
-        for t_i = 1, #enemy_tables_to_loop do
-            skip_whole_t[t_i] = false;
-        end;
 
         for t_i, enemies_to_use in ipairs(enemy_tables_to_loop) do
 
@@ -1564,7 +1573,7 @@ function aca_chasing:_order_unit_to_attack(friend_su, target_unit, use_range, ex
 
         if not (prev_melee_target and prev_melee_target == target_unit) or friend_unit:is_idle() then --TOCONSIDER: Do I need to check is_idle it over time?
 
-            if explicit_melee_flag then
+            if explicit_melee_flag or prev_ranged_target_table[friend_ui_id] then
                 uc:melee(true);
             end;
             uc:attack_unit(target_unit, true, true);

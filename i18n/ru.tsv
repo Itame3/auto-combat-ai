@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	Режим преследования	fa
 mct_auto_combat_ai_chasing_channel_tooltip	Выберите скрипт, который управляет отрядами после победы. Планировщик ИИ игры не преследует бегущих врагов; все эти режимы созданы моддерами.	false
 mct_auto_combat_ai_BETA_value_text	бета	false
 mct_auto_combat_ai_CURRENT_value_text	текущий	false
-mct_auto_combat_ai_CURRENT_value_tooltip	С 03/2025 режим «текущий» преследует так же, как «оригинальный» (получивший небольшие исправления).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Тот же скрипт, что и «бета»: он распределяет бегущих врагов между вашими отрядами. «Оригинальный» сохраняет прежнее, более простое преследование.	false
 mct_auto_combat_ai_ORIGINAL_value_text	оригинальный	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Этот режим иногда получает небольшие исправления, но сохраняет подход времён до того, как paperpancake взялся за AI General II. Выбрав его, вы отказываетесь от большинства будущих изменений (кроме мелких исправлений).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	бета без стрельбы	false

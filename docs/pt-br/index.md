@@ -4,7 +4,7 @@ lang: "pt-BR"
 title: "Auto Combat AI: batalha automática e modo espectador, a IA controla seu exército e vence cercos (baseado no AI General 3)"
 description: "Deixe a IA controlar todo o seu exército, ou só as unidades que você escolher, nas batalhas de Total War: WARHAMMER III, e veja ela vencer, cercos com muralhas incluídos."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Instalar pela Oficina Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Sim. O **Auto Combat AI** entrega todo o seu exército, ou só as unidades que v
 Sim. Escolha travar a batalha, entregue seu exército à IA e assista. A opção "Câmera de espectador" move a câmera automaticamente de um combate a outro. O resultado vem da batalha de verdade, com as suas unidades e o terreno, então pode ser melhor ou pior que o da batalha automática.
 
 ### O AI General 3 ainda é atualizado? O que posso usar no lugar dele?
-A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.12.1). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
+A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.13.0). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
 
 ### A IA consegue vencer um cerco com muralhas por mim?
-Sem mod de overhaul: 20 cercos com muralhas vencidos de 20 na versão 1.8.0, com 6 exércitos diferentes. Com o overhaul SFO: 0 vencidos de 3, então comande esses você mesmo.
+Sem mod de overhaul: 20 cercos com muralhas vencidos de 20 na versão 1.8.0, com 6 exércitos diferentes. Com o overhaul SFO: 1 vencido de 7, então comande esses você mesmo.
 
 ### Quais batalhas é melhor eu mesmo comandar?
 Os cercos com muralhas no SFO e as batalhas em campo aberto contra dois exércitos inimigos que, juntos, são mais fortes que o seu: 0 vencidas de 8. Contra exércitos vivos (não mortos-vivos) com 0,7 a 1,05 vez a minha força, a IA venceu 27 batalhas de 36.
@@ -49,7 +49,7 @@ Não. Ele está no ar e atualizado. A Steam coloca uma frase oculta, "removido d
 - **Habilidades de exército**: a IA do jogo nunca as usa; o Auto Combat AI usa quase todas: ataques onde poupam suas tropas, melhorias e curas nas suas unidades. Botão liga/desliga ao lado do botão de IA.
 - **Totalmente automático**: nenhuma unidade é devolvida a você; a IA pode jogar a batalha inteira.
 - **Lordes e heróis**: um lorde ou herói muito ferido, lutando longe do exército, recua até ele. Os feitiços são lançados pela IA do jogo.
-- **Depois da vitória**: perseguição dos inimigos em debandada (do AI General 3).
+- **Depois da vitória**: a IA persegue os inimigos em debandada (melhorado na 1.13.0).
 
 ## Comparado com o AI General 3
 | Recurso | AI General 3 | Auto Combat AI |
@@ -82,7 +82,7 @@ Dificuldade normal. Esses inimigos eram mortos-vivos e mais fracos que nós. Con
 - **Não combine com** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ou AI Generalissimus (todos dão ordens às mesmas unidades). Com eles, o Auto Combat AI fica desligado e o conselheiro explica o motivo. O Better Battle AI funciona junto (4 de 4 batalhas vencidas): não entregue as mesmas unidades aos dois.
 - Seguro para adicionar ou remover de uma campanha em andamento (sem script de campanha).
 - Mods de unidades e facções: devem funcionar (as unidades são lidas do jogo).
-- **Testado com SFO e Radious**: batalhas de campo vencidas com os dois; cerco com muralhas vencido com Radious, com SFO 0 de 3.
+- **Testado com SFO e Radious**: batalhas de campo vencidas com os dois; cerco com muralhas vencido com Radious, com SFO 1 de 7.
 - **Testado com quatro mods de IA**: AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul: 6 batalhas vencidas de 6.
 
 ## Problemas conhecidos
@@ -106,7 +106,7 @@ Poste na discussão **Bug reports** com: a versão do mod, sua facção, o tipo 
 
 ## Últimas mudanças
 
-**1.12.1** (2026-12-31): a artilharia atira primeiro na infantaria só se o inimigo tiver um monstro gigante: em outros casos isso custava unidades.
+**1.13.0** (2026-12-31): depois da vitória, a IA mata mais inimigos em debandada.
 
 ## Créditos
 Baseado no [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, que convida modders a dar continuidade a ele, por sua vez baseado no AI General II de **Hambango** e **Decomposed**. Nenhum código de outros mods é usado.

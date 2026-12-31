@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	Takip modu	false
 mct_auto_combat_ai_chasing_channel_tooltip	Zaferden sonra birliklerini yönetecek betiği seç. Oyunun yapay zekâ planlayıcısı kaçan düşmanları takip etmez; bu modların hepsi modcular tarafından yapıldı.	false
 mct_auto_combat_ai_BETA_value_text	beta	false
 mct_auto_combat_ai_CURRENT_value_text	güncel	false
-mct_auto_combat_ai_CURRENT_value_tooltip	03/2025'ten beri "güncel" mod, "orijinal" ile aynı şekilde takip eder (küçük düzeltmeler aldı).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	"Beta" ile aynı betik: kaçan düşmanları birlikleriniz arasında paylaştırır. "Orijinal" eski, daha basit takibi korur.	false
 mct_auto_combat_ai_ORIGINAL_value_text	orijinal	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Bu mod bazen küçük düzeltmeler alır ama paperpancake AI General II'yi devralmadan önceki yaklaşımı korur. Seçersen gelecekteki değişikliklerin çoğundan (küçük düzeltmeler hariç) vazgeçmiş olursun.	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta, ateşsiz	false

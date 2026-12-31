@@ -80,6 +80,8 @@ def build_test_pack(dst: pathlib.Path) -> int:
     modules.append(SRC / 'script' / 'frontend' / 'mod' / 'auto_combat_ai_config_writer.lua')   # options without MCT
     modules.append(SRC / 'script' / 'auto_combat_ai' / 'lib' / 'aca_chasing_original.lua')   # timer guard check (T234)
     modules.append(SRC / 'script' / 'auto_combat_ai' / 'lib' / 'aca_chasing_pancake.lua')
+    modules.append(SRC / 'script' / 'auto_combat_ai' / 'lib' / 'aca_pan_unit_data.lua')
+    modules.append(SRC / 'script' / 'auto_combat_ai' / 'lib' / 'aca_pan_util.lua')
     modules.append(SRC / 'script' / 'auto_combat_ai' / 'lib' / 'aca_transformation_listener.lua')   # unit lists of the game
     body = ''.join(f'    ["{m.name}"] = {long_string(m.read_text(encoding="utf-8"))},\n' for m in modules)
     body += f'    ["aca_i18n_data.lua"] = {long_string(i18n_data_lua())},\n'

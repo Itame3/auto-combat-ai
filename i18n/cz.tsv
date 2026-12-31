@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	Režim pronásledování	false
 mct_auto_combat_ai_chasing_channel_tooltip	Zvolte skript, který ovládá vaše jednotky po vítězství. Plánovač AI hry ustupující nepřátele nepronásleduje; všechny tyto režimy vytvořili moddeři.	false
 mct_auto_combat_ai_BETA_value_text	beta	false
 mct_auto_combat_ai_CURRENT_value_text	aktuální	false
-mct_auto_combat_ai_CURRENT_value_tooltip	Od 03/2025 pronásleduje režim „aktuální“ stejně jako „původní“ (který dostal drobné opravy).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Stejný skript jako „beta“: rozděluje prchající nepřátele mezi vaše jednotky. „Původní“ zachovává starší, jednodušší pronásledování.	false
 mct_auto_combat_ai_ORIGINAL_value_text	původní	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Tento režim občas dostává drobné opravy, ale zachovává přístup z doby před převzetím AI General II autorem paperpancake. Jeho volbou se vzdáváte většiny budoucích změn (kromě drobných oprav).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta bez střelby	false

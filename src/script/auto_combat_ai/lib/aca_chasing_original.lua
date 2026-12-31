@@ -66,6 +66,7 @@ function aca_chasing_orig:forbid_firing()
                     --halt and remove from the ai_list
 
                     uc:halt();
+                    tmp_su.aca_cached_fire_at_will = nil; --T286: remove_from_ai must not give the fire back
                     auto_combat_ai:remove_from_ai(tmp_su, true, false);
                     table.remove(ai_list_ref, i);
                     num_removed = num_removed + 1;

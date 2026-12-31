@@ -100,7 +100,7 @@ mct_auto_combat_ai_chasing_channel_tooltip	Choisissez le script qui contrôle vo
 mct_auto_combat_ai_BETA_value_text	bêta	false
 mct_auto_combat_ai_BETA_value_tooltip		false
 mct_auto_combat_ai_CURRENT_value_text	actuel	false
-mct_auto_combat_ai_CURRENT_value_tooltip	Depuis 03/2025, le mode « actuel » poursuit de la même façon que le mode « original » (qui a reçu de petites corrections).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Même script que « bêta » : il répartit les ennemis en fuite entre vos unités. « original » garde l'ancienne poursuite, plus simple.	false
 mct_auto_combat_ai_ORIGINAL_value_text	original	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Ce mode reçoit parfois de petites corrections, mais garde la même approche qu'avant la reprise d'AI General II par paperpancake. En le choisissant, vous renoncez à la plupart des changements futurs (hors petites corrections).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	bêta sans tir	false

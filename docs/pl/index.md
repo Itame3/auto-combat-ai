@@ -4,7 +4,7 @@ lang: "pl"
 title: "Auto Combat AI: automatyczna bitwa i tryb widza, SI dowodzi twoją armią i wygrywa oblężenia (na bazie AI General 3)"
 description: "Pozwól SI dowodzić całą armią albo tylko wybranymi oddziałami w bitwach Total War: WARHAMMER III i patrz, jak wygrywa, też oblężenia z murami."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Zainstaluj z Warsztatu Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Tak. **Auto Combat AI** oddaje całą twoją armię albo tylko zaznaczone jednos
 Tak. Wybierz stoczenie bitwy, oddaj armię SI i oglądaj. Opcja „Kamera widza” sama przenosi kamerę od starcia do starcia. Wynik pochodzi z prawdziwej bitwy, z twoimi jednostkami i terenem, więc może być lepszy albo gorszy niż przy automatycznym rozstrzygnięciu.
 
 ### Czy AI General 3 jest jeszcze aktualizowany? Czego użyć zamiast niego?
-Na jego stronie w Warsztacie jest napisane, że nie jest już aktualizowany, że prawdopodobnie nadal działa i że inni moderzy mogą go przejąć. Auto Combat AI powstał na jego bazie i jest aktualizowany (wersja 1.12.1). Zachowuje ten sam przycisk i te same skróty, a dodaje plan ataku, rozkazy dla bezczynnych jednostek, automatyczne zdolności armii i oblężenia z murami. Włącz tylko jeden z tych dwóch modów.
+Na jego stronie w Warsztacie jest napisane, że nie jest już aktualizowany, że prawdopodobnie nadal działa i że inni moderzy mogą go przejąć. Auto Combat AI powstał na jego bazie i jest aktualizowany (wersja 1.13.0). Zachowuje ten sam przycisk i te same skróty, a dodaje plan ataku, rozkazy dla bezczynnych jednostek, automatyczne zdolności armii i oblężenia z murami. Włącz tylko jeden z tych dwóch modów.
 
 ### Czy SI może wygrać za mnie oblężenie z murami?
-Bez dużego moda typu overhaul: 20 wygranych oblężeń z murami na 20 w wersji 1.8.0, rozegranych 6 różnymi armiami. Z overhaulem SFO: 0 wygranych na 3, więc w tych dowodź osobiście.
+Bez dużego moda typu overhaul: 20 wygranych oblężeń z murami na 20 w wersji 1.8.0, rozegranych 6 różnymi armiami. Z overhaulem SFO: 1 wygrane na 7, więc w tych dowodź osobiście.
 
 ### W których bitwach lepiej dowodzić osobiście?
 W oblężeniach z murami przy włączonym SFO oraz w bitwach w polu przeciw dwóm armiom wroga, które razem są silniejsze od twojej: 0 wygranych na 8. SI wygrała 27 bitew na 36 przeciw żywym armiom (nie nieumarłym) o sile od 0,7 do 1,05 mojej.
@@ -49,7 +49,7 @@ Nie. Mod jest dostępny i aktualizowany. Steam umieszcza ukryte zdanie „usuni�
 - **Zdolności armii**: SI gry nigdy ich nie używa; Auto Combat AI używa prawie wszystkich: uderzenia tam, gdzie oszczędzą twoje wojska, wzmocnienia i leczenie na twoje oddziały. Przycisk wł./wył. obok przycisku SI.
 - **W pełni automatycznie**: żaden oddział nigdy nie wraca do ciebie; SI może rozegrać całą bitwę.
 - **Lordowie i bohaterowie**: ciężko ranny lord lub bohater walczący z dala od armii wycofuje się do niej. Zaklęcia rzuca SI gry.
-- **Po zwycięstwie**: pościg za uciekającymi wrogami (z AI General 3).
+- **Po zwycięstwie**: SI ściga uciekających wrogów (ulepszone w 1.13.0).
 
 ## Porównanie z AI General 3
 | Funkcja | AI General 3 | Auto Combat AI |
@@ -82,7 +82,7 @@ Poziom normalny. Ci wrogowie byli nieumarli i słabsi od nas. Przeciw żywym arm
 - **Nie łącz z** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ani AI Generalissimus (każdy z nich wydaje rozkazy tym samym oddziałom). Wtedy Auto Combat AI pozostaje wyłączony, a doradca wyjaśnia dlaczego. Better Battle AI działa razem z nim (wygrane bitwy: 4 z 4): nie oddawaj obu tych samych oddziałów.
 - Można bezpiecznie dodać do trwającej kampanii lub z niej usunąć (brak skryptu kampanii).
 - Mody jednostek i frakcji: powinny działać (oddziały są odczytywane z gry).
-- **Przetestowane z SFO i Radious**: bitwy w polu wygrane z oboma; oblężenie z murami wygrane z Radious, z SFO 0 na 3.
+- **Przetestowane z SFO i Radious**: bitwy w polu wygrane z oboma; oblężenie z murami wygrane z Radious, z SFO 1 na 7.
 - **Przetestowane z czterema modami SI**: AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul: 6 wygranych bitew na 6.
 
 ## Znane problemy
@@ -106,7 +106,7 @@ Napisz w dyskusji **Bug reports** (zgłoszenia błędów), podając: wersję mod
 
 ## Ostatnie zmiany
 
-**1.12.1** (2026-12-31): przed pierwszą walką wręcz artyleria strzela najpierw do piechoty tylko wtedy, gdy wróg ma olbrzymiego potwora: w innych bitwach kosztowało to oddziały.
+**1.13.0** (2026-12-31): po zwycięstwie SI zabija więcej uciekających wrogów.
 
 **1.11.0** (2026-12-29): zaatakowana mała armia strzelców o krótkim zasięgu atakuje całością, zamiast czekać; dziennik po każdej bitwie.
 

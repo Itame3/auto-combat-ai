@@ -4,7 +4,7 @@ lang: "de"
 title: "Auto Combat AI: automatische Schlacht & Zuschauermodus, KI steuert Eure Armee, gewinnt Belagerungen (auf Basis von AI General 3)"
 description: "Lasst die KI Eure ganze Armee oder nur gewählte Einheiten in Schlachten von Total War: WARHAMMER III steuern und seht ihr beim Siegen zu, auch bei Belagerungen mit Mauern."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Im Steam Workshop installieren](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Ja. **Auto Combat AI** übergibt deine ganze Armee oder nur die ausgewählten Ei
 Ja. Trag die Schlacht aus, übergib deine Armee der KI und sieh zu. Die Option „Zuschauerkamera“ bewegt die Kamera von selbst von Kampf zu Kampf. Das Ergebnis entsteht in der echten Schlacht, mit deinen Einheiten und dem Gelände; es kann also besser oder schlechter ausfallen als beim automatischen Gefecht.
 
 ### Wird AI General 3 noch aktualisiert? Was kann ich stattdessen nehmen?
-Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.12.1). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
+Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.13.0). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
 
 ### Kann die KI eine Belagerung mit Mauern für mich gewinnen?
-Ohne Overhaul-Mod: 20 von 20 Belagerungen mit Mauern gewonnen, mit Version 1.8.0 und 6 verschiedenen Armeen. Mit dem Overhaul SFO: 0 von 3 gewonnen, führe diese also selbst.
+Ohne Overhaul-Mod: 20 von 20 Belagerungen mit Mauern gewonnen, mit Version 1.8.0 und 6 verschiedenen Armeen. Mit dem Overhaul SFO: 1 von 7 gewonnen, führe diese also selbst.
 
 ### Welche Schlachten sollte ich selbst führen?
 Belagerungen mit Mauern unter SFO und Feldschlachten gegen zwei feindliche Armeen, die zusammen stärker sind als deine: 0 von 8 gewonnen. Gegen lebende Armeen mit dem 0,7- bis 1,05-Fachen meiner Stärke hat die KI 27 von 36 Schlachten gewonnen.
@@ -49,7 +49,7 @@ Nein. Sie ist online und wird aktualisiert. Steam versteckt im Code jeder Worksh
 - **Armeefähigkeiten**: Die KI des Spiels setzt sie nie ein; Auto Combat AI setzt fast alle ein: Schläge dort, wo sie Eure Truppen verschonen, Stärkungen und Heilungen auf Eure Einheiten. Ein/Aus-Schaltfläche neben der KI-Schaltfläche.
 - **Vollautomatisch**: Keine Einheit wird Euch je zurückgegeben; die KI kann die ganze Schlacht schlagen.
 - **Fürsten und Helden**: Ein schwer verwundeter Fürst oder Held, der abseits der Armee kämpft, zieht sich zu ihr zurück. Zauber wirkt die KI des Spiels.
-- **Nach dem Sieg**: Verfolgung fliehender Feinde (aus AI General 3).
+- **Nach dem Sieg**: Die KI jagt fliehende Feinde (verbessert in 1.13.0).
 
 ## Im Vergleich zu AI General 3
 | Funktion | AI General 3 | Auto Combat AI |
@@ -80,7 +80,7 @@ Normaler Schwierigkeitsgrad. Diese Gegner waren untot und schwächer als wir. Ge
 ## Kompatibilität
 - **Nicht kombinieren mit** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics oder AI Generalissimus (jeder gibt denselben Einheiten Befehle). Mit ihnen bleibt Auto Combat AI aus, und der Berater erklärt Euch, warum. Better Battle AI funktioniert zusammen damit (4 von 4 Schlachten gewonnen): gebt nicht beiden dieselben Einheiten.
 - Kann einer laufenden Kampagne hinzugefügt oder daraus entfernt werden (kein Kampagnenskript).
-- **Getestet mit SFO und Radious**: Feldschlachten mit beiden gewonnen; Belagerung mit Mauern mit Radious gewonnen, mit SFO 0 von 3.
+- **Getestet mit SFO und Radious**: Feldschlachten mit beiden gewonnen; Belagerung mit Mauern mit Radious gewonnen, mit SFO 1 von 7.
 
 ## Bekannte Probleme
 - Zwei feindliche Armeen, die zusammen stärker sind als Eure, in einer Feldschlacht: 0 Siege aus 8 im Test.
@@ -103,7 +103,7 @@ Bitte postet in der Diskussion **Bug reports** und nennt: die Mod-Version, Eure 
 
 ## Neueste Änderungen
 
-**1.12.1** (2026-12-31): Die Artillerie schießt nur dann zuerst auf Infanterie, wenn der Feind ein Riesenmonster hat: sonst kostete es Einheiten.
+**1.13.0** (2026-12-31): Nach dem Sieg tötet die KI mehr fliehende Feinde.
 
 ## Danksagung
 Basiert auf [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) von **paperpancake**, der Modder einlädt, es weiterzuführen, und das selbst auf AI General II von **Hambango** und **Decomposed** basiert. Es wird kein Code aus anderen Mods verwendet.

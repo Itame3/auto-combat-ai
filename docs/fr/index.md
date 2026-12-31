@@ -4,7 +4,7 @@ lang: "fr"
 title: "Auto Combat AI : bataille automatique et mode spectateur, l'IA mène votre armée et gagne les sièges (basé sur AI General 3)"
 description: "Laissez l'IA contrôler toute votre armée, ou les unités choisies, dans les batailles de Total War: WARHAMMER III, et regardez-la gagner, sièges avec murs compris."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Installer depuis le Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -22,10 +22,10 @@ Oui. **Auto Combat AI** confie toute votre armée, ou seulement les unités sél
 Oui. Choisissez de livrer la bataille, confiez votre armée à l'IA et regardez. L'option « Caméra de spectateur » déplace seule la caméra d'un combat à l'autre. Le résultat vient de la vraie bataille, avec vos unités et le terrain : il peut donc être meilleur ou moins bon que la résolution automatique.
 
 ### AI General 3 est-il encore mis à jour ? Que prendre à la place ?
-Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.12.1). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
+Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.13.0). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
 
 ### L'IA peut-elle gagner un siège avec murailles à ma place ?
-Sans mod de refonte : 20 sièges avec murailles gagnés sur 20 avec la version 1.8.0 et 6 armées différentes. Avec la refonte SFO : 0 gagné sur 3, menez donc ceux-là vous-même.
+Sans mod de refonte : 20 sièges avec murailles gagnés sur 20 avec la version 1.8.0 et 6 armées différentes. Avec la refonte SFO : 1 gagné sur 7, menez donc ceux-là vous-même.
 
 ### Quelles batailles vaut-il mieux mener soi-même ?
 Les sièges avec murailles sous SFO, et les batailles rangées contre deux armées ennemies qui, ensemble, sont plus fortes que la vôtre : 0 gagnée sur 8. Contre des armées vivantes de 0,7 à 1,05 fois ma force, l'IA a gagné 27 batailles sur 36.
@@ -77,7 +77,7 @@ Difficulté normale. Ennemis : morts-vivants plus faibles. Contre des vivants, 0
 - **Ne pas combiner avec** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ou AI Generalissimus (mêmes unités commandées). Avec eux, Auto Combat AI reste désactivé et le conseiller explique pourquoi. Better Battle AI fonctionne avec lui (4 batailles gagnées sur 4) : ne confiez pas les mêmes unités aux deux.
 - Peut être ajouté à une campagne en cours ou en être retiré (aucun script de campagne).
 - Mods d'unités et de factions : devraient fonctionner (les unités sont lues dans le jeu).
-- **Testé avec SFO et Radious** : une bataille de terrain gagnée avec chacun ; siège avec murs gagné avec Radious (1 sur 1), avec SFO 0 sur 3 : avec SFO, menez vous-même ces sièges.
+- **Testé avec SFO et Radious** : une bataille de terrain gagnée avec chacun ; siège avec murs gagné avec Radious (1 sur 1), avec SFO 1 sur 7 : avec SFO, menez vous-même ces sièges.
 - **Testé avec** : AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul (6 victoires sur 6).
 
 ## Problèmes connus
@@ -104,7 +104,7 @@ Postez dans la discussion **Bug reports** avec : la version du mod, votre factio
 
 ## Derniers changements
 
-**1.12.1** (2026-12-31) : l'artillerie vise d'abord l'infanterie seulement si l'ennemi a un monstre géant.
+**1.13.0** (2026-12-31) : après la victoire, l'IA tue davantage d'ennemis en déroute.
 
 ## Crédits
 Basé sur [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, qui invite les moddeurs à le reprendre, lui-même basé sur AI General II de **Hambango** et **Decomposed**. Aucun code d'autres mods n'est utilisé.

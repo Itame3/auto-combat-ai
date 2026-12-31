@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	추격 모드	false
 mct_auto_combat_ai_chasing_channel_tooltip	승리 후 부대를 제어할 스크립트를 고르세요. 승리 후에는 게임의 AI 플래너가 패주하는 적을 추격하지 않습니다. 이 모드는 모두 모더가 만들었습니다.	false
 mct_auto_combat_ai_BETA_value_text	베타	false
 mct_auto_combat_ai_CURRENT_value_text	현재	false
-mct_auto_combat_ai_CURRENT_value_tooltip	2025년 3월 기준으로 "현재" 모드의 추격 방식은 여전히 "원본"과 같습니다("원본"에는 작은 수정이 적용됨).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	"베타"와 같은 스크립트입니다. 도망치는 적을 부대들에 나누어 맡깁니다. "원본"은 예전의 더 단순한 추격을 유지합니다.	false
 mct_auto_combat_ai_ORIGINAL_value_text	원본	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	이 모드는 가끔 작은 수정을 받지만 paperpancake가 AI General II를 맡기 전의 방식을 유지합니다. 이 모드를 고르면 앞으로의 변경 대부분(작은 수정 제외)을 받지 않게 됩니다.	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	베타, 사격 없음	false

@@ -4,7 +4,7 @@ lang: "cs"
 title: "Auto Combat AI: automatická bitva a režim diváka, AI velí vaší armádě a vyhrává obléhání (na bázi AI General 3)"
 description: "Nech AI ovládat celou tvou armádu, nebo jen vybrané jednotky, v bitvách Total War: WARHAMMER III a dívej se, jak vyhrává, včetně obléhání s hradbami."
 ---
-# Auto Combat AI 1.12.1 (Total War: WARHAMMER III)
+# Auto Combat AI 1.13.0 (Total War: WARHAMMER III)
 
 [Nainstalovat z Workshopu služby Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,10 +23,10 @@ Ano. **Auto Combat AI** svěří celou vaši armádu, nebo jen vybrané jednotky
 Ano. Zvolte, že bitvu vybojujete, svěřte armádu AI a dívejte se. Možnost „Divácká kamera“ sama přesouvá kameru od jednoho střetu k druhému. Výsledek vychází ze skutečné bitvy, s vašimi jednotkami a terénem, takže může být lepší i horší než při automatickém rozhodnutí.
 
 ### Je AI General 3 ještě aktualizován? Co použít místo něj?
-Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.12.1). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
+Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.13.0). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
 
 ### Dokáže za mě AI vyhrát obléhání s hradbami?
-Bez overhaul modu: 20 vyhraných obléhání s hradbami z 20 ve verzi 1.8.0, se 6 různými armádami. S overhaulem SFO: 0 vyhraných ze 3, takže tato obléhání veďte sami.
+Bez overhaul modu: 20 vyhraných obléhání s hradbami z 20 ve verzi 1.8.0, se 6 různými armádami. S overhaulem SFO: 1 vyhrané ze 7, takže tato obléhání veďte sami.
 
 ### Které bitvy je lepší vést osobně?
 Obléhání s hradbami s modem SFO a polní bitvy proti dvěma nepřátelským armádám, které jsou dohromady silnější než ta vaše: 0 vyhraných z 8. Proti živým armádám (ne nemrtvým) o síle 0,7- až 1,05násobku síly mé armády vyhrála AI 27 bitev z 36.
@@ -49,7 +49,7 @@ Ne. Je online a aktualizovaný. Steam vkládá do kódu každé stránky Worksho
 - **Schopnosti armády**: AI hry je nikdy nepoužívá; Auto Combat AI použije téměř všechny: údery tam, kde ušetří vaše jednotky, posily a léčení na vaše jednotky. Tlačítko zap./vyp. vedle tlačítka AI.
 - **Plně automaticky**: žádná jednotka se vám nikdy nevrací; AI může odehrát celou bitvu.
 - **Lordi a hrdinové**: těžce zraněný lord nebo hrdina bojující daleko od armády se k ní stáhne. Kouzla sesílá AI hry.
-- **Po vítězství**: pronásledování prchajících nepřátel (z AI General 3).
+- **Po vítězství**: AI pronásleduje prchající nepřátele (vylepšeno v 1.13.0).
 
 ## Srovnání s AI General 3
 | Funkce | AI General 3 | Auto Combat AI |
@@ -82,7 +82,7 @@ Normální obtížnost. Tito nepřátelé byli nemrtví a slabší než my. Prot
 - **Nekombinujte s** AI General 3, AI Army Control, Ars Tactica 2, AI General: Unified Tactics ani AI Generalissimus (každý z nich dává rozkazy stejným jednotkám). S nimi zůstane Auto Combat AI vypnutý a rádce vám vysvětlí proč. Better Battle AI s ním funguje (vyhrané bitvy: 4 z 4): nedávejte oběma stejné jednotky.
 - Lze bezpečně přidat do rozehrané kampaně nebo z ní odebrat (žádný skript kampaně).
 - Mody jednotek a frakcí: měly by fungovat (jednotky se načítají ze hry).
-- **Testováno s SFO a Radious**: polní bitvy vyhrány s oběma; obléhání s hradbami vyhráno s Radious, s SFO 0 z 3.
+- **Testováno s SFO a Radious**: polní bitvy vyhrány s oběma; obléhání s hradbami vyhráno s Radious, s SFO 1 ze 7.
 - **Testováno se čtyřmi mody AI**: AI Coordinated Assault, Siege AI & Mechanics Overhaul, DeepWar AI, Hecleas AI Overhaul: 6 vyhraných bitev z 6.
 
 ## Známé problémy
@@ -106,7 +106,7 @@ Pište do diskuze **Bug reports** (hlášení chyb) a uveďte: verzi modu, vaši
 
 ## Poslední změny
 
-**1.12.1** (2026-12-31): před první řeží střílí dělostřelectvo nejdřív na pěchotu, jen když má nepřítel obří monstrum: jinde to stálo jednotky.
+**1.13.0** (2026-12-31): po vítězství AI pobije více prchajících nepřátel.
 
 Celá historie je na kartě Change Notes (poznámky ke změnám).
 

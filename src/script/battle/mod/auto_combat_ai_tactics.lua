@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.12.1
+    Auto Combat AI - tactics module                                              version 1.13.0
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.12.1",
+    version = "1.13.0",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,

@@ -100,9 +100,9 @@ mct_auto_combat_ai_chasing_channel_tooltip	Choose which script will control your
 mct_auto_combat_ai_BETA_value_text	beta	false
 mct_auto_combat_ai_BETA_value_tooltip		false
 mct_auto_combat_ai_CURRENT_value_text	current	false
-mct_auto_combat_ai_CURRENT_value_tooltip	 As of 03/2025, the "current" channel still has the same chasing behavior as "original" (which got minor bug fixes).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Same script as "beta": it shares the fleeing enemies out between your units. "original" keeps the older, simpler chase.	false
 mct_auto_combat_ai_ORIGINAL_value_text	original	false
-mct_auto_combat_ai_ORIGINAL_value_tooltip	This channel sometimes receives minor bug fixes, but keeps the overall approach the same as before paperpancake started maintaining AI General II. If you choose this, you are opting out of most future changes (except for minor bug fixes), such as if the beta becomes the current version in the future.	false
+mct_auto_combat_ai_ORIGINAL_value_tooltip	This channel sometimes receives minor bug fixes, but keeps the overall approach the same as before paperpancake started maintaining AI General II. If you choose this, you are opting out of most future changes (except for minor bug fixes).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta without firing	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_tooltip	Use the beta channel script, but treat all units as melee and turn off "fire at will" (some insubordinate fire-while-moving units might ignore this and fire anyway)	false
 mct_auto_combat_ai_CURRENT_WITHOUT_FIRING_value_text	current without firing	false

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.13.0 (2026-12-31)
+**Changed: after victory, the AI hunts down more of the routing enemies**
+
+- The default pursuit ("current") now uses AI General 3's newer script, until now only behind the "beta" choice, with corrections. It shares the routing enemies out between your units.
+- Measured on 8 battles played twice from the same start (Nagash, Empire and Dwarf armies against Skaven, Empire and Orcs): 912 routing enemies killed in the 110 seconds after victory instead of 554, and more in each of the 8.
+- To keep the older pursuit, choose "original" in the options.
+
+**Corrected in that script**
+
+- Your melee units no longer stop once your shooters have taken all the targets, and shooters keep their target.
+- A unit you take back during the pursuit obeys you at once, gets its fire at will setting back and leaves the melee mode.
+- With a "without firing" pursuit, artillery stays quiet and obeys you.
+
+**About SFO**
+
+- Letting the artillery fire before the assault of a walled city was tried with SFO: 3 victories out of 7, against 1 out of 7 without it. That is below the level I had set beforehand, so it is not in this version. With SFO, lead walled siege attacks yourself.
+
 ## 1.12.1 (2026-12-31)
 **Changed: the artillery rule of 1.12.0 now works only against an army with a giant monster**
 

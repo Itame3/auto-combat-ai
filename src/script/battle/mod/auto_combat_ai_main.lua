@@ -862,7 +862,8 @@ function auto_combat_ai:cache_behaviors(su_to_cache)
 end;
 
 ---@param su_to_restore script_unit
-function auto_combat_ai:restore_cached_behaviors(su_to_restore)
+---@param keep_cache boolean? restore again later (T286: the chase after victory turns fire at will off)
+function auto_combat_ai:restore_cached_behaviors(su_to_restore, keep_cache)
     local uc = su_to_restore.uc;
     if uc then
         local unit = su_to_restore.unit;
@@ -871,12 +872,12 @@ function auto_combat_ai:restore_cached_behaviors(su_to_restore)
 
             if su_to_restore.aca_cached_fire_at_will ~= nil and unit:can_use_behaviour("fire_at_will") then
                 uc:change_behaviour_active("fire_at_will", su_to_restore.aca_cached_fire_at_will);
-                su_to_restore.aca_cached_fire_at_will = nil;
+                if not keep_cache then su_to_restore.aca_cached_fire_at_will = nil; end;
             end;
 
             if su_to_restore.aca_cached_skirmish ~= nil and unit:can_use_behaviour("skirmish") then
                 uc:change_behaviour_active("skirmish", su_to_restore.aca_cached_skirmish);
-                su_to_restore.aca_cached_skirmish = nil;
+                if not keep_cache then su_to_restore.aca_cached_skirmish = nil; end;
             end;
         --end;
     end;
@@ -904,6 +905,11 @@ function auto_combat_ai:remove_from_ai(su_to_remove, skip_ai_list_update, skip_e
             self:restore_cached_behaviors(su_to_remove);
             su_to_remove.aca_ai_controlled = nil;
             pcall(function() aca_tactics.forget(su_to_remove.unit); end);
+            -- T286: the chase after victory puts shooters in melee mode, and the orders above keep the unit from the player
+            if self.current_phase >= aca_util.MOCK_VICTORY_COUNTDOWN and su_to_remove.uc then
+                su_to_remove.uc:melee(false);
+                su_to_remove.uc:release_control();
+            end;
 
         elseif su_to_remove.aca_ai_overridden then
             self:end_override_for(su_to_remove, tostring(su_to_remove.unit:unique_ui_id()));
@@ -953,7 +959,7 @@ function auto_combat_ai:switch_from_ai_planner_to_unit_controllers()
 
         local local_ai_list = self.ai_list;
         for i = 1, #local_ai_list do
-            self:restore_cached_behaviors(local_ai_list[i]);
+            self:restore_cached_behaviors(local_ai_list[i], true);
         end;
 
     end;
@@ -1995,20 +2001,20 @@ function auto_combat_ai:chasing_config_forbids_firing()
     return config.chasing_channel == "beta_without_firing" or config.chasing_channel == "current_without_firing" or config.chasing_channel == "original_without_firing";
 end;
 
+--T286: "current" uses the same script as "beta" (more fleeing enemies killed after victory); only "original" keeps the older one
+function auto_combat_ai:chasing_config_wants_original()
+    return config.chasing_channel == "original" or config.chasing_channel == "original_without_firing";
+end;
+
 function auto_combat_ai:handle_chasing_script_from_config()
 
     local prev_chasing_script = self.chasing_script_to_use;
 
-    --TOCONSIDER: Should beta only be allowed in bm:battle_type() ~= "land_normal" and/or "land_ambush"? Others?
-    if config.chasing_channel == "beta" or config.chasing_channel == "beta_without_firing" then
-
-        self.chasing_script_to_use = aca_chasing;
-        
-    else --if config.chasing_channel == "original" or config.chasing_channel == "original_without_firing"
-         --   or config.chasing_channel == "current" or config.chasing_channel == "current_without_firing" then --also should catch anything else odd the user might have entered
-
+    --TOCONSIDER: Should the newer script only be allowed in bm:battle_type() ~= "land_normal" and/or "land_ambush"? Others?
+    if self:chasing_config_wants_original() then
         self.chasing_script_to_use = aca_chasing_orig;
-
+    else --also catches anything odd the user might have entered
+        self.chasing_script_to_use = aca_chasing;
     end;
 
     if not self.chasing_script_to_use then
@@ -2049,13 +2055,13 @@ function auto_combat_ai:do_full_config_load(is_first_time)
             --note that all chasing scripts are required if the user has MCT, because MCT allows users to switch between them
             --  TOCONSIDER: is ^ that necessary?
             local mct_enabled = get_mct and is_function(get_mct);
-            local use_beta_chasing = config.chasing_channel == "beta" or config.chasing_channel == "beta_without_firing";
+            local use_original_chasing = self:chasing_config_wants_original();
 
-            if use_beta_chasing or mct_enabled then
+            if not use_original_chasing or mct_enabled then
                 require_pancake_libs("aca_chasing_pancake");
             end;
             
-            if not use_beta_chasing or mct_enabled then
+            if use_original_chasing or mct_enabled then
                 require_pancake_libs("aca_chasing_original");
             end;
         end;

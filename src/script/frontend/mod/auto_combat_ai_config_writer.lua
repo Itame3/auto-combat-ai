@@ -69,9 +69,9 @@ start_with_auto_controlled_rallying = false
 -- Choose which script will control your units after victory is declared.
 -- The game's AI planner doesn't chase routing enemies after victory, so all these are modder-created.
 -- See the mod's discussion tab on Steam for more details.
--- As of 03/2025, the "current" channel still has the same chasing behavior as "original" (which got minor bug fixes).
--- If you choose "original", you are opting out of any future changes (except for minor bug fixes),
--- such as if the beta becomes the current version in the future.
+-- The "current" channel uses the same script as "beta": it shares the fleeing enemies out between your units.
+-- "original" keeps the older, simpler chase.
+-- If you choose "original", you are opting out of any future changes (except for minor bug fixes).
 -- Options:
 --      chasing_channel = "beta"
 --      chasing_channel = "current"
@@ -244,9 +244,9 @@ local aca_2025_03_update_text =
 -- Choose which script will control your units after victory is declared.
 -- The game's AI planner doesn't chase routing enemies after victory, so all these are modder-created.
 -- See the mod's discussion tab on Steam for more details.
--- As of 03/2025, the "current" channel still has the same chasing behavior as "original" (which got minor bug fixes).
--- If you choose "original", you are opting out of any future changes (except for minor bug fixes),
--- such as if the beta becomes the current version in the future.
+-- The "current" channel uses the same script as "beta": it shares the fleeing enemies out between your units.
+-- "original" keeps the older, simpler chase.
+-- If you choose "original", you are opting out of any future changes (except for minor bug fixes).
 -- Options:
 --      chasing_channel = "beta"
 --      chasing_channel = "current"

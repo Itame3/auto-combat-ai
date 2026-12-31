@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	Modalità di inseguimento	false
 mct_auto_combat_ai_chasing_channel_tooltip	Scegli lo script che controlla le tue unità dopo la vittoria. Il pianificatore IA del gioco non insegue i nemici in rotta; tutte queste modalità sono state create da modder.	false
 mct_auto_combat_ai_BETA_value_text	beta	false
 mct_auto_combat_ai_CURRENT_value_text	attuale	false
-mct_auto_combat_ai_CURRENT_value_tooltip	Da 03/2025 la modalità «attuale» insegue come la «originale» (che ha ricevuto piccole correzioni).	false
+mct_auto_combat_ai_CURRENT_value_tooltip	Stesso script di «beta»: distribuisce i nemici in fuga tra le tue unità. «originale» mantiene l'inseguimento precedente, più semplice.	false
 mct_auto_combat_ai_ORIGINAL_value_text	originale	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	Questa modalità riceve a volte piccole correzioni, ma mantiene l'approccio di prima che paperpancake riprendesse AI General II. Scegliendola rinunci alla maggior parte dei cambiamenti futuri (salvo piccole correzioni).	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	beta senza tiro	false

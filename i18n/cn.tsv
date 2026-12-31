@@ -80,7 +80,7 @@ mct_auto_combat_ai_chasing_channel_text	追击模式	false
 mct_auto_combat_ai_chasing_channel_tooltip	选择胜利后控制部队的脚本。胜利后，游戏的AI规划器不会追击溃逃的敌人；这些模式都由模组作者制作。	false
 mct_auto_combat_ai_BETA_value_text	测试版	false
 mct_auto_combat_ai_CURRENT_value_text	当前	false
-mct_auto_combat_ai_CURRENT_value_tooltip	截至2025年3月，“当前”模式的追击方式仍与“原版”相同（后者有小修正）。	false
+mct_auto_combat_ai_CURRENT_value_tooltip	与“测试版”使用同一脚本：把溃逃的敌人分配给各部队追击。“原版”保留较旧、较简单的追击方式。	false
 mct_auto_combat_ai_ORIGINAL_value_text	原版	false
 mct_auto_combat_ai_ORIGINAL_value_tooltip	此模式有时会获得小修正，但保留paperpancake接手AI General II之前的做法。选择它意味着放弃大部分未来的改动（小修正除外）。	false
 mct_auto_combat_ai_BETA_WITHOUT_FIRING_value_text	测试版，不射击	false
