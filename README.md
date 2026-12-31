@@ -1,6 +1,6 @@
 # Auto Combat AI (Total War: WARHAMMER III)
 
-Install it from the Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
+Install it from the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442>
 
 Version 1.12.1, 2026-12-31
 
@@ -110,7 +110,7 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.
 
-Website, in 15 languages: https://itame3.github.io/auto-combat-ai/
+Website, in 15 languages: <https://itame3.github.io/auto-combat-ai/>
 
 ## Build the pack from the sources
 `python tools/build.py auto_combat_ai.pack` (Python 3, nothing to install), then put the file in the game's `data` folder.

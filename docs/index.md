@@ -6,7 +6,7 @@ description: "Let the AI control your whole army, or only the units you choose, 
 ---
 # Auto Combat AI (Total War: WARHAMMER III)
 
-Install it from the Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442
+Install it from the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442>
 
 Version 1.12.1, 2026-12-31
 
