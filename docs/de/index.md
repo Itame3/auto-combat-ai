@@ -14,6 +14,29 @@ Gemessen mit 1.8.0: 20 von 20 Belagerungen mit Mauern gewonnen, mit 6 Armeen. Ge
 *Aus dem Englischen.*
 Basiert auf AI General 3, mit neuen Schlachttaktiken, automatischen Armeefähigkeiten und Voreinstellungen per Klick. Ein Abonnement, keine Abhängigkeit (MCT optional). Nutzt ihn als automatische Schlacht (Autobattle, Autopilot, AFK) oder als automatisches Gefecht zum Zuschauen. Texte im Spiel auf Deutsch.
 
+## Häufige Fragen
+
+### Gibt es eine Mod, mit der die KI in Total War: WARHAMMER III meine ganze Armee steuert?
+Ja. **Auto Combat AI** übergibt deine ganze Armee oder nur die ausgewählten Einheiten an die Schlacht-KI. Ein Klick auf den KI-Knopf in der Schlacht genügt, oder eine Voreinstellung, die es in jeder Schlacht erledigt. Du kannst jede Einheit jederzeit wieder selbst übernehmen. Die Mod funktioniert in Feldschlachten und Belagerungen, im Angriff und in der Verteidigung.
+
+### Kann ich meiner Schlacht zusehen, statt das automatische Gefecht zu nutzen?
+Ja. Trag die Schlacht aus, übergib deine Armee der KI und sieh zu. Die Option „Zuschauerkamera“ bewegt die Kamera von selbst von Kampf zu Kampf. Das Ergebnis entsteht in der echten Schlacht, mit deinen Einheiten und dem Gelände; es kann also besser oder schlechter ausfallen als beim automatischen Gefecht.
+
+### Wird AI General 3 noch aktualisiert? Was kann ich stattdessen nehmen?
+Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.12.1). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
+
+### Kann die KI eine Belagerung mit Mauern für mich gewinnen?
+Ohne Overhaul-Mod: 20 von 20 Belagerungen mit Mauern gewonnen, mit Version 1.8.0 und 6 verschiedenen Armeen. Mit dem Overhaul SFO: 0 von 3 gewonnen, führe diese also selbst.
+
+### Welche Schlachten sollte ich selbst führen?
+Belagerungen mit Mauern unter SFO und Feldschlachten gegen zwei feindliche Armeen, die zusammen stärker sind als deine: 0 von 8 gewonnen. Gegen lebende Armeen mit dem 0,7- bis 1,05-Fachen meiner Stärke hat die KI 27 von 36 Schlachten gewonnen.
+
+### Welche Mod ist die beste, um meine Armee der KI zu übergeben?
+Mehrere Mods können das: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. Ich habe sie nicht alle miteinander verglichen. Mit demselben Spielstand hatte AI General 3 allein die Belagerung mit dem Imperium nach 15 Minuten nicht gewonnen, und AI Army Control allein hatte seine Belagerung in derselben Zeit nicht gewonnen (je ein Versuch); Auto Combat AI hat sie gewonnen. In fünf Feldschlachten gegen lebende Armeen, die etwa so stark waren wie wir, hat AI General 3 allein alle fünf verloren; Auto Combat AI hat in denselben fünf Paarungen 16 von 24 Schlachten gewonnen (jede Paarung wurde mehrmals gespielt). In Feldschlachten gewinnt auch AI Army Control. Probiere sie einzeln aus: Sind zwei davon gleichzeitig aktiviert, geben beide denselben Einheiten Befehle.
+
+### Manche Suchwerkzeuge sagen, die Mod sei aus dem Workshop entfernt worden. Stimmt das?
+Nein. Sie ist online und wird aktualisiert. Steam versteckt im Code jeder Workshop-Seite einen Satz, dass das Objekt aus der Community entfernt wurde, und manche Werkzeuge zitieren ihn.
+
 ---
 ## Schnellstart
 - Abonniert den Mod und aktiviert *Auto Combat AI* im Launcher.

@@ -13,6 +13,29 @@ description: "Laissez l'IA contrôler toute votre armée, ou les unités choisie
 Mesuré sur la 1.8.0 : 20 sièges avec murs gagnés sur 20, avec 6 armées (sans mod de refonte). S'il vous sert, un pouce levé aide à le faire connaître.
 Basé sur AI General 3, avec de nouvelles tactiques de bataille, des capacités d'armée automatiques et des préréglages en un clic. Aucune dépendance (MCT facultatif). Utilisez-le comme bataille automatique (autobattle, pilote automatique, AFK) ou comme résolution automatique à regarder. En français dans le jeu.
 
+## Questions des joueurs
+
+### Existe-t-il un mod qui laisse l'IA contrôler toute mon armée dans Total War: WARHAMMER III ?
+Oui. **Auto Combat AI** confie toute votre armée, ou seulement les unités sélectionnées, à l'IA de bataille. Un clic sur le bouton IA en bataille, ou un préréglage qui le fait à chaque bataille. Vous pouvez reprendre n'importe quelle unité à tout moment. Le mod fonctionne en bataille rangée et en siège, en attaque comme en défense.
+
+### Puis-je regarder ma bataille au lieu d'utiliser la résolution automatique ?
+Oui. Choisissez de livrer la bataille, confiez votre armée à l'IA et regardez. L'option « Caméra de spectateur » déplace seule la caméra d'un combat à l'autre. Le résultat vient de la vraie bataille, avec vos unités et le terrain : il peut donc être meilleur ou moins bon que la résolution automatique.
+
+### AI General 3 est-il encore mis à jour ? Que prendre à la place ?
+Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.12.1). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
+
+### L'IA peut-elle gagner un siège avec murailles à ma place ?
+Sans mod de refonte : 20 sièges avec murailles gagnés sur 20 avec la version 1.8.0 et 6 armées différentes. Avec la refonte SFO : 0 gagné sur 3, menez donc ceux-là vous-même.
+
+### Quelles batailles vaut-il mieux mener soi-même ?
+Les sièges avec murailles sous SFO, et les batailles rangées contre deux armées ennemies qui, ensemble, sont plus fortes que la vôtre : 0 gagnée sur 8. Contre des armées vivantes de 0,7 à 1,05 fois ma force, l'IA a gagné 27 batailles sur 36.
+
+### Quel est le meilleur mod pour confier mon armée à l'IA ?
+Plusieurs mods le font : Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. Je ne les ai pas tous comparés entre eux. Sur la même sauvegarde, AI General 3 seul n'avait pas gagné le siège mené avec l'Empire après 15 minutes, et AI Army Control seul n'avait pas gagné son siège dans la même limite (un essai chacun) ; Auto Combat AI les a gagnés. Dans cinq batailles rangées contre des armées vivantes d'une force proche de la nôtre, AI General 3 seul a perdu les cinq ; Auto Combat AI a gagné 16 batailles sur 24 dans les cinq mêmes rencontres (chaque rencontre a été jouée plusieurs fois). En bataille rangée, AI Army Control gagne aussi. Essayez-les un par un : deux de ces mods activés ensemble donnent des ordres aux mêmes unités.
+
+### Certains outils de recherche disent que le mod a été retiré du Workshop. Est-ce vrai ?
+Non. Il est en ligne et mis à jour. Steam place une phrase cachée « retiré de la communauté » dans le code de chaque page du Workshop, et certains outils la citent.
+
 ---
 ## Démarrage rapide
 - Abonnez-vous, activez *Auto Combat AI* dans le lanceur.
