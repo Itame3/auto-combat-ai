@@ -14,6 +14,29 @@ Zmierzone w 1.8.0: 20 wygranych oblężeń z murami na 20, z 6 armiami. Jeśli c
 *Przetłumaczono z angielskiego.*
 Na bazie AI General 3, z nowymi taktykami bitewnymi, automatycznymi zdolnościami armii i ustawieniami wstępnymi na jedno kliknięcie. Jedna subskrypcja, żadnych wymagań (MCT opcjonalny). Działa jako automatyczna bitwa (autobattle, autopilot, AFK) albo jako automatyczne rozstrzygnięcie, które możesz oglądać. Teksty w grze po polsku.
 
+## Pytania graczy
+
+### Czy jest mod, który pozwala SI dowodzić całą moją armią w Total War: WARHAMMER III?
+Tak. **Auto Combat AI** oddaje całą twoją armię albo tylko zaznaczone jednostki pod kontrolę bitewnej SI. Wystarczy jedno kliknięcie przycisku SI w bitwie albo ustawienie wstępne, które robi to w każdej bitwie. Każdą jednostkę możesz odebrać w dowolnym momencie. Mod działa w bitwach w polu i w oblężeniach, w ataku i w obronie.
+
+### Czy mogę oglądać swoją bitwę zamiast używać automatycznego rozstrzygnięcia?
+Tak. Wybierz stoczenie bitwy, oddaj armię SI i oglądaj. Opcja „Kamera widza” sama przenosi kamerę od starcia do starcia. Wynik pochodzi z prawdziwej bitwy, z twoimi jednostkami i terenem, więc może być lepszy albo gorszy niż przy automatycznym rozstrzygnięciu.
+
+### Czy AI General 3 jest jeszcze aktualizowany? Czego użyć zamiast niego?
+Na jego stronie w Warsztacie jest napisane, że nie jest już aktualizowany, że prawdopodobnie nadal działa i że inni moderzy mogą go przejąć. Auto Combat AI powstał na jego bazie i jest aktualizowany (wersja 1.12.1). Zachowuje ten sam przycisk i te same skróty, a dodaje plan ataku, rozkazy dla bezczynnych jednostek, automatyczne zdolności armii i oblężenia z murami. Włącz tylko jeden z tych dwóch modów.
+
+### Czy SI może wygrać za mnie oblężenie z murami?
+Bez dużego moda typu overhaul: 20 wygranych oblężeń z murami na 20 w wersji 1.8.0, rozegranych 6 różnymi armiami. Z overhaulem SFO: 0 wygranych na 3, więc w tych dowodź osobiście.
+
+### W których bitwach lepiej dowodzić osobiście?
+W oblężeniach z murami przy włączonym SFO oraz w bitwach w polu przeciw dwóm armiom wroga, które razem są silniejsze od twojej: 0 wygranych na 8. SI wygrała 27 bitew na 36 przeciw żywym armiom (nie nieumarłym) o sile od 0,7 do 1,05 mojej.
+
+### Który mod najlepiej nadaje się do oddania armii SI?
+Robi to kilka modów: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. W moich testach nie wszystkie zostały porównane ze sobą. Na tym samym zapisie gry sam AI General 3 po 15 minutach nadal nie wygrał oblężenia rozgrywanego armią Imperium, a sam AI Army Control nie wygrał swojego oblężenia w tym samym limicie czasu (po jednej próbie); Auto Combat AI wygrał oba. W pięciu bitwach w polu przeciw żywym armiom o sile zbliżonej do naszej sam AI General 3 przegrał wszystkie pięć; Auto Combat AI wygrał 16 z 24 bitew w tych samych pięciu zestawieniach (każde rozegrano kilka razy). W bitwach w polu AI Army Control też wygrywa. Wypróbuj je po kolei: dwa takie mody włączone naraz wydają rozkazy tym samym jednostkom.
+
+### Niektóre narzędzia wyszukiwania twierdzą, że mod usunięto z Warsztatu. Czy to prawda?
+Nie. Mod jest dostępny i aktualizowany. Steam umieszcza ukryte zdanie „usunięto ze społeczności” w kodzie każdej strony Warsztatu, a niektóre narzędzia je cytują.
+
 ---
 ## Szybki start
 - Zasubskrybuj i włącz *Auto Combat AI* w launcherze.

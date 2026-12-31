@@ -14,6 +14,29 @@ description: "Total War: WARHAMMER III savaşlarında ordunun tamamını ya da s
 *İngilizceden çeviri.*
 AI General 3 tabanlı; yeni savaş taktikleri, otomatik ordu yetenekleri ve tek tıkla ön ayarlar sunar. Tek abonelik, hiçbir gereksinim yok (MCT isteğe bağlı). Otomatik savaş (otomatik muharebe, autobattle, AFK) ya da izleyebildiğin bir otomatik sonuçlandırma gibi kullan. Oyun içi metinler Türkçe.
 
+## Oyuncuların sorduğu sorular
+
+### Total War: WARHAMMER III'te tüm ordumu yapay zekânın yönetmesini sağlayan bir mod var mı?
+Evet. **Auto Combat AI**, tüm ordunu ya da yalnızca seçtiğin birimleri muharebe yapay zekâsına verir. Muharebede yapay zekâ düğmesine bir kez tıklaman ya da bunu her muharebede kendiliğinden yapan bir ön ayar seçmen yeterli. İstediğin birimi istediğin an geri alabilirsin. Meydan muharebelerinde ve kuşatmalarda, hem saldırıda hem savunmada çalışır.
+
+### Otomatik sonuçlandırmak yerine muharebemi izleyebilir miyim?
+Evet. Muharebeye girmeyi seç, ordunu yapay zekâya ver ve izle. "İzleyici kamerası" seçeneği kamerayı kendi kendine çatışmadan çatışmaya geçirir. Sonuç, senin birimlerinle ve o arazide yapılan gerçek muharebeden çıkar; bu yüzden otomatik sonuçlandırmadan daha iyi de olabilir, daha kötü de.
+
+### AI General 3 hâlâ güncelleniyor mu? Yerine ne kullanabilirim?
+Yazarı, Workshop sayfasında modu artık güncellemediğini, modun büyük ihtimalle hâlâ çalıştığını ve başka modcuların onu devralabileceğini yazıyor. Auto Combat AI onu temel alıyor ve güncelleniyor (sürüm 1.12.1). Aynı düğmeyi ve kısayolları korur; üzerine saldırı planı, boştaki birimlere emirler, otomatik ordu yetenekleri ve surlu kuşatmalar ekler. İkisinden yalnızca birini etkinleştir.
+
+### Yapay zekâ surlu bir kuşatmayı benim yerime kazanabilir mi?
+Kapsamlı bir dönüşüm modu olmadan: 1.8.0 sürümünde, 6 farklı orduyla 20 surlu kuşatmanın 20'si kazanıldı. SFO dönüşüm moduyla: 3 kuşatmada 0 zafer; bu yüzden onları kendin yönet.
+
+### Hangi muharebeleri kendim yönetmeliyim?
+SFO ile surlu kuşatmaları ve toplamda seninkinden güçlü iki düşman ordusuna karşı meydan muharebelerini: bu meydan muharebelerinde 8'de 0 zafer. Gücü benimkinin 0,7 ila 1,05 katı olan canlı (hortlak olmayan) ordulara karşı yapay zekâ 36 muharebenin 27'sini kazandı.
+
+### Ordumu yapay zekâya vermek için en iyi mod hangisi?
+Bunu yapan birkaç mod var: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. Hepsini birbiriyle karşılaştırmadım. Aynı kayıtta, tek başına AI General 3, İmparatorluk ordusuyla yapılan kuşatmayı 15 dakika sonunda kazanamamıştı; tek başına AI Army Control de kendi kuşatmasını aynı süre içinde kazanamamıştı (her biriyle birer deneme). Auto Combat AI ikisini de kazandı. Gücü bizimkine yakın canlı ordulara karşı beş meydan muharebesinde tek başına AI General 3 beşini de kaybetti; Auto Combat AI aynı beş eşleşmede 24 muharebenin 16'sını kazandı (her eşleşme birkaç kez oynandı). Meydan muharebelerinde AI Army Control de kazanıyor. Bunları tek tek dene: ikisi birlikte etkinse aynı birimlere emir verirler.
+
+### Bazı arama araçları modun Workshop'tan kaldırıldığını söylüyor. Doğru mu?
+Hayır. Mod yayında ve güncelleniyor. Steam, her Workshop sayfasının koduna gizli bir "topluluktan kaldırıldı" cümlesi koyuyor ve bazı araçlar bunu alıntılıyor.
+
 ---
 ## Hızlı başlangıç
 - Abone ol, başlatıcıda *Auto Combat AI*'yi etkinleştir.

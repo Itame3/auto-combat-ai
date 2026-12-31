@@ -14,6 +14,29 @@ Medido na 1.8.0: 20 cercos com muralhas vencidos de 20, com 6 exércitos diferen
 *Traduzido do inglês.*
 Baseado no AI General 3, com novas táticas de batalha, habilidades de exército automáticas e predefinições de um clique. Uma única inscrição, nenhum requisito (MCT opcional). Use como batalha automática (autobattle, piloto automático, AFK) que você pode assistir. Textos em português no jogo.
 
+## Perguntas dos jogadores
+
+### Existe um mod que deixa a IA controlar todo o meu exército em Total War: WARHAMMER III?
+Sim. O **Auto Combat AI** entrega todo o seu exército, ou só as unidades que você selecionar, à IA de batalha. Basta um clique no botão de IA durante a batalha, ou uma predefinição que faz isso em toda batalha. Você pode retomar qualquer unidade a qualquer momento. Funciona em batalhas em campo aberto e em cercos, no ataque e na defesa.
+
+### Posso assistir à minha batalha em vez de usar a batalha automática do jogo?
+Sim. Escolha travar a batalha, entregue seu exército à IA e assista. A opção "Câmera de espectador" move a câmera automaticamente de um combate a outro. O resultado vem da batalha de verdade, com as suas unidades e o terreno, então pode ser melhor ou pior que o da batalha automática.
+
+### O AI General 3 ainda é atualizado? O que posso usar no lugar dele?
+A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.12.1). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
+
+### A IA consegue vencer um cerco com muralhas por mim?
+Sem mod de overhaul: 20 cercos com muralhas vencidos de 20 na versão 1.8.0, com 6 exércitos diferentes. Com o overhaul SFO: 0 vencidos de 3, então comande esses você mesmo.
+
+### Quais batalhas é melhor eu mesmo comandar?
+Os cercos com muralhas no SFO e as batalhas em campo aberto contra dois exércitos inimigos que, juntos, são mais fortes que o seu: 0 vencidas de 8. Contra exércitos vivos (não mortos-vivos) com 0,7 a 1,05 vez a minha força, a IA venceu 27 batalhas de 36.
+
+### Qual é o melhor mod para entregar meu exército à IA?
+Vários mods fazem isso: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. Não testei todos uns contra os outros. No mesmo save, o AI General 3 sozinho ainda não tinha vencido, depois de 15 minutos, o cerco jogado com o exército do Império, e o AI Army Control sozinho não tinha vencido o cerco dele dentro do mesmo limite (um teste cada); o Auto Combat AI venceu os dois. Em cinco batalhas em campo aberto contra exércitos vivos de força próxima à nossa, o AI General 3 sozinho perdeu as cinco; o Auto Combat AI venceu 16 de 24 batalhas nos mesmos cinco confrontos (cada confronto foi jogado várias vezes). Em campo aberto, o AI Army Control também vence. Experimente um de cada vez: dois deles ativados juntos dão ordens às mesmas unidades.
+
+### Algumas ferramentas de busca dizem que o mod foi removido da Oficina. É verdade?
+Não. Ele está no ar e atualizado. A Steam coloca uma frase oculta, "removido da comunidade", no código de todas as páginas da Oficina, e algumas ferramentas a citam.
+
 ---
 ## Início rápido
 - Inscreva-se e ative o *Auto Combat AI* no inicializador.

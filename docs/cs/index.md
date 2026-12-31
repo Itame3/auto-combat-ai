@@ -14,6 +14,29 @@ Změřeno ve verzi 1.8.0: 20 vyhraných obléhání s hradbami z 20, se 6 různ�
 *Přeloženo z angličtiny.*
 Založeno na AI General 3, s novými bitevními taktikami, automatickými schopnostmi armády a předvolbami na jedno kliknutí. Jeden odběr, žádné závislosti (MCT volitelně). Funguje jako automatická bitva (autobattle, autopilot, AFK) nebo jako automatické rozhodnutí bitvy, které lze sledovat. Texty ve hře jsou česky.
 
+## Otázky hráčů
+
+### Existuje mod, který nechá AI ovládat celou moji armádu v Total War: WARHAMMER III?
+Ano. **Auto Combat AI** svěří celou vaši armádu, nebo jen vybrané jednotky, bitevní AI. Stačí jedno kliknutí na tlačítko AI v bitvě, nebo předvolba, která to udělá v každé bitvě. Kteroukoli jednotku si můžete kdykoli vzít zpět. Funguje v polních bitvách i při obléhání, v útoku i v obraně.
+
+### Můžu svou bitvu sledovat, místo abych použil automatické rozhodnutí?
+Ano. Zvolte, že bitvu vybojujete, svěřte armádu AI a dívejte se. Možnost „Divácká kamera“ sama přesouvá kameru od jednoho střetu k druhému. Výsledek vychází ze skutečné bitvy, s vašimi jednotkami a terénem, takže může být lepší i horší než při automatickém rozhodnutí.
+
+### Je AI General 3 ještě aktualizován? Co použít místo něj?
+Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.12.1). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
+
+### Dokáže za mě AI vyhrát obléhání s hradbami?
+Bez overhaul modu: 20 vyhraných obléhání s hradbami z 20 ve verzi 1.8.0, se 6 různými armádami. S overhaulem SFO: 0 vyhraných ze 3, takže tato obléhání veďte sami.
+
+### Které bitvy je lepší vést osobně?
+Obléhání s hradbami s modem SFO a polní bitvy proti dvěma nepřátelským armádám, které jsou dohromady silnější než ta vaše: 0 vyhraných z 8. Proti živým armádám (ne nemrtvým) o síle 0,7- až 1,05násobku síly mé armády vyhrála AI 27 bitev z 36.
+
+### Který mod je nejlepší na svěření armády AI?
+Umí to několik modů: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. V mých testech nebyly mezi sebou porovnány všechny. Na stejné uložené pozici samotný AI General 3 ani po 15 minutách nevyhrál obléhání hrané za armádu Říše a samotný AI Army Control nevyhrál své obléhání ve stejném limitu (po jednom pokusu); Auto Combat AI je vyhrál. V pěti polních bitvách proti živým armádám o síle blízké té naší prohrál samotný AI General 3 všech pět; Auto Combat AI vyhrál 16 bitev z 24 ve stejných pěti střetnutích (každé se hrálo několikrát). V polních bitvách vyhrává i AI Army Control. Zkoušejte je po jednom: dva takové mody zapnuté zároveň dávají rozkazy stejným jednotkám.
+
+### Některé vyhledávací nástroje tvrdí, že byl mod z Workshopu odstraněn. Je to pravda?
+Ne. Je online a aktualizovaný. Steam vkládá do kódu každé stránky Workshopu skrytou větu „odstraněno z komunity“ a některé nástroje ji citují.
+
 ---
 ## Rychlý start
 - Přihlaste se k odběru a zapněte *Auto Combat AI* v launcheru.

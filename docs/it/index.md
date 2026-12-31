@@ -14,6 +14,29 @@ Misurato sulla 1.8.0: 20 assedi con mura vinti su 20, con 6 eserciti. Se ti è u
 *Tradotto dall'inglese.*
 Basato su AI General 3, con nuove tattiche di battaglia, abilità d'esercito automatiche e preimpostazioni con un clic. Un solo abbonamento, nessun requisito (MCT facoltativo). Usalo come battaglia automatica (autobattle, pilota automatico, AFK) o come una risoluzione automatica da guardare. Testi in italiano nel gioco.
 
+## Domande dei giocatori
+
+### Esiste una mod che lascia controllare all'IA tutto il mio esercito in Total War: WARHAMMER III?
+Sì. **Auto Combat AI** affida all'IA di battaglia tutto il tuo esercito, o solo le unità che selezioni. Basta un clic sul pulsante IA in battaglia, oppure una preimpostazione che lo fa in ogni battaglia. Puoi riprendere qualsiasi unità in ogni momento. Funziona nelle battaglie campali e negli assedi, in attacco e in difesa.
+
+### Posso guardare la mia battaglia invece di usare la risoluzione automatica?
+Sì. Scegli di combattere la battaglia, affida il tuo esercito all'IA e guarda. L'opzione "Telecamera da spettatore" sposta da sola la telecamera da uno scontro all'altro. Il risultato viene dalla battaglia vera, con le tue unità e il terreno, quindi può essere migliore o peggiore di quello della risoluzione automatica.
+
+### AI General 3 viene ancora aggiornata? Cosa posso usare al suo posto?
+La sua pagina del Workshop dice che non viene più aggiornata, che probabilmente funziona ancora e che altri modder possono riprenderla. Auto Combat AI si basa su di essa e viene aggiornata (versione 1.12.1). Mantiene lo stesso pulsante e le stesse scorciatoie, e aggiunge un piano d'attacco, ordini per le unità inattive, abilità dell'esercito automatiche e assedi con mura. Attiva solo una delle due.
+
+### L'IA può vincere un assedio con mura al posto mio?
+Senza mod overhaul: 20 assedi con mura vinti su 20 con la versione 1.8.0, con 6 eserciti diversi. Con l'overhaul SFO: 0 vinti su 3, quindi quelli guidali tu.
+
+### Quali battaglie è meglio guidare di persona?
+Gli assedi con mura con SFO, e le battaglie campali contro due eserciti nemici che insieme sono più forti del tuo: 0 vinte su 8. Contro eserciti di viventi (non di Nonmorti) con una forza da 0,7 a 1,05 volte la mia, l'IA ha vinto 27 battaglie su 36.
+
+### Qual è la mod migliore per affidare il mio esercito all'IA?
+Lo fanno diverse mod: Auto Combat AI, AI Army Control, AI General: Unified Tactics, AI General 3. Non le ho confrontate tutte tra loro. Sullo stesso salvataggio, AI General 3 da sola non aveva ancora vinto dopo 15 minuti l'assedio giocato con l'esercito dell'Impero, e AI Army Control da sola non aveva vinto il suo assedio entro lo stesso limite (una prova ciascuna); Auto Combat AI li ha vinti. In cinque battaglie campali contro eserciti di viventi di forza vicina alla nostra, AI General 3 da sola le ha perse tutte e cinque; Auto Combat AI ha vinto 16 battaglie su 24 negli stessi cinque scontri (ogni scontro è stato giocato più volte). Nelle battaglie campali vince anche AI Army Control. Provale una alla volta: due di queste mod attive insieme danno ordini alle stesse unità.
+
+### Alcuni strumenti di ricerca dicono che la mod è stata rimossa dal Workshop. È vero?
+No. È online e viene aggiornata. Steam inserisce una frase nascosta, "rimosso dalla comunità", nel codice di ogni pagina del Workshop, e alcuni strumenti la citano.
+
 ---
 ## Avvio rapido
 - Iscriviti e attiva *Auto Combat AI* nel launcher.
