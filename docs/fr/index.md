@@ -4,7 +4,7 @@ lang: "fr"
 title: "Auto Combat AI : bataille automatique et mode spectateur, l'IA mène votre armée et gagne les sièges (basé sur AI General 3)"
 description: "Laissez l'IA contrôler toute votre armée, ou les unités choisies, dans les batailles de Total War: WARHAMMER III, et regardez-la gagner, sièges avec murs compris."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Installer depuis le Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -22,7 +22,7 @@ Oui. **Auto Combat AI** confie toute votre armée, ou seulement les unités sél
 Oui. Choisissez de livrer la bataille, confiez votre armée à l'IA et regardez. L'option « Caméra de spectateur » déplace seule la caméra d'un combat à l'autre. Le résultat vient de la vraie bataille, avec vos unités et le terrain : il peut donc être meilleur ou moins bon que la résolution automatique.
 
 ### AI General 3 est-il encore mis à jour ? Que prendre à la place ?
-Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.14.0). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
+Sa page Workshop indique qu'il n'est plus mis à jour, qu'il fonctionne sans doute encore et que d'autres moddeurs peuvent le reprendre. Auto Combat AI en est issu et il est mis à jour (version 1.15.0). Il garde le même bouton et les mêmes raccourcis, et ajoute un plan d'attaque, des ordres pour les unités inactives, les capacités d'armée automatiques et les sièges avec murailles. N'activez qu'un seul des deux.
 
 ### L'IA peut-elle gagner un siège avec murailles à ma place ?
 Sans mod de refonte : 20 sièges avec murailles gagnés sur 20 avec la version 1.8.0 et 6 armées différentes. Avec la refonte SFO : 1 gagné sur 7, menez donc ceux-là vous-même.
@@ -107,7 +107,7 @@ Postez dans la discussion **Bug reports** avec : la version du mod, votre factio
 
 ## Derniers changements
 
-**1.14.0** (2027-01-01) : bouton d'ordre à l'armée, touche pour les sorts de l'IA, début automatique en option.
+**1.15.0** (2027-01-01) : le Duc du Changement (Tzeentch) tire son Feu bleu gratuit ; « suivre mon seigneur » corrigé en défense.
 
 ## Crédits
 Basé sur [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, qui invite les moddeurs à le reprendre, lui-même basé sur AI General II de **Hambango** et **Decomposed**. Aucun code d'autres mods n'est utilisé.

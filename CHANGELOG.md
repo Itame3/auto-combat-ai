@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.15.0 (2027-01-01)
+**New: the Lord of Change fires his Blue Fire**
+
+- A Lord of Change (the Tzeentch monster unit) has a free, unlimited Blue Fire that the game's AI never uses: ready for whole battles, never fired once in my tests. The AI now fires it at lords, monsters and cavalry within range, for as long as he is not fighting in melee.
+- Measured on 18 attacking field battles of Tzeentch troops with two Lords of Change, led by Nagash, against orcs, Skaven and monsters, same starts as 1.14.0: 18 won instead of 11, and 242 units of 252 kept instead of 91. Walled sieges: 3 won of 3 as before, 356 seconds instead of 431. Field defence against orcs of equal strength stays hard: 1 won of 3 instead of 0.
+- By default he fires it only while the AI has your whole army. If you keep a unit, your lord for example, set the option "Army abilities" to "Always" (the "Fully autonomous" preset already does). It stops when you take their spells, or their damage spells, from the AI's units. Other armies fight as before.
+
+**Fixed**
+
+- "Follow my lord" in a defence: the army now keeps its line until your lord has walked 25 metres. Before, it gathered around a lord who had not moved, and lost: 0 of 3 test defences won, 1 of 3 now, exactly as without the order.
+- A unit using an ability is no longer given another order in the middle of it.
+
 ## 1.14.0 (2027-01-01)
 **New: tell the AI's army what to do**
 

@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - tactics module                                              version 1.14.0
+    Auto Combat AI - tactics module                                              version 1.15.0
 
     Our own module (not part of AI General 3). It runs after auto_combat_ai_main.lua (battle mod
     files load in alphabetical order) and works on the units the player gave to the AI
@@ -28,7 +28,7 @@ if not auto_combat_ai or not aca_util then return; end;   -- tutorial, replay, o
 if aca_tactics then return; end;
 
 aca_tactics = {
-    version = "1.14.0",
+    version = "1.15.0",
     mode = "assist",              -- assist | plan | observe | off (read again at battle start)
     settings = {
         tick_ms = 2000,
@@ -775,6 +775,11 @@ end;
 -- After uc:release_control() a unit of the player's army can end up with the player instead of
 -- the AI planner. Then: remove it from the native planner and add it again (the native planner
 -- refuses add_units for a unit it still lists).
+-- A cast holds the unit (aca_abilities): its own release repairs the control.
+local function casting(id)
+    return try(function() return aca_abilities.state.unit_busy[id]; end, nil);
+end;
+
 function T.repair_control_later(su)
     local unit = su.unit;
     local id = unit_id(unit);
@@ -784,7 +789,7 @@ function T.repair_control_later(su)
         -- (options): still done, nobody else would give the unit back to the AI
         if auto_combat_ai.current_phase ~= aca_util.DEPLOYED or T.duel_on() or T.paused() then return; end;
         if not standing(unit) or not T.is_delegated(su) then return; end;
-        if T.state and (T.state.resting[id] or T.state.held[id]) then return; end;   -- the script holds it again
+        if T.state and (T.state.resting[id] or T.state.held[id]) or casting(id) then return; end;   -- the script holds it again
         if try(function() return unit:is_ai_controlled(); end, true) then return; end;
         local planner = auto_combat_ai.player_ai;
         local native = planner and planner.planner;
@@ -1746,7 +1751,7 @@ function T.guard_control(su, now)
     if not S.control_guard then return; end;
     local unit = su.unit;
     local id = unit_id(unit);
-    if try(function() return unit:is_ai_controlled(); end, true) then
+    if casting(id) or try(function() return unit:is_ai_controlled(); end, true) then
         state.player_since[id] = nil;
         return;
     end;

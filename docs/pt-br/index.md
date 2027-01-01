@@ -4,7 +4,7 @@ lang: "pt-BR"
 title: "Auto Combat AI: batalha automática e modo espectador, a IA controla seu exército e vence cercos (baseado no AI General 3)"
 description: "Deixe a IA controlar todo o seu exército, ou só as unidades que você escolher, nas batalhas de Total War: WARHAMMER III, e veja ela vencer, cercos com muralhas incluídos."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Instalar pela Oficina Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Sim. O **Auto Combat AI** entrega todo o seu exército, ou só as unidades que v
 Sim. Escolha travar a batalha, entregue seu exército à IA e assista. A opção "Câmera de espectador" move a câmera automaticamente de um combate a outro. O resultado vem da batalha de verdade, com as suas unidades e o terreno, então pode ser melhor ou pior que o da batalha automática.
 
 ### O AI General 3 ainda é atualizado? O que posso usar no lugar dele?
-A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.14.0). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
+A página dele na Oficina diz que ele não é mais atualizado, que provavelmente ainda funciona e que outros modders podem dar continuidade a ele. O Auto Combat AI é baseado nele e continua sendo atualizado (versão 1.15.0). Mantém o mesmo botão e os mesmos atalhos, e acrescenta um plano de ataque, ordens para unidades ociosas, habilidades de exército automáticas e cercos com muralhas. Ative só um dos dois.
 
 ### A IA consegue vencer um cerco com muralhas por mim?
 Sem mod de overhaul: 20 cercos com muralhas vencidos de 20 na versão 1.8.0, com 6 exércitos diferentes. Com o overhaul SFO: 1 vencido de 7, então comande esses você mesmo.
@@ -109,7 +109,7 @@ Poste na discussão **Bug reports** com: a versão do mod, sua facção, o tipo 
 
 ## Últimas mudanças
 
-**1.14.0** (2027-01-01): botão de ordem ao exército, tecla para os feitiços da IA, início automático.
+**1.15.0** (2027-01-01): o Senhor da Transformação usa seu Fogo Azul gratuito; "seguir meu Senhor" corrigido na defesa.
 
 ## Créditos
 Baseado no [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, que convida modders a dar continuidade a ele, por sua vez baseado no AI General II de **Hambango** e **Decomposed**. Nenhum código de outros mods é usado.

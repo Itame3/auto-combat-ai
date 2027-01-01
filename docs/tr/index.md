@@ -4,7 +4,7 @@ lang: "tr"
 title: "Auto Combat AI: otomatik savaş ve izleyici modu, ordunu yapay zekâ yönetir ve kuşatma kazanır (AI General 3 tabanlı)"
 description: "Total War: WARHAMMER III savaşlarında ordunun tamamını ya da seçtiğin birlikleri yapay zekâ yönetsin, kazanmasını izle, surlu kuşatmalar dahil."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Steam Atölyesi üzerinden yükle](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Evet. **Auto Combat AI**, tüm ordunu ya da yalnızca seçtiğin birimleri muhar
 Evet. Muharebeye girmeyi seç, ordunu yapay zekâya ver ve izle. "İzleyici kamerası" seçeneği kamerayı kendi kendine çatışmadan çatışmaya geçirir. Sonuç, senin birimlerinle ve o arazide yapılan gerçek muharebeden çıkar; bu yüzden otomatik sonuçlandırmadan daha iyi de olabilir, daha kötü de.
 
 ### AI General 3 hâlâ güncelleniyor mu? Yerine ne kullanabilirim?
-Yazarı, Workshop sayfasında modu artık güncellemediğini, modun büyük ihtimalle hâlâ çalıştığını ve başka modcuların onu devralabileceğini yazıyor. Auto Combat AI onu temel alıyor ve güncelleniyor (sürüm 1.14.0). Aynı düğmeyi ve kısayolları korur; üzerine saldırı planı, boştaki birimlere emirler, otomatik ordu yetenekleri ve surlu kuşatmalar ekler. İkisinden yalnızca birini etkinleştir.
+Yazarı, Workshop sayfasında modu artık güncellemediğini, modun büyük ihtimalle hâlâ çalıştığını ve başka modcuların onu devralabileceğini yazıyor. Auto Combat AI onu temel alıyor ve güncelleniyor (sürüm 1.15.0). Aynı düğmeyi ve kısayolları korur; üzerine saldırı planı, boştaki birimlere emirler, otomatik ordu yetenekleri ve surlu kuşatmalar ekler. İkisinden yalnızca birini etkinleştir.
 
 ### Yapay zekâ surlu bir kuşatmayı benim yerime kazanabilir mi?
 Kapsamlı bir dönüşüm modu olmadan: 1.8.0 sürümünde, 6 farklı orduyla 20 surlu kuşatmanın 20'si kazanıldı. SFO dönüşüm moduyla: 7 kuşatmada 1 zafer; bu yüzden onları kendin yönet.
@@ -109,7 +109,7 @@ Lütfen **Bug reports** (hata bildirimleri) tartışmasına şunlarla yaz: mod s
 
 ## Son değişiklikler
 
-**1.14.0** (2027-01-01): ordu emri düğmesi, yapay zekâ büyüleri için tuş, otomatik savaş başlangıcı.
+**1.15.0** (2027-01-01): Değişim Lordu Mavi Ateş'ini kullanıyor; savunmada "lordumu izle" düzeltildi.
 
 ## Emeği geçenler
 [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) tabanlıdır; yazarı **paperpancake**, modcuları onu devralmaya davet ediyor. AI General 3 de **Hambango** ve **Decomposed** tarafından yapılan AI General II'ye dayanır. Başka modların kodu kullanılmamıştır.

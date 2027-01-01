@@ -4,7 +4,7 @@ lang: "es"
 title: "Auto Combat AI: batalla automática y modo espectador, la IA controla tu ejército y gana asedios (basado en AI General 3)"
 description: "Deja que la IA controle todo tu ejército, o solo las unidades que elijas, en las batallas de Total War: WARHAMMER III, y mírala ganar, asedios con murallas incluidos."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Instalar desde Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Sí. **Auto Combat AI** entrega todo tu ejército, o solo las unidades que selec
 Sí. Elige librar la batalla, entrega tu ejército a la IA y mira. La opción «Cámara de espectador» mueve la cámara automáticamente de un combate a otro. El resultado sale de la batalla real, con tus unidades y el terreno, así que puede ser mejor o peor que el de la resolución automática.
 
 ### ¿AI General 3 se sigue actualizando? ¿Qué puedo usar en su lugar?
-Su página del Workshop indica que ya no se actualiza, que probablemente sigue funcionando y que otros modders pueden continuarlo. Auto Combat AI está basado en él y se actualiza (versión 1.14.0). Conserva el mismo botón y los mismos atajos, y añade un plan de ataque, órdenes para las unidades inactivas, habilidades de ejército automáticas y asedios con murallas. Activa solo uno de los dos.
+Su página del Workshop indica que ya no se actualiza, que probablemente sigue funcionando y que otros modders pueden continuarlo. Auto Combat AI está basado en él y se actualiza (versión 1.15.0). Conserva el mismo botón y los mismos atajos, y añade un plan de ataque, órdenes para las unidades inactivas, habilidades de ejército automáticas y asedios con murallas. Activa solo uno de los dos.
 
 ### ¿Puede la IA ganar por mí un asedio con murallas?
 Sin mods de tipo overhaul: 20 asedios con murallas ganados de 20 con la versión 1.8.0 y 6 ejércitos distintos. Con el overhaul SFO: 1 ganado de 7, así que dirige esos tú mismo.
@@ -109,7 +109,7 @@ Publica en la discusión **Bug reports** indicando: la versión del mod, tu facc
 
 ## Últimos cambios
 
-**1.14.0** (2027-01-01): botón de orden al ejército, tecla para los hechizos de la IA, inicio automático.
+**1.15.0** (2027-01-01): el Señor de la Transformación usa su Fuego azul; "seguir a mi señor" corregido.
 
 ## Créditos
 Basado en [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) de **paperpancake**, que invita a los modders a continuarlo, basado a su vez en AI General II de **Hambango** y **Decomposed**. No se usa código de otros mods.

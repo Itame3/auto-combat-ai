@@ -8,7 +8,7 @@ description: "Let the AI control your whole army, or only the units you choose, 
 
 Install it from the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442>
 
-Version 1.14.0, 2027-01-01
+Version 1.15.0, 2027-01-01
 
 **Let the AI control your whole army, or only the units you choose, in Total War: WARHAMMER III battles, and watch it win, walled sieges included.**
 
@@ -24,7 +24,7 @@ Yes. **Auto Combat AI** gives your whole army, or only the units you select, to 
 Yes. Choose to fight the battle, give your army to the AI and watch. The option "Spectator camera" moves the camera from fight to fight by itself. The result comes from the real battle, with your units and the terrain, so it can differ from auto resolve, for better or worse.
 
 ### Is AI General 3 still updated? What can I use instead?
-Its author writes on its Workshop page that they no longer update it, that it likely still works, and that other modders may pick it up. Auto Combat AI is based on it and is updated: version 1.14.0, 2027-01-01. It keeps the same button and hotkeys and adds an attack plan, orders for idle units, automatic army abilities and walled sieges. Enable only one of the two.
+Its author writes on its Workshop page that they no longer update it, that it likely still works, and that other modders may pick it up. Auto Combat AI is based on it and is updated: version 1.15.0, 2027-01-01. It keeps the same button and hotkeys and adds an attack plan, orders for idle units, automatic army abilities and walled sieges. Enable only one of the two.
 
 ### Can the AI win a walled siege for me?
 With no overhaul mod: 20 walled sieges won out of 20 on version 1.8.0, with 6 different armies. With the SFO overhaul: 1 won out of 7, so lead those yourself.
@@ -114,7 +114,7 @@ Please post in the **Bug reports** discussion with: the mod version, your factio
 
 ## Latest changes
 
-**1.14.0** (2027-01-01): army order button, hotkey for the AI's spells, optional automatic start.
+**1.15.0** (2027-01-01): Tzeentch's Lord of Change fires his free Blue Fire; "Follow my lord" fixed in a defence.
 
 ## Credits
 Based on [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) by **paperpancake**, who invites modders to pick it up, itself based on AI General II by **Hambango** and **Decomposed**. No code from other mods is used.

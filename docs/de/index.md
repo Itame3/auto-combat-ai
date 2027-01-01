@@ -4,7 +4,7 @@ lang: "de"
 title: "Auto Combat AI: automatische Schlacht & Zuschauermodus, KI steuert Eure Armee, gewinnt Belagerungen (auf Basis von AI General 3)"
 description: "Lasst die KI Eure ganze Armee oder nur gewählte Einheiten in Schlachten von Total War: WARHAMMER III steuern und seht ihr beim Siegen zu, auch bei Belagerungen mit Mauern."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Im Steam Workshop installieren](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Ja. **Auto Combat AI** übergibt deine ganze Armee oder nur die ausgewählten Ei
 Ja. Trag die Schlacht aus, übergib deine Armee der KI und sieh zu. Die Option „Zuschauerkamera“ bewegt die Kamera von selbst von Kampf zu Kampf. Das Ergebnis entsteht in der echten Schlacht, mit deinen Einheiten und dem Gelände; es kann also besser oder schlechter ausfallen als beim automatischen Gefecht.
 
 ### Wird AI General 3 noch aktualisiert? Was kann ich stattdessen nehmen?
-Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.14.0). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
+Laut der Workshop-Seite wird die Mod nicht mehr aktualisiert, funktioniert aber wahrscheinlich noch, und andere Modder dürfen sie übernehmen. Auto Combat AI baut darauf auf und wird aktualisiert (Version 1.15.0). Knopf und Tastenkürzel sind gleich geblieben; neu sind ein Angriffsplan, Befehle für untätige Einheiten, automatische Armeefähigkeiten und Belagerungen mit Mauern. Aktiviere nur eine der beiden Mods.
 
 ### Kann die KI eine Belagerung mit Mauern für mich gewinnen?
 Ohne Overhaul-Mod: 20 von 20 Belagerungen mit Mauern gewonnen, mit Version 1.8.0 und 6 verschiedenen Armeen. Mit dem Overhaul SFO: 1 von 7 gewonnen, führe diese also selbst.
@@ -107,7 +107,7 @@ Bitte postet in der Diskussion **Bug reports** und nennt: die Mod-Version, Eure 
 
 ## Neueste Änderungen
 
-**1.14.0** (2027-01-01): Schaltfläche für den Armeebefehl, Taste für die Zauber der KI.
+**1.15.0** (2027-01-01): Herrscher des Wandels nutzt Blaues Feuer; Armeebefehl korrigiert.
 
 ## Danksagung
 Basiert auf [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) von **paperpancake**, der Modder einlädt, es weiterzuführen, und das selbst auf AI General II von **Hambango** und **Decomposed** basiert. Es wird kein Code aus anderen Mods verwendet.

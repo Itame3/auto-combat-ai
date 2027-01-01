@@ -1,5 +1,5 @@
 --[[
-    Auto Combat AI - army abilities                                              version 1.14.0
+    Auto Combat AI - army abilities                                              version 1.15.0
 
     Our own module (not part of AI General 3). Army abilities are the faction/army powers on the
     right of the battle HUD (hud_battle > army_ability_container > army_ability_parent, one
@@ -49,6 +49,7 @@ aca_abilities = {
                                    -- the first check, and a charge or speed boost cast 60 m out held the
                                    -- lord 1.5 s, where he could stop short of the contact
         unit_charge_range = 60,   -- a charge or speed buff goes when an enemy is this close, before contact
+        strike_hold_ms = 4000,    -- a free strike (STRIKES) holds the unit this long: it stops, turns, 1 s of wind-up
         -- how the order is given (T194, closed: no mode changes anything, D029): "plain" (the order alone), "take"
         -- (uc:take_control() first), "halt" (uc:halt() first), "halt_take" (both), "detach" (out
         -- of the AI planner first, as a withdrawal; the control repair gives it back after),
@@ -67,6 +68,10 @@ local S = A.settings;
 local T = aca_tactics;
 local TICK_PROCESS = "aca_abilities_tick";
 local BUTTON_PREFIX = "button_ability_";
+-- Strikes that cost nothing (no Winds of Magic, no recharge, no limit of uses) and that the game's AI never fires (T311,
+-- bench 31/12: ready for 523 s): their range in metres. The Blue Fire of a Lord of Change is the only one in the game's tables.
+-- The gazes of the Cockatrice and the Basilisk, never fired either, brought nothing (T314).
+local STRIKES = { wh3_main_spell_tzeentch_blue_fire_of_tzeentch_bound = 175 };
 
 local function try(fn, fallback)
     local ok, result = pcall(fn);
@@ -511,6 +516,57 @@ function A.owned_abilities(unit, id)
     return owned;
 end;
 
+-- The enemy a free strike goes at: the nearest lord, monster or cavalry in range (9 shots take 7 % of 120 clanrats: not
+-- worth a stop) that the army sees, out of melee if there is one (the shots can hit ours too).
+function A.strike_target(unit, enemies, range)
+    local best, best_d, best_free = nil, range, false;
+    local visible_to = try(function() return bm:get_player_alliance(); end, nil);
+    for i = 1, #enemies do
+        local enemy = enemies[i];
+        local d = dist(unit, enemy);
+        if d <= range and (T.is_large(enemy) or T.is_character(enemy)) and (not visible_to or try(function() return enemy:is_visible_to_alliance(visible_to); end, true)) then
+            local free = not try(function() return enemy:is_in_melee(); end, false);
+            if not best or free and not best_free or free == best_free and d < best_d then best, best_d, best_free = enemy, d, free; end;
+        end;
+    end;
+    return best, best_d;
+end;
+
+-- A hero walked out by protect, held for the wave or kept on an order (T.keep), keeps it: a cast would replace it.
+local function is_walking(id, now)
+    local ts = T.state or {};
+    return (ts.resting and ts.resting[id]) or (ts.held and ts.held[id])
+        or (ts.last_protect and ts.last_protect[id] and now - ts.last_protect[id] < T.settings.protect_cooldown_ms);
+end;
+
+-- "Follow my lord": a unit left behind walks to him, it does not stop to fire.
+local function left_behind(unit)
+    return T.order == "lord" and try(function()
+        local x, z = xz(unit);
+        return aca_order.pointed and math.sqrt((x - aca_order.x) ^ 2 + (z - aca_order.z) ^ 2) > aca_order.settings.lord_radius;
+    end, false);
+end;
+
+-- Each unit the AI has fires its free strike as soon as it can, beside the one cast per tick of the others.
+function A.free_strikes(now)
+    local allowed = A.user_spells or S.ai_spells;
+    if not S.unit_abilities or not T.active or allowed == "none" or allowed == "no_damage" then return; end;
+    local state, list = A.state, T.delegated_list();
+    for i = 1, #list do
+        local su = list[i];
+        local unit = su.unit;
+        local id = T.unit_id(unit);
+        local owned, key = A.owned_abilities(unit, id), nil;
+        for k = 1, #owned do key = STRIKES[owned[k]] and owned[k] or key; end;
+        if key and T.is_delegated(su) and T.standing(unit) and not state.unit_busy[id] and not is_walking(id, now)
+            and not try(function() return unit:is_in_melee(); end, false) and not left_behind(unit) then
+            local target, d = A.strike_target(unit, A.enemies(), STRIKES[key]);
+            local slot = id .. ">" .. key;
+            if target and A.ready_now(unit, key, slot) then A.cast_own(su, key, string.format("strike=%.0fm", d), slot, now, target); end;
+        end;
+    end;
+end;
+
 -- At most one cast per tick; true when one was sent.
 function A.unit_abilities(now)
     local own = A.self_abilities;
@@ -525,18 +581,14 @@ function A.unit_abilities(now)
     -- release can never leave a lord with the player (review of 03/12)
     if not T.active then return false; end;
     local state = A.state;
-    local ts = T.state or {};
     local list = T.delegated_list();
     local enemies = nil;   -- read once, only if a charge buff is ready
     for i = 1, #list do
         local su = list[i];
         local unit = su.unit;
         local id = T.unit_id(unit);
-        -- a hero walked out by protect, held for the wave or kept on an order (T.keep), keeps it: a cast would replace it
-        local walking = (ts.resting and ts.resting[id]) or (ts.held and ts.held[id])
-            or (ts.last_protect and ts.last_protect[id] and now - ts.last_protect[id] < T.settings.protect_cooldown_ms);
         -- busy: a cast of this character still held (another order would replace it)
-        if not walking and not state.unit_busy[id] and T.is_delegated(su) and T.standing(unit) and T.is_character(unit) then
+        if not is_walking(id, now) and not state.unit_busy[id] and T.is_delegated(su) and T.standing(unit) and T.is_character(unit) then
             local owned = A.owned_abilities(unit, id);
             local melee, hp = nil, nil;
             for k = 1, #owned do
@@ -635,7 +687,8 @@ function A.ready_now(unit, key, slot)
     return s.can;
 end;
 
-function A.cast_own(su, key, why, slot, now)
+-- `target`: the enemy of a strike; nil for an ability the unit casts on itself.
+function A.cast_own(su, key, why, slot, now, target)
     local state = A.state;
     local id = T.unit_id(su.unit);
     state.unit_last[slot] = now;
@@ -644,7 +697,8 @@ function A.cast_own(su, key, why, slot, now)
     -- the target is required, the unit itself for an ability cast on itself (as CA's own scripts
     -- do; without it the game refused every cast: night5, 03/12)
     local uc, via = su.uc, "";
-    local mode = S.unit_cast_mode;
+    -- a strike: left to the planner, the unit keeps moving and 14 shots of 14 never left (T311, 01/01)
+    local mode = target and "detach" or S.unit_cast_mode;
     local ok, err = pcall(function()
         if mode == "context" then
             if pre.targeted ~= false then error("context cast: the ability may need a target"); end;
@@ -657,7 +711,7 @@ function A.cast_own(su, key, why, slot, now)
         end;
         if mode == "take" or mode == "halt_take" then uc:take_control(); end;
         if mode == "halt" or mode == "halt_take" then uc:halt(); end;
-        uc:perform_special_ability(key, su.unit);
+        uc:perform_special_ability(key, target or su.unit);
     end);
     if mode ~= "plain" then via = " mode=" .. tostring(mode); end;
     -- the script units of the player's army may have no army field (night7: no fallback was tried)
@@ -671,7 +725,7 @@ function A.cast_own(su, key, why, slot, now)
             return c;
         end, nil);
         if fresh then
-            local ok2, err2 = pcall(function() fresh:perform_special_ability(key, su.unit); end);
+            local ok2, err2 = pcall(function() fresh:perform_special_ability(key, target or su.unit); end);
             if ok2 then uc, via, ok = fresh, via .. " via=new_controller", true; else err = tostring(err) .. " / " .. tostring(err2); end;
         end;
     end;
@@ -716,7 +770,7 @@ function A.cast_own(su, key, why, slot, now)
         -- the next check, or the release at once if the game refuses the callback (else the lord
         -- stayed busy, never cast again: T197)
         local function again()
-            local wait = checks == 0 and S.unit_first_check_ms or S.unit_release_ms;
+            local wait = target and S.strike_hold_ms or checks == 0 and S.unit_first_check_ms or S.unit_release_ms;
             held_ms = held_ms + wait;
             local ok_cb = try(function()
                 bm:callback(check, wait, "aca_unit_ability_release_" .. id);
@@ -739,6 +793,7 @@ function A.cast_own(su, key, why, slot, now)
                 again();
                 return;
             end;
+            if target then release(); return; end;   -- ready again at once: nothing to read, the kills tell
             checks = checks + 1;
             local s = A.ability_state(su.unit, key);
             local used;
@@ -853,6 +908,7 @@ function A.tick()
 
     local all, delegated = our_units();
     if not A.allowed(all, delegated) then state.cast_seen, state.cast_charges = {}, {}; return; end;
+    A.free_strikes(now);
     if A.unit_abilities(now) then return; end;   -- lords' and heroes' own abilities (T189); one cast per tick
 
     local abilities = A.read_abilities();

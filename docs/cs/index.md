@@ -4,7 +4,7 @@ lang: "cs"
 title: "Auto Combat AI: automatická bitva a režim diváka, AI velí vaší armádě a vyhrává obléhání (na bázi AI General 3)"
 description: "Nech AI ovládat celou tvou armádu, nebo jen vybrané jednotky, v bitvách Total War: WARHAMMER III a dívej se, jak vyhrává, včetně obléhání s hradbami."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Nainstalovat z Workshopu služby Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Ano. **Auto Combat AI** svěří celou vaši armádu, nebo jen vybrané jednotky
 Ano. Zvolte, že bitvu vybojujete, svěřte armádu AI a dívejte se. Možnost „Divácká kamera“ sama přesouvá kameru od jednoho střetu k druhému. Výsledek vychází ze skutečné bitvy, s vašimi jednotkami a terénem, takže může být lepší i horší než při automatickém rozhodnutí.
 
 ### Je AI General 3 ještě aktualizován? Co použít místo něj?
-Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.14.0). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
+Na jeho stránce ve Workshopu stojí, že už se neaktualizuje, že nejspíš stále funguje a že ho mohou převzít jiní modeři. Auto Combat AI z něj vychází a je aktualizován (verze 1.15.0). Zachovává stejné tlačítko i zkratky a přidává útočný plán, rozkazy pro nečinné jednotky, automatické schopnosti armády a obléhání s hradbami. Zapněte jen jeden z nich.
 
 ### Dokáže za mě AI vyhrát obléhání s hradbami?
 Bez overhaul modu: 20 vyhraných obléhání s hradbami z 20 ve verzi 1.8.0, se 6 různými armádami. S overhaulem SFO: 1 vyhrané ze 7, takže tato obléhání veďte sami.
@@ -110,7 +110,7 @@ Pište do diskuze **Bug reports** (hlášení chyb) a uveďte: verzi modu, vaši
 
 ## Poslední změny
 
-**1.14.0** (2027-01-01): tlačítko rozkazu armádě, klávesa pro kouzla AI, automatický začátek bitvy.
+**1.15.0** (2027-01-01): Pán proměn používá Modrý plamen; „následovat šlechtice“ opraveno v obraně.
 
 Celá historie je na kartě Change Notes (poznámky ke změnám).
 

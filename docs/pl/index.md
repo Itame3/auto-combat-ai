@@ -4,7 +4,7 @@ lang: "pl"
 title: "Auto Combat AI: automatyczna bitwa i tryb widza, SI dowodzi twoją armią i wygrywa oblężenia (na bazie AI General 3)"
 description: "Pozwól SI dowodzić całą armią albo tylko wybranymi oddziałami w bitwach Total War: WARHAMMER III i patrz, jak wygrywa, też oblężenia z murami."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Zainstaluj z Warsztatu Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Tak. **Auto Combat AI** oddaje całą twoją armię albo tylko zaznaczone jednos
 Tak. Wybierz stoczenie bitwy, oddaj armię SI i oglądaj. Opcja „Kamera widza” sama przenosi kamerę od starcia do starcia. Wynik pochodzi z prawdziwej bitwy, z twoimi jednostkami i terenem, więc może być lepszy albo gorszy niż przy automatycznym rozstrzygnięciu.
 
 ### Czy AI General 3 jest jeszcze aktualizowany? Czego użyć zamiast niego?
-Na jego stronie w Warsztacie jest napisane, że nie jest już aktualizowany, że prawdopodobnie nadal działa i że inni moderzy mogą go przejąć. Auto Combat AI powstał na jego bazie i jest aktualizowany (wersja 1.14.0). Zachowuje ten sam przycisk i te same skróty, a dodaje plan ataku, rozkazy dla bezczynnych jednostek, automatyczne zdolności armii i oblężenia z murami. Włącz tylko jeden z tych dwóch modów.
+Na jego stronie w Warsztacie jest napisane, że nie jest już aktualizowany, że prawdopodobnie nadal działa i że inni moderzy mogą go przejąć. Auto Combat AI powstał na jego bazie i jest aktualizowany (wersja 1.15.0). Zachowuje ten sam przycisk i te same skróty, a dodaje plan ataku, rozkazy dla bezczynnych jednostek, automatyczne zdolności armii i oblężenia z murami. Włącz tylko jeden z tych dwóch modów.
 
 ### Czy SI może wygrać za mnie oblężenie z murami?
 Bez dużego moda typu overhaul: 20 wygranych oblężeń z murami na 20 w wersji 1.8.0, rozegranych 6 różnymi armiami. Z overhaulem SFO: 1 wygrane na 7, więc w tych dowodź osobiście.
@@ -109,7 +109,7 @@ Napisz w dyskusji **Bug reports** (zgłoszenia błędów), podając: wersję mod
 
 ## Ostatnie zmiany
 
-**1.14.0** (2027-01-01): przycisk rozkazu dla armii, klawisz do zaklęć SI, automatyczny start bitwy.
+**1.15.0** (2027-01-01): Pan Przemian używa darmowego Błękitnego Ognia; poprawiono „podążaj za moim lordem” w obronie.
 
 **1.11.0** (2026-12-29): zaatakowana mała armia strzelców o krótkim zasięgu atakuje całością, zamiast czekać; dziennik po każdej bitwie.
 

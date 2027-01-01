@@ -8,7 +8,7 @@
     - hold: they hold the place where they stand and fight what comes near.
     "lord" and "hold" are one rule: the game's planner defends a point, and that point follows the lord or stays.
     In a defence, "hold" leaves an army that is still where the battle found it to the game's AI: it waits for the enemy on its own
-    line, and it won where our point lost (bench 31/12: 2 of 3, with a point 0 of 3).
+    line, and it won where our point lost (bench 31/12: 2 of 3, with a point 0 of 3). "lord" too, until the lord walks (T313).
 
     Loads after auto_combat_ai_tactics.lua and auto_combat_ai_tactics_abilities.lua (alphabetical order) and uses their helpers.
 ]]
@@ -82,7 +82,7 @@ end;
 -- True when the order just changed: nothing else this tick, a new planner takes its units 400 ms later.
 function O.apply()
     if T.order == O.applied then return false; end;
-    O.applied, O.x, O.z, O.given, O.count, O.retry_at = T.order, nil, nil, nil, nil, nil;
+    O.applied, O.x, O.z, O.given, O.count, O.retry_at, O.stays = T.order, nil, nil, nil, nil, nil, nil;
     T.clear_objective("order");
     local wave = T.state.wave;
     T.release_holds("order");
@@ -119,16 +119,24 @@ local function count_near(sus, x, z, radius)
     return near;
 end;
 
+-- Metres between a unit and its place at the start of the battle; nil for one that arrived later.
+local function walked(unit)
+    local from = O.start[T.unit_id(unit)];
+    if not from then return nil; end;
+    local x, z = place(unit);
+    return math.sqrt((x - from[1]) ^ 2 + (z - from[2]) ^ 2);
+end;
+
 -- A defence whose army is still where the battle found it, and never got an order to go anywhere.
 local function on_its_line(sus)
     if T.player_attacks() or T.state.defence_attack or O.pointed then return false; end;
-    local there = 0;
+    local there, known = 0, 0;   -- reinforcements have no place in the line
     for i = 1, #sus do
-        local x, z = place(sus[i].unit);
-        local from = O.start[T.unit_id(sus[i].unit)];
-        if from and math.sqrt((x - from[1]) ^ 2 + (z - from[2]) ^ 2) <= S.own_line then there = there + 1; end;
+        local d = walked(sus[i].unit);
+        if d then known = known + 1; end;
+        if d and d <= S.own_line then there = there + 1; end;
     end;
-    return there * 2 >= #sus;
+    return known > 0 and there * 2 >= known;
 end;
 
 -- The place to hold: of the unit nearest to the middle of them all (between two groups nobody stands).
@@ -156,7 +164,7 @@ end;
 function T.hold_position(sus, now)
     local planner = auto_combat_ai.player_ai;
     if #sus == 0 then   -- given again to the first units that come back, on the ground they hold then
-        O.given = nil;
+        O.given, O.stays = nil, nil;
         if T.order == "hold" then O.x = nil; end;
     end;
     if not planner or #sus == 0 then return; end;
@@ -165,6 +173,11 @@ function T.hold_position(sus, now)
         local lord = O.lord();
         if not lord then O.set("attack", "lord_lost"); return; end;
         if not O.x or T.standing(lord) then O.x, O.z = place(lord); end;   -- he routs: they stay where he was
+        -- nobody to follow yet: around a lord left behind the line, 3 defences of 3 were lost (T313). The line is looked
+        -- at once, as the order comes: later the army steps out of it to fight. A lord who routs has not walked.
+        if O.stays == nil then O.stays = on_its_line(sus); end;
+        O.stays = O.stays and (not T.standing(lord) or (walked(lord) or 99999) <= S.follow);
+        if O.stays then return; end;
     else
         -- twice the units (the rest of the army given or arrived), most of them elsewhere: their place, not the first ones'
         if not O.x or #sus >= 2 * O.count and count_near(sus, O.x, O.z, O.radius) * 2 < #sus then choose_place(sus); end;
@@ -201,7 +214,7 @@ end;
 bm:register_phase_change_callback("Deployment", function()
     T.apply_overrides(_G.auto_combat_ai_e2e_settings, S, "or_");
     T.order, O.applied, O.x, O.z, O.given = S.start, "attack", nil, nil, nil;
-    O.count, O.retry_at, O.pointed, O.start = nil, nil, false, {};
+    O.count, O.retry_at, O.stays, O.pointed, O.start = nil, nil, nil, false, {};
     O.update();
 end);
 bm:register_phase_change_callback("Deployed", function()

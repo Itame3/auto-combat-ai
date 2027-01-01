@@ -4,7 +4,7 @@ lang: "it"
 title: "Auto Combat AI: battaglia automatica e modalità spettatore, l'IA controlla il tuo esercito e vince gli assedi (da AI General 3)"
 description: "Lascia che l'IA controlli tutto il tuo esercito, o solo le unità che scegli, nelle battaglie di Total War: WARHAMMER III, e guardala vincere, assedi con mura compresi."
 ---
-# Auto Combat AI 1.14.0 (Total War: WARHAMMER III)
+# Auto Combat AI 1.15.0 (Total War: WARHAMMER III)
 
 [Installa da Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848812442)
 
@@ -23,7 +23,7 @@ Sì. **Auto Combat AI** affida all'IA di battaglia tutto il tuo esercito, o solo
 Sì. Scegli di combattere la battaglia, affida il tuo esercito all'IA e guarda. L'opzione "Telecamera da spettatore" sposta da sola la telecamera da uno scontro all'altro. Il risultato viene dalla battaglia vera, con le tue unità e il terreno, quindi può essere migliore o peggiore di quello della risoluzione automatica.
 
 ### AI General 3 viene ancora aggiornata? Cosa posso usare al suo posto?
-La sua pagina del Workshop dice che non viene più aggiornata, che probabilmente funziona ancora e che altri modder possono riprenderla. Auto Combat AI si basa su di essa e viene aggiornata (versione 1.14.0). Mantiene lo stesso pulsante e le stesse scorciatoie, e aggiunge un piano d'attacco, ordini per le unità inattive, abilità dell'esercito automatiche e assedi con mura. Attiva solo una delle due.
+La sua pagina del Workshop dice che non viene più aggiornata, che probabilmente funziona ancora e che altri modder possono riprenderla. Auto Combat AI si basa su di essa e viene aggiornata (versione 1.15.0). Mantiene lo stesso pulsante e le stesse scorciatoie, e aggiunge un piano d'attacco, ordini per le unità inattive, abilità dell'esercito automatiche e assedi con mura. Attiva solo una delle due.
 
 ### L'IA può vincere un assedio con mura al posto mio?
 Senza mod overhaul: 20 assedi con mura vinti su 20 con la versione 1.8.0, con 6 eserciti diversi. Con l'overhaul SFO: 1 vinto su 7, quindi quelli guidali tu.
@@ -109,7 +109,7 @@ Scrivi nella discussione **Bug reports** indicando: la versione della mod, la tu
 
 ## Ultime modifiche
 
-**1.14.0** (2027-01-01): pulsante dell'ordine all'esercito, tasto per gli incantesimi dell'IA, inizio automatico.
+**1.15.0** (2027-01-01): il Signore del Mutamento usa il suo Fuoco blu gratuito; "seguire il mio lord" corretto in difesa.
 
 ## Riconoscimenti
 Basato su [AI General 3](https://steamcommunity.com/sharedfiles/filedetails/?id=2799316652) di **paperpancake**, che invita i modder a riprenderlo, a sua volta basato su AI General II di **Hambango** e **Decomposed**. Non viene usato codice di altre mod.
